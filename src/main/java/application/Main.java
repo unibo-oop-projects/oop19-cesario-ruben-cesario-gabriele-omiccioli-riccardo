@@ -18,7 +18,7 @@ public final class Main extends Application {
     public void start(final Stage stage) throws Exception {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
-        
+
         // Stage configuration
         stage.setTitle("OverGit");
         stage.setScene(scene);
