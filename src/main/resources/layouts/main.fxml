@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.UIController">
+
+  <children>
+    <Button id="button" fx:id="button" alignment="CENTER" onMouseClicked="#btnOnClickHandler" text="Button" />
+    
+    <Label id="label" fx:id="label" alignment="CENTER_LEFT" text="Label Text" />
+  </children>
+</VBox>
