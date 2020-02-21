@@ -14,10 +14,20 @@ public final class Main extends Application {
     private static final int SCENE_WIDTH = 1600;
     private static final int SCENE_HEIGHT = 900;
 
+    //private final double aspectRatio = 16.0 / 9.0;
+
     @Override
     public void start(final Stage stage) throws Exception {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
+
+        stage.centerOnScreen();
+
+        //stage.minWidthProperty().bind(stage.heightProperty().multiply(aspectRatio));
+        //stage.maxWidthProperty().bind(stage.heightProperty().multiply(aspectRatio));
+
+        /* stage temporarily not resizable */
+        stage.setResizable(false);
 
         // Stage configuration
         stage.setTitle("OverGit");
