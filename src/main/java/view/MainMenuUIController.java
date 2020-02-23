@@ -7,10 +7,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 
 /**
- * The Controller related to the main.fxml GUI.
+ * The Controller related to the mainMenu.fxml GUI.
  *
  */
-public final class UIController {
+public final class MainMenuUIController {
 
     @FXML
     private Label label;

@@ -21,7 +21,7 @@ public final class Main extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
 
-        final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
         scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
 
