@@ -3,7 +3,6 @@ package application;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -18,6 +17,11 @@ public final class Main extends Application {
     private static final int SCENE_WIDTH = 1600;
     private static final int SCENE_HEIGHT = 900;
 
+    // Used to store stage position when a mouse button is pressed
+    private double stageX, stageY;
+    // Used to store mouse position when a mouse button is pressed
+    private double mouseX, mouseY;
+
     //private static final double ASPECT_RATIO = 16.0 / 9.0;
 
     @Override
@@ -30,6 +34,9 @@ public final class Main extends Application {
         stage.initStyle(StageStyle.UNDECORATED);
         stage.centerOnScreen();
 
+        /* stage temporarily not resizable */
+        stage.setResizable(false);
+
         //stage.minWidthProperty().bind(stage.heightProperty().multiply(ASPECT_RATIO));
         //stage.maxWidthProperty().bind(stage.heightProperty().multiply(ASPECT_RATIO));
 
@@ -41,13 +48,24 @@ public final class Main extends Application {
             stage.setWidth(stage.getHeight() * ASPECT_RATIO);
         });*/
 
-        /* stage temporarily not resizable */
-        stage.setResizable(false);
-
-        // Stage configuration
-        stage.setTitle("OverGit");
         stage.setScene(scene);
         stage.show();
+
+        // When a mouse button is pressed the mouse position and the stage position is saved
+        root.setOnMousePressed(event -> {
+            mouseX = event.getScreenX();
+            mouseY = event.getScreenY();
+            stageX = stage.getX();
+            stageY = stage.getY();
+        });
+        /* The new position of the stage is set starting from the initial position of 
+         * the stage and adding the current distance of the mouse from the position of the mouse 
+         * at the instant that the mouse button was pressed
+         */
+        root.setOnMouseDragged(event -> {
+            stage.setX(stageX + (event.getScreenX() - mouseX));
+            stage.setY(stageY + (event.getScreenY() - mouseY));
+        });
     }
 
     /**
