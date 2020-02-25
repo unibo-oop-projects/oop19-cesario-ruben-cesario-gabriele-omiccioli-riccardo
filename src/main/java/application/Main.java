@@ -1,8 +1,10 @@
 package application;
 
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -52,20 +54,24 @@ public final class Main extends Application {
         stage.show();
 
         // When a mouse button is pressed the mouse position and the stage position is saved
-        root.setOnMousePressed(event -> {
+        EventHandler<MouseEvent> mousePressedHandler = event -> {
             mouseX = event.getScreenX();
             mouseY = event.getScreenY();
             stageX = stage.getX();
             stageY = stage.getY();
-        });
+        };
+        stage.addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
+
         /* The new position of the stage is set starting from the initial position of 
          * the stage and adding the current distance of the mouse from the position of the mouse 
          * at the instant that the mouse button was pressed
          */
-        root.setOnMouseDragged(event -> {
+        EventHandler<MouseEvent> mouseDraggedHandler = event -> {
             stage.setX(stageX + (event.getScreenX() - mouseX));
             stage.setY(stageY + (event.getScreenY() - mouseY));
-        });
+        };
+        stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
+
     }
 
     /**

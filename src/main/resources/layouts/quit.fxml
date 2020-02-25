@@ -8,7 +8,7 @@
 
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.QuitUIController">
    <children>
-      <Rectangle id="background" arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
+      <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="900.0" onMousePressed="#mousePressed" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
       <ImageView id="quitImage" fitHeight="590.0" fitWidth="1000.0" layoutX="300.0" layoutY="155.0" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
          <image>
             <Image url="@../../../../resources/images/quitImage.png" />
