@@ -40,15 +40,6 @@ public interface MovingEntity extends RotatingEntity {
 	 * Returns the radius of the circle occupied by this entity.
 	 * @return the radius of the circle occupied by this entity.
 	 */
-	public double radius();
-	
-	
-	/*CLASS SETTERS & GETTERS------------------------------------------------
-	public Vector getSpeed();
-	public void setSpeed(Vector speed);
-	
 	public double getRadialHitbox();
-	public double setRadialHitbox();
-	-------------------------------------------------------------------------*/
 	
 }

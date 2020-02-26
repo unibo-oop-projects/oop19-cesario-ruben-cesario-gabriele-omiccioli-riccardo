@@ -18,14 +18,6 @@ public interface Entity {
      * Returns the image associated with this entity.
      * @return the image associated with this entity.
      */
-    public Sprite sprite();
-    
-	/*CLASS SETTERS & GETTERS------------------------------------------------
-	public Point getPosition();
-	public void setPosition(Point newPosition);
-	
-	public Sprite getSprite();
-	public void setSprite(Sprite newSprite);
-	-------------------------------------------------------------------------*/
+    public Sprite getSprite();
 	
 }

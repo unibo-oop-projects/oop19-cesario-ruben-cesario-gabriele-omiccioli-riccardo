@@ -6,6 +6,12 @@ package model.entity;
 public interface RotatingEntity extends Entity {
 
     /**
+     * Returns the angle of rotation of this entity.
+     * @return the angle of rotation of this entity.
+     */
+    public double getRotation();
+    
+    /**
      * Changes the angle of rotation of this entity instantaneously.
      * @param newAngle : the new rotation of this entity.
      */
@@ -23,10 +29,5 @@ public interface RotatingEntity extends Entity {
 	default public void rotateClockwise(double angle) {
 		rotateAnticlockwise(-angle);
 	}
-	
-	/*CLASS SETTERS & GETTERS------------------------------------------------
-	public double getRotation();
-	public void setRotation(double newRotation);
-	-------------------------------------------------------------------------*/
 	
 }
