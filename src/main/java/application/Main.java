@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -15,6 +16,7 @@ import javafx.stage.StageStyle;
 public final class Main extends Application {
 
     private static Scene scene;
+    private static Stage stageRef;
 
     private static final int SCENE_WIDTH = 1600;
     private static final int SCENE_HEIGHT = 900;
@@ -24,10 +26,10 @@ public final class Main extends Application {
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
 
-    //private static final double ASPECT_RATIO = 16.0 / 9.0;
-
     @Override
     public void start(final Stage stage) throws Exception {
+
+        setStage(stage);
 
         final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
@@ -36,19 +38,8 @@ public final class Main extends Application {
         stage.initStyle(StageStyle.UNDECORATED);
         stage.centerOnScreen();
 
-        /* stage temporarily not resizable */
-        stage.setResizable(false);
-
-        //stage.minWidthProperty().bind(stage.heightProperty().multiply(ASPECT_RATIO));
-        //stage.maxWidthProperty().bind(stage.heightProperty().multiply(ASPECT_RATIO));
-
-        /*scene.widthProperty().addListener((obs, old, newWidth) -> {
-            stage.setHeight(stage.getWidth() * 1 / ASPECT_RATIO);
-        });
-
-        scene.heightProperty().addListener((obs, old, newHeight) -> {
-            stage.setWidth(stage.getHeight() * ASPECT_RATIO);
-        });*/
+        /* stage not resizable */
+        //stage.setResizable(false);
 
         stage.setScene(scene);
         stage.show();
@@ -72,6 +63,11 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
+        // Keyboard key pressed handler
+        EventHandler<KeyEvent> keyPressedHandler = event -> {
+            controller.KeyEvent.keyAction(event.getCode());
+        };
+        stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
     }
 
     /**
@@ -88,4 +84,11 @@ public final class Main extends Application {
         return scene;
     }
 
+    public static void setStage(final Stage stage) {
+        stageRef = stage;
+    }
+
+    public static Stage getStage() {
+        return stageRef;
+    }
 }
