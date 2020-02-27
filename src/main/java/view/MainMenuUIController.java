@@ -1,7 +1,10 @@
 package view;
 
 import java.io.IOException;
+import java.io.InputStream;
+
 import application.Main;
+import controller.KeyEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -18,7 +21,14 @@ public final class MainMenuUIController {
     @FXML
     public void startButtonClicked() throws IOException {
         System.out.println("Start button clicked");
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/arena.fxml")));
+
+        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
+        Main.getScene().setRoot(fxmlLoader.load());
+
+        KeyEvent keyEvent = new KeyEvent();
+        keyEvent = Main.getKeyEvent();
+        keyEvent.setArenaUIController((ArenaUIController) fxmlLoader.getController());
+
     }
 
     @FXML

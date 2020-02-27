@@ -22,8 +22,4 @@ public final class QuitUIController {
         System.exit(0);
     }
 
-    @FXML
-    public void mousePressed() {
-
-    }
 }

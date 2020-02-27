@@ -18,6 +18,8 @@ public final class Main extends Application {
     private static Scene scene;
     private static Stage stageRef;
 
+    private static controller.KeyEvent keyEvent;
+
     private static final int SCENE_WIDTH = 1600;
     private static final int SCENE_HEIGHT = 900;
 
@@ -43,6 +45,7 @@ public final class Main extends Application {
 
         stage.setScene(scene);
         stage.show();
+        stage.toFront();
 
         // When a mouse button is pressed the mouse position and the stage position is saved
         EventHandler<MouseEvent> mousePressedHandler = event -> {
@@ -64,8 +67,9 @@ public final class Main extends Application {
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
         // Keyboard key pressed handler
+        keyEvent = new controller.KeyEvent();
         EventHandler<KeyEvent> keyPressedHandler = event -> {
-            controller.KeyEvent.keyAction(event.getCode());
+            keyEvent.keyAction(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
     }
@@ -90,5 +94,9 @@ public final class Main extends Application {
 
     public static Stage getStage() {
         return stageRef;
+    }
+
+    public static controller.KeyEvent getKeyEvent() {
+        return keyEvent;
     }
 }
