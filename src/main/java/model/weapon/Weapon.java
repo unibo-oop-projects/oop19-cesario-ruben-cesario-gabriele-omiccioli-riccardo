@@ -30,10 +30,13 @@ public interface Weapon {
 	 *  entity colliding with it.
 	 */
 	public interface Projectile extends MovingEntity {
-		/*SETTERS & GETTERS------------------------------------------------*/
+
+	    /**
+	     * Returns the damage this projectile will inflict on impact.
+	     * @return the damage this projectile will inflict on impact.
+	     */
 		public int getDamage();
-		public void setDamage(int newDamage);
-		/*-----------------------------------------------------------------*/
+		
 	}
 
 }
