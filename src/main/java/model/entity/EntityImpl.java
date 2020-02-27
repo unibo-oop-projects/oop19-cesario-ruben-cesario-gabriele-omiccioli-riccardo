@@ -40,4 +40,40 @@ public class EntityImpl implements Entity {
     }
     /*-----------------------------------------------------------------*/
     
+    /*EQUALS & TOSTRING------------------------------------------------*/
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((position == null) ? 0 : position.hashCode());
+        result = prime * result + ((sprite == null) ? 0 : sprite.hashCode());
+        return result;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        EntityImpl other = (EntityImpl) obj;
+        if (position == null) {
+            if (other.position != null)
+                return false;
+        } else if (!position.equals(other.position))
+            return false;
+        if (sprite == null) {
+            if (other.sprite != null)
+                return false;
+        } else if (!sprite.equals(other.sprite))
+            return false;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "EntityImpl [position=" + position + ", sprite=" + sprite + "]";
+    }
+    /*-----------------------------------------------------------------*/
 }

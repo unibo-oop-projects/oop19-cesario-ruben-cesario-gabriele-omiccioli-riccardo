@@ -53,4 +53,41 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
     }
     /*-----------------------------------------------------------------*/
 
+    /*EQUALS & TOSTRING------------------------------------------------*/
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = super.hashCode();
+        long temp;
+        temp = Double.doubleToLongBits(radius);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        result = prime * result + ((speed == null) ? 0 : speed.hashCode());
+        return result;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!super.equals(obj))
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        MovingEntityImpl other = (MovingEntityImpl) obj;
+        if (Double.doubleToLongBits(radius) != Double.doubleToLongBits(other.radius))
+            return false;
+        if (speed == null) {
+            if (other.speed != null)
+                return false;
+        } else if (!speed.equals(other.speed))
+            return false;
+        return true;
+    }
+    
+    @Override
+    public String toString() {
+        return "MovingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite() +
+               ", radiantAngle=" + getRotation() + ", speed=" + speed + ", radius=" + radius + "]";
+    }
+    /*-----------------------------------------------------------------*/
+
 }
