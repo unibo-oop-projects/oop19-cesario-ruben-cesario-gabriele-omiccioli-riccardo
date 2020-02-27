@@ -1,4 +1,4 @@
-package stagehandler;
+package controller.stagehandler;
 
 /**
  * 
