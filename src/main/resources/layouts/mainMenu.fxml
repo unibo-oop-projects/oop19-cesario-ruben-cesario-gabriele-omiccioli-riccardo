@@ -18,17 +18,22 @@
             <Image url="@../../../../resources/images/title.png" />
          </image>
       </ImageView>
-      <ImageView id="startButton" fx:id="startButton" fitHeight="100.0" fitWidth="350.0" layoutX="625.0" layoutY="450.0" onMouseClicked="#startButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="startButton" fx:id="startButton" fitHeight="100.0" fitWidth="350.0" layoutX="625.0" layoutY="400.0" onMouseClicked="#startButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/start.png" />
          </image>
       </ImageView>
-      <ImageView id="quitButton" fx:id="quitButton" fitHeight="100.0" fitWidth="150.0" layoutX="725.0" layoutY="600.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="quitButton" fx:id="quitButton" fitHeight="100.0" fitWidth="150.0" layoutX="725.0" layoutY="700.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/quit.png" />
          </image>
       </ImageView>
       <Label id="label" fx:id="label" layoutX="1510.0" layoutY="870.0" text="OverGit V1.0" textFill="GAINSBORO" />
+      <ImageView id="optionsButton" fx:id="optionsButton" fitHeight="100.0" fitWidth="200.0" layoutX="700.0" layoutY="550.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../resources/images/buttons/optionsButton.png" />
+         </image>
+      </ImageView>
   </children>
 
 </Pane>

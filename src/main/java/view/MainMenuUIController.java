@@ -22,10 +22,15 @@ public final class MainMenuUIController {
     }
 
     @FXML
+    public void optionsButtonClicked() throws IOException {
+        System.out.println("Options button clicked");
+        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
+    }
+
+    @FXML
     public void quitButtonClicked() throws IOException {
         System.out.println("Quit button clicked");
         Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quit.fxml")));
-        //System.exit(0);
     }
 
 }

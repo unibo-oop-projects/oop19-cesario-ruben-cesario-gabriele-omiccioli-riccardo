@@ -1,6 +1,9 @@
 package controller;
 
+import java.io.IOException;
+
 import application.Main;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
 
 
@@ -23,6 +26,13 @@ public final class KeyEvent {
             Main.getStage().setHeight(Main.getStage().getHeight() - 10);
             Main.getStage().setWidth(Main.getStage().getHeight() * ASPECT_RATIO);
 
+        } else if (key.compareTo(KeyCode.ESCAPE) == 0) {
+            try {
+                Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
+
     }
 }
