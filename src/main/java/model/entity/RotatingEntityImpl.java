@@ -6,33 +6,45 @@ import view.sprite.Sprite;
 public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
 
     private static final double DEFAULT_ANGLE = 0;
-    
+
     private double radiantAngle;
-    
-    public RotatingEntityImpl(Point position, Sprite sprite) {
+
+    public RotatingEntityImpl(final Point position, final Sprite sprite) {
         this(position, sprite, DEFAULT_ANGLE);
     }
-    public RotatingEntityImpl(Point position, Sprite sprite, double radiantAngle) {
+    public RotatingEntityImpl(final Point position, final Sprite sprite, final double radiantAngle) {
         super(position, sprite);
         this.radiantAngle = radiantAngle;
     }
-    
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public double getRotation() {
         return this.radiantAngle;
     }
-    
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void resetRotation(double newAngle) {
+    public void resetRotation(final double newAngle) {
         this.radiantAngle = newAngle;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void rotateAnticlockwise(double angle) {
+    public void rotateAnticlockwise(final double angle) {
         this.radiantAngle += angle;
     }
-    
+
     /*EQUALS & TOSTRING------------------------------------------------*/
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -42,19 +54,27 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
         result = prime * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
+    public boolean equals(final Object obj) {
+        if (this == obj) {
             return true;
-        if (!super.equals(obj))
+        }
+        if (!super.equals(obj)) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
-        RotatingEntityImpl other = (RotatingEntityImpl) obj;
-        if (Double.doubleToLongBits(radiantAngle) != Double.doubleToLongBits(other.radiantAngle))
-            return false;
-        return true;
+        }
+        final RotatingEntityImpl other = (RotatingEntityImpl) obj;
+        return Double.doubleToLongBits(radiantAngle) == Double.doubleToLongBits(other.radiantAngle);
     }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return "RotatingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite() + ", radiantAngle=" + radiantAngle + "]";

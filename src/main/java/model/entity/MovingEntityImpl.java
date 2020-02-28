@@ -1,59 +1,83 @@
 package model.entity;
 
 import utilities.Point;
-import utilities.Vector;
+import utilities.MathVector;
 import view.sprite.Sprite;
 
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 
     /* TODO: private static final Vector DEFAULT_SPEED */
     // private static final double DEFAULT_RADIUS = 0;
-    
-    private Vector speed;
+
+    private MathVector speed;
     private double radius;
-    
+
     /* TODO:
     public MovingEntityImpl(Point position, Sprite sprite, double radiantAngle) {
         this(position, sprite, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
     }*/
-    
-    public MovingEntityImpl(Point position, Sprite sprite, double radiantAngle, Vector speed, double radius) {
+
+    public MovingEntityImpl(final Point position, final Sprite sprite, final double radiantAngle, final MathVector speed, final double radius) {
         super(position, sprite, radiantAngle);
         this.speed = speed;
         this.radius = radius;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void move() {
         this.resetPosition(this.getPosition().translate(this.speed.components()));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void resetSpeed(Vector newSpeed) {
+    public void resetSpeed(final MathVector newSpeed) {
         this.speed = newSpeed;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void accelerate(Vector acceleration) {
+    public void accelerate(final MathVector acceleration) {
         speed.add(acceleration);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public double getRadialHitbox() {
         return this.radius;
     }
 
     /*SETTERS & GETTERS------------------------------------------------*/
-    public Vector getSpeed() {
+    /**
+     * Returns the speed of this entity.
+     * @return the speed of this entity.
+     */
+    public MathVector getSpeed() {
         return speed;
     }
 
-    public void setRadius(double radius) {
-        this.radius = radius;
+    /**
+     * Changes the radius of the circle occupied by this entity into a new radius.
+     * @param newRadius : the radius which will replace the radius of the 
+     *                    occupied by this entity.
+     */
+    public void setRadius(final double newRadius) {
+        this.radius = newRadius;
     }
     /*-----------------------------------------------------------------*/
 
     /*EQUALS & TOSTRING------------------------------------------------*/
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -64,29 +88,41 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
         result = prime * result + ((speed == null) ? 0 : speed.hashCode());
         return result;
     }
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
+    public boolean equals(final Object obj) {
+        if (this == obj) {
             return true;
-        if (!super.equals(obj))
+        }
+        if (!super.equals(obj)) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
-        MovingEntityImpl other = (MovingEntityImpl) obj;
-        if (Double.doubleToLongBits(radius) != Double.doubleToLongBits(other.radius))
+        }
+        final MovingEntityImpl other = (MovingEntityImpl) obj;
+        if (Double.doubleToLongBits(radius) != Double.doubleToLongBits(other.radius)) {
             return false;
+        }
         if (speed == null) {
-            if (other.speed != null)
+            if (other.speed != null) {
                 return false;
-        } else if (!speed.equals(other.speed))
+            }
+        } else if (!speed.equals(other.speed)) {
             return false;
+        }
         return true;
     }
-    
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
-        return "MovingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite() +
-               ", radiantAngle=" + getRotation() + ", speed=" + speed + ", radius=" + radius + "]";
+        return "MovingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite()
+               + ", radiantAngle=" + getRotation() + ", speed=" + speed + ", radius=" + radius + "]";
     }
     /*-----------------------------------------------------------------*/
 

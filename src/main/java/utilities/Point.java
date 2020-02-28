@@ -7,9 +7,9 @@ public interface Point {
 
     /**
      * Translates this point by the specified translation.
-     * @param translation: the coordinates to be added to this point.
+     * @param translation : the coordinates to be added to this point.
      * @return a new point, translation of this point.
      */
-    public Point translate(Point translation);
-    
+    Point translate(Point translation);
+
 }
