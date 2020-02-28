@@ -32,8 +32,9 @@ public final class MainMenuUIController {
     }
 
     @FXML
-    public void leaderboardItemCLicked() throws IOException{
+    public void leaderboardItemCLicked() throws IOException {
         Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml")));
+        new LeaderboardUIController();
     }
     
     @FXML
