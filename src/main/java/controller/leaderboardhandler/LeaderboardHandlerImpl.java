@@ -41,7 +41,8 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	}
 	
 	/**
-	 * Save the score of the player in an external file.
+	 * Try to save the score of the player in an external file.
+     * If the score isn't in the top ten scores ever it will not be saved.
 	 * @param score
 	 * @param levelBeaten
 	 * @param name
