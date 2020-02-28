@@ -32,6 +32,11 @@ public final class MainMenuUIController {
     }
 
     @FXML
+    public void leaderboardItemCLicked() throws IOException{
+        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
+    }
+    
+    @FXML
     public void optionsButtonClicked() throws IOException {
         System.out.println("Options button clicked");
         Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));

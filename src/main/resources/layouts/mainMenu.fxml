@@ -23,13 +23,18 @@
             <Image url="@../../../../resources/images/buttons/start.png" />
          </image>
       </ImageView>
-      <ImageView id="quitButton" fx:id="quitButton" fitHeight="100.0" fitWidth="150.0" layoutX="725.0" layoutY="700.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="quitButton" fx:id="quitButton" fitHeight="100.0" fitWidth="150.0" layoutX="725.0" layoutY="760.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../resources/images/buttons/quit.png" />
+         </image>
+      </ImageView>
+      <ImageView id="leaderboardItem" fitHeight="100.0" fitWidth="150.0" layoutX="725.0" layoutY="520.0" onMouseClicked="#leaderboardItemCLicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/quit.png" />
          </image>
       </ImageView>
       <Label id="label" fx:id="label" layoutX="1510.0" layoutY="870.0" text="OverGit V1.0" textFill="GAINSBORO" />
-      <ImageView id="optionsButton" fx:id="optionsButton" fitHeight="100.0" fitWidth="200.0" layoutX="700.0" layoutY="550.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="optionsButton" fx:id="optionsButton" fitHeight="100.0" fitWidth="200.0" layoutX="700.0" layoutY="640.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/optionsButton.png" />
          </image>
