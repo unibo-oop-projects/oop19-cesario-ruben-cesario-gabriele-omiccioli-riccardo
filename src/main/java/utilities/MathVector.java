@@ -1,35 +1,38 @@
 package utilities;
 
 /**
- *  Models a vector in a n-dimensional space.
+ *  Models functions for 2-dimensional vectors.
  */
 public interface MathVector {
 
     /**
      * Returns the components of this vector.
+     * @param vector
      * @return the components of this vector.
      */
-    Point components();
+    Point2D components(Vector2D vector);
 
     /**
-     * Returns a new vector opposite of this vector.
-     * @return a new vector opposite of this vector.
+     * Returns a new vector opposite of the vector.
+     * @param vector
+     * @return a new vector opposite of the vector.
      */
-    MathVector opposite();
+    Vector2D opposite(Vector2D vector);
 
     /**
-     * Sums this vector with another one.
-     * @param v : the vector to be added.
-     * @return a new vector, sum between this vector and the one specified.
+     * Sums the two vectors.
+     * @param vector1 : the first vector.
+     * @param vector2 : the second vector.
+     * @return a new vector, sum between the two vectors.
      */
-    MathVector add(MathVector v);
+    Vector2D add(Vector2D vector1, Vector2D vector2);
+
     /**
-     * Determines the difference between this vector and another one.
-     * @param v : the vector to be subtracted.
-     * @return a new vector, difference between this vector and the one specified.
+     * Determines the difference between the first vector and the second vector.
+     * @param vector1 : the first vector.
+     * @param vector2 : the vector to be subtracted.
+     * @return a new vector, difference between the two vectors.
      */
-    default MathVector sub(MathVector v) {
-        return this.add(v.opposite());
-    }
+    Vector2D sub(Vector2D vector1, Vector2D vector2);
 
 }

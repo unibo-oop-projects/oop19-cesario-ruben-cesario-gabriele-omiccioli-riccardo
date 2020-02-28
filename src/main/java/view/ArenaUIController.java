@@ -15,7 +15,6 @@ public final class ArenaUIController {
 
     private double playerSpaceshipAngle = 0;
 
-
     @FXML
     private ImageView playerSpaceship;
 

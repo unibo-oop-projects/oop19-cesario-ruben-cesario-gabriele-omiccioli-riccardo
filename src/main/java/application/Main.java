@@ -48,7 +48,7 @@ public final class Main extends Application {
         stage.toFront();
 
         // When a mouse button is pressed the mouse position and the stage position is saved
-        EventHandler<MouseEvent> mousePressedHandler = event -> {
+        final EventHandler<MouseEvent> mousePressedHandler = event -> {
             mouseX = event.getScreenX();
             mouseY = event.getScreenY();
             stageX = stage.getX();
@@ -60,7 +60,7 @@ public final class Main extends Application {
          * the stage and adding the current distance of the mouse from the position of the mouse 
          * at the instant that the mouse button was pressed
          */
-        EventHandler<MouseEvent> mouseDraggedHandler = event -> {
+        final EventHandler<MouseEvent> mouseDraggedHandler = event -> {
             stage.setX(stageX + (event.getScreenX() - mouseX));
             stage.setY(stageY + (event.getScreenY() - mouseY));
         };
@@ -68,7 +68,7 @@ public final class Main extends Application {
 
         // Keyboard key pressed handler
         keyEvent = new controller.KeyEvent();
-        EventHandler<KeyEvent> keyPressedHandler = event -> {
+        final EventHandler<KeyEvent> keyPressedHandler = event -> {
             keyEvent.keyAction(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
