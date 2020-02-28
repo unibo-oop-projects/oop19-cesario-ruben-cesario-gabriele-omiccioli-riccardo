@@ -33,7 +33,7 @@ public final class MainMenuUIController {
 
     @FXML
     public void leaderboardItemCLicked() throws IOException{
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
+        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml")));
     }
     
     @FXML
