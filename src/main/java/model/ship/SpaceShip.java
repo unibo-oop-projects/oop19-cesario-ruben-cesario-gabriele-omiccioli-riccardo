@@ -1,9 +1,8 @@
 package model.ship;
 
 import java.util.Collection;
-
 import model.entity.MovingEntity;
-import utilities.Point;
+import utilities.Point2D;
 import model.weapon.Weapon.Projectile;
 
 /**
@@ -20,7 +19,7 @@ public interface SpaceShip extends MovingEntity {
      * @param target : target aimed by the ship
      * @return the projectiles shot by the ship
      */
-    Collection<Projectile> shoot(Point target);
+    Collection<Projectile> shoot(Point2D target);
 
     /**
      * Slows down this ship according to its drag and possibly other ship

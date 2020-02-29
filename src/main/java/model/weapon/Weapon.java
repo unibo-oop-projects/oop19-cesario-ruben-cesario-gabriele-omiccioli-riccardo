@@ -1,9 +1,8 @@
 package model.weapon;
 
 import java.util.Collection;
-
 import model.entity.MovingEntity;
-import utilities.Point;
+import utilities.Point2D;
 
 /**
  *  Models a weapon capable of shooting projectiles, in type and
@@ -18,7 +17,7 @@ public interface Weapon {
      * @param target : target aimed by the user of this weapon
      * @return the projectiles created by shooting this weapon
      */
-    Collection<Projectile> shoot(Point origin, Point target);
+    Collection<Projectile> shoot(Point2D origin, Point2D target);
 
     /*CLASS SETTERS & GETTERS------------------------------------------------
     public Projectile getProjectile();

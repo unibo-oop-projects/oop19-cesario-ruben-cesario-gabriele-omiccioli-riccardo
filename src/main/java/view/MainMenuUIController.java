@@ -1,8 +1,6 @@
 package view;
 
 import java.io.IOException;
-import java.io.InputStream;
-
 import application.Main;
 import controller.KeyEvent;
 import javafx.fxml.FXML;
@@ -34,9 +32,9 @@ public final class MainMenuUIController {
     @FXML
     public void leaderboardItemCLicked() throws IOException {
         Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml")));
-        new LeaderboardUIController();
+        //new LeaderboardUIController();
     }
-    
+
     @FXML
     public void optionsButtonClicked() throws IOException {
         System.out.println("Options button clicked");

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.shape.*?>
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import java.lang.*?>
@@ -9,17 +10,7 @@
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.LeaderboardUIController">
 
   <children>
-      <ImageView id="backgroundImage" fitHeight="900.0" fitWidth="1600.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../resources/images/background.png" />
-         </image>
-      </ImageView>
-      <ImageView id="titleImage" fitHeight="200.0" fitWidth="850.0" layoutX="375.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../resources/images/title.png" />
-         </image>
-      </ImageView>
-      <Label id="label" layoutX="1510.0" layoutY="870.0" text="OverGit V1.0" textFill="GAINSBORO" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
       <TableView fx:id="leaderboard" layoutX="375.0" layoutY="313.0" prefHeight="544.0" prefWidth="835.0">
         <columns>
           <TableColumn fx:id="playerName" prefWidth="253.0" text="Name" />

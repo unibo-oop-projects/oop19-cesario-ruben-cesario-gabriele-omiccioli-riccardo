@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.Point;
+import utilities.Point2D;
 import view.sprite.Sprite;
 
 public class EntityImpl implements Entity {
@@ -8,20 +8,20 @@ public class EntityImpl implements Entity {
     /* TODO: private static final Sprite DEFAULT_SPRITE = ... 
      *       private static final Point DEFAULT_POSITION = ... */
 
-    private Point position;
+    private Point2D position;
     private Sprite sprite;
 
     /* TODO:
     public EntityImpl() {
         this(DEFAULT_POSITION, DEFAULT_SPRITE);
     }*/ 
-    public EntityImpl(final Point position, final Sprite sprite) {
+    public EntityImpl(final Point2D position, final Sprite sprite) {
         this.position = position;
         this.sprite = sprite;
     }
 
     @Override
-    public final void resetPosition(final Point newPosition) {
+    public final void resetPosition(final Point2D newPosition) {
         this.position = newPosition;
     }
 
@@ -35,7 +35,7 @@ public class EntityImpl implements Entity {
      * Returns the position of this entity.
      * @return the position of this entity.
      */
-    public Point getPosition() {
+    public Point2D getPosition() {
         return position;
     }
 

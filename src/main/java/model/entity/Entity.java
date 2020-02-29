@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.Point;
+import utilities.Point2D;
 import view.sprite.Sprite;
 
 /**
@@ -12,7 +12,7 @@ public interface Entity {
      * Changes the position of this entity instantaneously.
      * @param newPosition : the new position of this entity.
      */
-    void resetPosition(Point newPosition);
+    void resetPosition(Point2D newPosition);
 
     /**
      * Returns the image associated with this entity.

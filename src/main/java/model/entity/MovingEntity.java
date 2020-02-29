@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.MathVector;
+import utilities.Vector2D;
 
 /**
  *  Models a rotating entity capable of moving and collide with other
@@ -19,21 +19,21 @@ public interface MovingEntity extends RotatingEntity {
      * Changes the speed of this entity instantaneously.
      * @param newSpeed : the new speed of this entity.
      */
-    void resetSpeed(MathVector newSpeed);
+    void resetSpeed(Vector2D newSpeed);
 
     /**
      * Increases the speed of this entity by a certain amount towards the
      * direction of its acceleration.
      * @param acceleration : amount and direction of acceleration
      */
-    void accelerate(MathVector acceleration);
+    void accelerate(Vector2D acceleration);
     /**
      * Decreases the speed of this entity by a certain amount towards the
      * direction of its acceleration.
      * @param acceleration : amount and direction of acceleration
      */
-    default void decelerate(MathVector acceleration) {
-        this.accelerate(acceleration.opposite());
+    default void decelerate(Vector2D acceleration) {
+        //this.accelerate(acceleration.opposite());
     }
 
     /**

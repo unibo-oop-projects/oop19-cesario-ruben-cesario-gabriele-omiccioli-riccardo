@@ -1,6 +1,7 @@
 package model.entity;
 
-import utilities.Point;
+import utilities.Point2D;
+import utilities.Vector2D;
 import utilities.MathVector;
 import view.sprite.Sprite;
 
@@ -17,7 +18,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
         this(position, sprite, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
     }*/
 
-    public MovingEntityImpl(final Point position, final Sprite sprite, final double radiantAngle, final MathVector speed, final double radius) {
+    public MovingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle, final MathVector speed, final double radius) {
         super(position, sprite, radiantAngle);
         this.speed = speed;
         this.radius = radius;
@@ -28,23 +29,26 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public void move() {
-        this.resetPosition(this.getPosition().translate(this.speed.components()));
+        //TODO <----------------------------------------------------------------------------------------------------
+        //this.resetPosition(this.getPosition().translate(this.speed.components()));
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void resetSpeed(final MathVector newSpeed) {
-        this.speed = newSpeed;
+    public void resetSpeed(final Vector2D newSpeed) {
+        //TODO <----------------------------------------------------------------------------------------------------
+        //this.speed = newSpeed;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void accelerate(final MathVector acceleration) {
-        speed.add(acceleration);
+    public void accelerate(final Vector2D acceleration) {
+      //TODO <----------------------------------------------------------------------------------------------------
+        //speed.add(acceleration);
     }
 
     /**
