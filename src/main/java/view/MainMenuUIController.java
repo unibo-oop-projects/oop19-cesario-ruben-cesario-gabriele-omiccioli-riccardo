@@ -30,9 +30,8 @@ public final class MainMenuUIController {
     }
 
     @FXML
-    public void leaderboardItemCLicked() throws IOException {
+    public void leaderboardButtonClicked() throws IOException {
         Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml")));
-        //new LeaderboardUIController();
     }
 
     @FXML
@@ -44,7 +43,7 @@ public final class MainMenuUIController {
     @FXML
     public void quitButtonClicked() throws IOException {
         System.out.println("Quit button clicked");
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quit.fxml")));
+        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quitMenu.fxml")));
     }
 
 }

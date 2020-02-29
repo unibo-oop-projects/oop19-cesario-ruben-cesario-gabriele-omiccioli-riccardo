@@ -9,29 +9,29 @@
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.OptionsMenuUIController">
    <children>
       <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
-      <ImageView fitHeight="720.0" fitWidth="1280.0" layoutX="160.0" layoutY="90.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="450.0" fitWidth="800.0" layoutX="400.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="98.0" fitWidth="613.0" layoutX="494.0" layoutY="200.0" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
+      <ImageView fitHeight="98.0" fitWidth="613.0" layoutX="492.0" layoutY="258.0" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
          <image>
             <Image url="@../../../../resources/images/texts/resolutionTextImage.png" />
          </image>
       </ImageView>
-      <ImageView id="resolutionImage" fx:id="resolutionImage" fitHeight="214.0" fitWidth="814.0" layoutX="393.0" layoutY="300.0" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
+      <ImageView id="resolutionImage" fx:id="resolutionImage" fitHeight="214.0" fitWidth="814.0" layoutX="385.0" layoutY="315.0" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
          <image>
             <Image url="@../../../../resources/images/texts/1600x900textImage.png" />
          </image>
       </ImageView>
-      <ImageView id="rightArrowButton" fx:id="rightArrowButton" fitHeight="214.0" fitWidth="214.0" layoutX="993.0" layoutY="300.0" onMouseClicked="#rightArrowButtonMouseClicked" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
+      <ImageView id="rightArrowButton" fx:id="rightArrowButton" fitHeight="214.0" fitWidth="214.0" layoutX="978.0" layoutY="317.0" onMouseClicked="#rightArrowButtonMouseClicked" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
          <image>
-            <Image url="@../../../../resources/images/buttons/arrowButton.png" />
+            <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView id="leftArrowButton" fx:id="leftArrowButton" fitHeight="214.0" fitWidth="214.0" layoutX="393.0" layoutY="300.0" onMouseClicked="#leftArrowButtonMouseClicked" pickOnBounds="true" preserveRatio="true" rotate="180.0" scaleX="0.5" scaleY="0.5">
+      <ImageView id="leftArrowButton" fx:id="leftArrowButton" fitHeight="214.0" fitWidth="214.0" layoutX="394.0" layoutY="317.0" onMouseClicked="#leftArrowButtonMouseClicked" pickOnBounds="true" preserveRatio="true" scaleX="0.5" scaleY="0.5">
          <image>
-            <Image url="@../../../../resources/images/buttons/arrowButton.png" />
+            <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
    </children>

@@ -3,11 +3,15 @@ package utilities;
 public class Vector2D {
 
     private Point2D origin;
+    private double xComponent;
+    private double yComponent;
     private double module;
     private double angle;
 
     public Vector2D(final Point2D point, final double module, final double angle) {
         this.origin = new Point2D(point.getX(), point.getY());
+        this.xComponent = module * Math.sin(Math.toRadians(angle));
+        this.yComponent = module * Math.cos(Math.toRadians(angle));
         this.module = module;
         this.angle = angle;
     }
@@ -20,6 +24,8 @@ public class Vector2D {
 
     public Vector2D() {
         this.origin = new Point2D(0, 0);
+        this.xComponent = 0;
+        this.yComponent = 0;
         this.module = 0;
         this.angle = 0;
     }
@@ -46,6 +52,22 @@ public class Vector2D {
      */
     public double getOriginY() {
         return this.origin.getY();
+    }
+
+    /**
+     * 
+     * @return The X component of this vector
+     */
+    public double getXComponent() {
+        return this.xComponent;
+    }
+
+    /**
+     * 
+     * @return The Y component of this vector
+     */
+    public double getYComponent() {
+        return this.yComponent;
     }
 
     /**
@@ -87,6 +109,22 @@ public class Vector2D {
      */
     public void setOriginY(final double y) {
         this.origin.setY(y);
+    }
+
+    /**
+     * 
+     * @param x
+     */
+    public void seXComponent(final double x) {
+        this.xComponent = x;
+    } 
+
+    /**
+     * 
+     * @param y
+     */
+    public void seYComponent(final double y) {
+        this.yComponent = y;
     }
 
     /**

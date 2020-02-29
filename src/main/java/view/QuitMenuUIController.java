@@ -5,10 +5,10 @@ import application.Main;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 
-/* The Controller related to the quit.fxml GUI.
+/* The Controller related to the quitMenu.fxml GUI.
  *
  */
-public final class QuitUIController {
+public final class QuitMenuUIController {
 
     @FXML
     public void noButtonClicked() throws IOException {
