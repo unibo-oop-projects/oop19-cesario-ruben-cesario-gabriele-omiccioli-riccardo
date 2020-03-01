@@ -22,7 +22,6 @@ public final class MainMenuUIController {
 
         FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-
         KeyEvent keyEvent = new KeyEvent();
         keyEvent = Main.getKeyEvent();
         keyEvent.setArenaUIController((ArenaUIController) fxmlLoader.getController());
@@ -37,7 +36,11 @@ public final class MainMenuUIController {
     @FXML
     public void optionsButtonClicked() throws IOException {
         System.out.println("Options button clicked");
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
+        //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
+        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/optionsMenu.fxml"));
+        Main.getScene().setRoot(fxmlLoader.load());
+        OptionsMenuUIController controller = fxmlLoader.getController();
+        controller.draw();
     }
 
     @FXML

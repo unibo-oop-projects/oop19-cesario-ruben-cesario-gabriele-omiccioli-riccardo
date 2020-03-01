@@ -25,12 +25,10 @@ public class KeyEvent {
 
         switch (key) {
         case PERIOD:
-            Main.getStage().setHeight(Main.getStage().getHeight() + 10);
-            Main.getStage().setWidth(Main.getStage().getHeight() * ASPECT_RATIO);
+            utilities.ScreenUtilities.setNextResolution();
             break;
         case COMMA:
-            Main.getStage().setHeight(Main.getStage().getHeight() - 10);
-            Main.getStage().setWidth(Main.getStage().getHeight() * ASPECT_RATIO);
+            utilities.ScreenUtilities.setPreviousResolution();
             break;
         case ESCAPE:
             try {

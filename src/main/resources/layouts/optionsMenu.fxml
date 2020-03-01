@@ -8,38 +8,38 @@
 
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.OptionsMenuUIController">
    <children>
-      <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
-      <ImageView fitHeight="450.0" fitWidth="800.0" layoutX="400.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
+      <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
+      <ImageView fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="540.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resolutionLeftArrow" fitHeight="83.0" fitWidth="83.0" layoutX="509.0" layoutY="325.0" onMouseClicked="#resolutionLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="resolutionLeftArrowButton" fx:id="resolutionLeftArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resolutionLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resolutionTextImage" fitHeight="40.0" fitWidth="242.0" layoutX="679.0" layoutY="350.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="resolutionTextImage" fx:id="resolutionTextImage" fitHeight="97.0" fitWidth="647.0" layoutX="1597.0" layoutY="816.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/texts/1600x900Text.png" />
+            <Image url="@../../../../resources/images/texts/3840x2160Text.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resolutionRightArrow" fitHeight="83.0" fitWidth="83.0" layoutX="1009.0" layoutY="325.0" onMouseClicked="#resolutionRightArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="resolutionRightArrowButton" fx:id="resolutionRightArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resolutionRightArrowClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="screenModeLeftArrow" fitHeight="83.0" fitWidth="83.0" layoutX="509.0" layoutY="475.0" onMouseClicked="#screenModeLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="screenModeLeftArrowButton" fx:id="screenModeLeftArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#screenModeLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="screenModeTextImage" fitHeight="40.0" fitWidth="224.0" layoutX="688.0" layoutY="500.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="screenModeTextImage" fitHeight="97.0" fitWidth="537.0" layoutX="1652.0" layoutY="1248.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/texts/windowedText.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="screenModeRightArrow" fitHeight="83.0" fitWidth="83.0" layoutX="1009.0" layoutY="475.0" onMouseClicked="#screenModeRightArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="screenModeRightArrowButton" fx:id="screenModeRightArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#screenModeRightArrowClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
          </image>

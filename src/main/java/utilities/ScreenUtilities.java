@@ -3,7 +3,9 @@ package utilities;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-public class ScreenUtilities {
+import application.Main;
+
+public final class ScreenUtilities {
 
     //  4K resolution width and height in pixels.
     static final double WIDTH_4K   = 3840;
@@ -36,18 +38,22 @@ public class ScreenUtilities {
     static final double SCALE_FACTOR_HD  = HEIGHT_HD  / HEIGHT_4K; // ~= 0.33334
 
     // Variables used to store the current game resolution.
-    private double currentWidth = 0;
-    private double currentHeight = 0;
+    private static double currentWidth = 0;
+    private static double currentHeight = 0;
 
     // Variable used to store the scale factor of the current game resolution.
-    private double currentScaleFactor = 0;
+    private static double currentScaleFactor = 0;
+
+    private ScreenUtilities() {
+
+    }
 
     /**
      * Check the screen resolution and set the resolution to be lower than the screen resolution.
      * In case of HDP resolution, unrecognized resolution or resolution not in 16/9 aspect ratio, 
      * set the resolution to HD.
      */
-    public void initializeScreenSize() {
+    public static void initializeScreenSize() {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         final int screenWidth = (int) screenSize.getWidth();
         final int screenHeight = (int) screenSize.getHeight();
@@ -79,7 +85,8 @@ public class ScreenUtilities {
      * -1 in case of current resolution not recognized.
      * @return value representing which resolution is set or if there was any error.
      */
-    public int setNextResolution() {
+    public static int setNextResolution() {
+        System.out.println("Setting next resolution");
         if (currentHeight == HEIGHT_4K) {
             return 4;
         } else if (currentHeight == HEIGHT_QHD) {
@@ -110,8 +117,9 @@ public class ScreenUtilities {
      * -1 in case of current resolution not recognized.
      * @return value representing which resolution is set or if there was any error.
      */
-    public int setPreviousResolution() {
-        if (currentHeight == HEIGHT_4K) {
+    public static int setPreviousResolution() {
+        System.out.println("Setting previous resolution");
+        if (currentHeight == HEIGHT_HD) {
             return 0;
         } else if (currentHeight == HEIGHT_HDP) {
             setHDResolution();
@@ -130,25 +138,66 @@ public class ScreenUtilities {
         }
     }
 
+    public static void resizeStage() {
+        Main.getStage().setWidth(ScreenUtilities.getCurrentWidth());
+        Main.getStage().setHeight(ScreenUtilities.getCurrentHeight());
+        Main.getStage().centerOnScreen();
+    }
+
     /**
      * @return Return the current resolution width in pixels. 
      */
-    public double getCurrentWidth() {
+    public static double getCurrentWidth() {
         return currentWidth;
     }
 
     /**
      * @return Return the current resolution height in pixels. 
      */
-    public double getCurrentHeight() {
+    public static double getCurrentHeight() {
         return currentHeight;
     }
 
     /**
      * @return Return the current resolution scale factor relative to 4K resolution. 
      */
-    public double getCurrentScaleFactor() {
+    public static double getCurrentScaleFactor() {
         return currentScaleFactor;
+    }
+
+    /**
+     * @return Return 4K height pixels. 
+     */
+    public static double get4KHeight() {
+        return HEIGHT_4K;
+    }
+
+    /**
+     * @return Return QHD height pixels. 
+     */
+    public static double getQHDHeight() {
+        return HEIGHT_QHD;
+    }
+
+    /**
+     * @return Return FHD height pixels. 
+     */
+    public static double getFHDHeight() {
+        return HEIGHT_FHD;
+    }
+
+    /**
+     * @return Return HDP height pixels. 
+     */
+    public static double getHDPHeight() {
+        return HEIGHT_HDP;
+    }
+
+    /**
+     * @return Return HD height pixels. 
+     */
+    public static double getHDHeight() {
+        return HEIGHT_HD;
     }
 
     /**
@@ -157,55 +206,66 @@ public class ScreenUtilities {
      * @param height the height to be set in pixels.
      * @param scaleFactor the scale factor to be set.
      */
-    public void setResolution(final double width, final double height, final double scaleFactor) {
-        this.currentWidth = width;
-        this.currentHeight = height;
-        this.currentScaleFactor = scaleFactor;
+    public static void setResolution(final double width, final double height, final double scaleFactor) {
+        currentWidth = width;
+        currentHeight = height;
+        currentScaleFactor = scaleFactor;
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**
      * Set the game resolution to 4K.
      */
-    public void set4KResolution() {
+    public static void set4KResolution() {
         currentWidth = WIDTH_4K;
         currentHeight = HEIGHT_4K;
         currentScaleFactor = SCALE_FACTOR_4K;
+        resizeStage();
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**
      * Set the game resolution to QHD.
      */
-    public void setQHDResolution() {
+    public static void setQHDResolution() {
         currentWidth = WIDTH_QHD;
         currentHeight = HEIGHT_QHD;
         currentScaleFactor = SCALE_FACTOR_QHD;
+        resizeStage();
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**
      * Set the game resolution to FHD.
      */
-    public void setFHDResolution() {
+    public static void setFHDResolution() {
         currentWidth = WIDTH_FHD;
         currentHeight = HEIGHT_FHD;
         currentScaleFactor = SCALE_FACTOR_FHD;
+        resizeStage();
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**
      * Set the game resolution to HDP.
      */
-    public void setHDPResolution() {
+    public static void setHDPResolution() {
         currentWidth = WIDTH_HDP;
         currentHeight = HEIGHT_HDP;
         currentScaleFactor = SCALE_FACTOR_HDP;
+        resizeStage();
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**
      * Set the game resolution to HD.
      */
-    public void setHDResolution() {
+    public static void setHDResolution() {
         currentWidth = WIDTH_HD;
         currentHeight = HEIGHT_HD;
         currentScaleFactor = SCALE_FACTOR_HD;
+        resizeStage();
+        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
 }

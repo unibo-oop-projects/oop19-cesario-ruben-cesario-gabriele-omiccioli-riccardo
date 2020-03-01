@@ -20,10 +20,7 @@ public final class Main extends Application {
 
     private static controller.KeyEvent keyEvent;
 
-    private static final int SCENE_WIDTH = 1600;
-    private static final int SCENE_HEIGHT = 900;
-
-    // Used to store stage position when a mouse button is pressed
+   // Used to store stage position when a mouse button is pressed
     private double stageX, stageY;
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
@@ -35,7 +32,12 @@ public final class Main extends Application {
 
         final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
-        scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
+        utilities.ScreenUtilities.initializeScreenSize();
+        final double initialWidth = utilities.ScreenUtilities.getCurrentWidth();
+        final double initialHeight = utilities.ScreenUtilities.getCurrentHeight();
+
+        scene = new Scene(root, initialWidth, initialHeight);
+
 
         stage.initStyle(StageStyle.UNDECORATED);
         stage.centerOnScreen();
