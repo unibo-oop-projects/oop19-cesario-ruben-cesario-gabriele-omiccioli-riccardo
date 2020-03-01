@@ -1,11 +1,6 @@
 package view;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.MalformedURLException;
-import application.Main;
 import javafx.fxml.FXML;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 /* The Controller related to the optionsMenu.fxml GUI.
@@ -14,33 +9,37 @@ import javafx.scene.image.ImageView;
 public final class OptionsMenuUIController {
 
     @FXML
-    private ImageView resolutionImage;
+    private ImageView resolutionTextImage;
 
     @FXML
-    public void rightArrowButtonMouseClicked() throws MalformedURLException, IOException {
-        System.out.println("Right arrow button clicked");
+    private ImageView screenModeTextImage;
 
-        File file = new File("resources/images/texts/1920x1080textImage.png");
+    @FXML
+    public void resolutionLeftArrowClicked() {
+        System.out.println("Resolution left arrow clicked");
+        /*File file = new File("resources/images/texts/1920x1080textImage.png");
         Image image = new Image(file.toURI().toString());
-
         Main.getStage().setWidth(1920);
         Main.getStage().setHeight(1080);
-
         Main.getStage().centerOnScreen();
-
         resolutionImage.setImage(image);
         resolutionImage.setLayoutX(Main.getStage().getWidth() / 2);
-        resolutionImage.setLayoutY(Main.getStage().getHeight() / 2);
-
+        resolutionImage.setLayoutY(Main.getStage().getHeight() / 2);*/
     }
 
     @FXML
-    public void leftArrowButtonMouseClicked() {
-        System.out.println("Left arrow button clicked");
-
-        Main.getStage().setFullScreen(true);
-
-        //Main.getStage().setWidth(1600);
-        //Main.getStage().setHeight(900);
+    public void resolutionRightArrowClicked() {
+        System.out.println("Resolution right arrow clicked");
     }
+
+    @FXML
+    public void screenModeLeftArrowClicked() {
+        System.out.println("Screen mode left arrow clicked");
+    }
+
+    @FXML
+    public void screenModeRightArrowClicked() {
+        System.out.println("Screen mode right arrow clicked");
+    }
+
 }
