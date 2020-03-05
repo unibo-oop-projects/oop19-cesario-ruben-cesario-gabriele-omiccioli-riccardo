@@ -27,17 +27,6 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	public LeaderboardHandlerImpl() {
 		this.playerScore = new PlayerScore();
         this.leaderboard = new ArrayList<>();
-        //TODO: RIMUOVERE
-        this.leaderboard.add(new PlayerScore(1500, 3, "Marco"));
-        this.leaderboard.add(new PlayerScore(100, 1, "Luigi"));
-        this.leaderboard.add(new PlayerScore(13000, 20, "Franco"));
-        this.leaderboard.add(new PlayerScore(4000, 5, "Giovanna"));
-        this.leaderboard.add(new PlayerScore(500, 2, "Francesco"));
-        this.leaderboard.add(new PlayerScore(3000, 4, "Riccardo"));
-        this.leaderboard.add(new PlayerScore(2500, 4, "Giovanna"));
-        this.leaderboard.add(new PlayerScore(200, 1, "Ashley"));
-        this.leaderboard.add(new PlayerScore(10, 1, "Luna"));
-        this.leaderboard.add(new PlayerScore(5, 0, "Perdente"));
 	}
 	
 	/**

@@ -11,11 +11,16 @@
 
   <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="BLACK" strokeType="INSIDE" width="1600.0" />
-      <TableView fx:id="leaderboard" layoutX="375.0" layoutY="313.0" prefHeight="544.0" prefWidth="835.0">
+      <ImageView id="backgroundImage" fitHeight="900.0" fitWidth="1600.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../resources/images/mainMenuBackground.png" />
+         </image>
+      </ImageView>
+      <TableView fx:id="leaderboard" blendMode="GREEN" layoutX="375.0" layoutY="313.0" prefHeight="544.0" prefWidth="835.0" stylesheets="@../css/leaderboard.css">
         <columns>
-          <TableColumn fx:id="playerName" prefWidth="253.0" text="Name" />
-          <TableColumn fx:id="playerScore" prefWidth="290.0" text="Score" />
-            <TableColumn fx:id="levelBeaten" prefWidth="291.0" text="Level" />
+          <TableColumn fx:id="playerName" editable="false" prefWidth="253.0" sortable="false" text="Name" />
+          <TableColumn fx:id="playerScore" editable="false" prefWidth="290.0" sortable="false" text="Score" />
+            <TableColumn fx:id="levelBeaten" editable="false" prefWidth="291.0" sortable="false" text="Level" />
         </columns>
       </TableView>
   </children>

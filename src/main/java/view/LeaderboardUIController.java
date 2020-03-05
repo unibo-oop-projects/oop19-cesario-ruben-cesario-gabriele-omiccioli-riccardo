@@ -3,6 +3,8 @@ package view;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.google.common.util.concurrent.SettableFuture;
+
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -29,8 +31,6 @@ public class LeaderboardUIController implements Initializable {
     
     public LeaderboardUIController() {
         this.leaderboardHandler = new LeaderboardHandlerImpl();
-        //TODO: RIMUOVERE
-        this.leaderboardHandler.save(9000, 8, "Celeste");
     }
     
     /**
@@ -50,7 +50,18 @@ public class LeaderboardUIController implements Initializable {
      */
     private ObservableList<PlayerScore> getItems(){
         ObservableList<PlayerScore> items = FXCollections.observableArrayList();
-        this.leaderboardHandler.getLeaderboard().forEach(e -> items.add(e));
+        //this.leaderboardHandler.getLeaderboard().forEach(e -> items.add(e));
+        //TODO remove
+        items.add(new PlayerScore(1500, 3, "Marco"));
+        items.add(new PlayerScore(100, 1, "Luigi"));
+        items.add(new PlayerScore(13000, 20, "Franco"));
+        items.add(new PlayerScore(4000, 5, "Giovanna"));
+        items.add(new PlayerScore(500, 2, "Francesco"));
+        items.add(new PlayerScore(3000, 4, "Riccardo"));
+        items.add(new PlayerScore(2500, 4, "Giovanna"));
+        items.add(new PlayerScore(200, 1, "Ashley"));
+        items.add(new PlayerScore(10, 1, "Luna"));
+        items.add(new PlayerScore(5, 0, "Perdente"));
         return items;
     }
 }
