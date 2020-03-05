@@ -102,25 +102,20 @@ public final class OptionsMenuUIController {
         backgroundImage.setLayoutY(backgroundImagePY * ScreenUtilities.getCurrentHeight() / 100 - backgroundImage.getFitHeight() / 2);
 
         //--------------------------------------------------RESOLUTION TEXT---------------------------------------------
-        /*if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
-            System.out.println("4K !");
-
+        if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
+            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/3840x2160Text.png"));
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getQHDHeight()) {
-            System.out.println("QHD !");
-            //resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/2560x1440.png"));
+            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/2560x1440Text.png"));
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getFHDHeight()) {
-            System.out.println("FHD !");
-            //resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1920x1080.png"));
+            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1920x1080Text.png"));
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDPHeight()) {
-            System.out.println("HDP !");
-            //resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1600x900.png"));
+            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1600x900Text.png"));
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDHeight()) {
-            System.out.println("HD !");
-            //resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1280x720.png"));
+            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1280x720Text.png"));
         } else {
             System.out.println("Resolution text image not found");
             System.exit(-1);
-        }*/
+        }
 
         //System.out.println(resolutionTextImage.getFitWidth() + " | " + resolutionTextImage.getFitHeight());
         resolutionTextImage.setScaleX(ScreenUtilities.getCurrentScaleFactor());

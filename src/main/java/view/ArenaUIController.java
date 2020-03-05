@@ -18,6 +18,8 @@ public final class ArenaUIController {
     @FXML
     private ImageView playerSpaceship;
 
+    
+    
     public void moveDown() {
         playerSpaceshipY = playerSpaceshipY + 1;
         System.out.println(playerSpaceshipX + " | " + playerSpaceshipY + " | " + playerSpaceshipAngle);

@@ -9,6 +9,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import view.ArenaUIController;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -18,9 +19,11 @@ public final class Main extends Application {
     private static Scene scene;
     private static Stage stageRef;
 
+    private view.MainMenuUIController mainMenuUIController;
+
     private static controller.KeyEvent keyEvent;
 
-   // Used to store stage position when a mouse button is pressed
+    // Used to store stage position when a mouse button is pressed
     private double stageX, stageY;
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
@@ -28,9 +31,15 @@ public final class Main extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
 
+        // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-        final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
+
+        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
+        final Pane root = fxmlLoader.load();
+        //mainMenuUIController = fxmlLoader.getController();
+
+        //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
         utilities.ScreenUtilities.initializeScreenSize();
         final double initialWidth = utilities.ScreenUtilities.getCurrentWidth();
