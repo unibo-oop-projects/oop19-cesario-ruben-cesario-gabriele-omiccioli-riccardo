@@ -22,9 +22,9 @@ public final class MainMenuUIController {
 
         FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-        KeyEvent keyEvent = new KeyEvent();
-        keyEvent = Main.getKeyEvent();
-        keyEvent.setArenaUIController((ArenaUIController) fxmlLoader.getController());
+        //KeyEvent keyEvent = new KeyEvent();
+        //keyEvent = Main.getKeyEvent();
+        //keyEvent.setArenaUIController((ArenaUIController) fxmlLoader.getController());
 
     }
 

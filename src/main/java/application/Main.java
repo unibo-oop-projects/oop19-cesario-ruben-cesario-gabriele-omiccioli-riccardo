@@ -4,12 +4,14 @@ import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import view.ArenaUIController;
+import view.MainMenuUIController;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -19,7 +21,7 @@ public final class Main extends Application {
     private static Scene scene;
     private static Stage stageRef;
 
-    private view.MainMenuUIController mainMenuUIController;
+    private static MainMenuUIController mainMenuUIController;
 
     private static controller.KeyEvent keyEvent;
 
@@ -35,9 +37,9 @@ public final class Main extends Application {
         setStage(stage);
 
 
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
         final Pane root = fxmlLoader.load();
-        //mainMenuUIController = fxmlLoader.getController();
+        mainMenuUIController = fxmlLoader.getController();
 
         //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
@@ -53,7 +55,8 @@ public final class Main extends Application {
 
         /* stage not resizable */
         //stage.setResizable(false);
-
+        stage.fullScreenExitHintProperty().set("");
+        stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
         stage.setScene(scene);
         stage.show();
         stage.toFront();
@@ -105,6 +108,10 @@ public final class Main extends Application {
 
     public static Stage getStage() {
         return stageRef;
+    }
+
+    public static MainMenuUIController getMainMenuUIController() {
+        return mainMenuUIController;
     }
 
     public static controller.KeyEvent getKeyEvent() {

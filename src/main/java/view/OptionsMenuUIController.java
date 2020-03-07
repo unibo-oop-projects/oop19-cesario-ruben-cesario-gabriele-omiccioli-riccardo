@@ -1,36 +1,49 @@
 package view;
 
+import application.Main;
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 import utilities.ImageLoader;
 import utilities.ScreenUtilities;
 
 /* The Controller related to the optionsMenu.fxml GUI.
- *
  */
 public final class OptionsMenuUIController {
 
+    // X and Y positions of the backgorundImage in percentage relative to the stage.
     private final double backgroundImagePX = 50;
     private final double backgroundImagePY = 50;
 
+    // X and Y positions of the resolutionTextImage in percentage relative to the stage.
     private final double resolutionTextImagePX = 50;
     private final double resolutionTextImagePY = 40;
 
+    // X and Y positions of the resolutionLeftArrowButton in percentage relative to the stage.
     private final double resolutionLeftArrowButtonPX = 35;
     private final double resolutionLeftArrowButtonPY = 40;
 
+    // X and Y positions of the reoslutionRightArrowButton in percentage relative to the stage.
     private final double resolutionRightArrowButtonPX = 65;
     private final double resolutionRightArrowButtonPY = 40;
 
+    // X and Y positions of the screenModeTextImage in percentage relative to the stage.
     private final double screenModeTextImagePX = 50;
     private final double screenModeTextImagePY = 60;
 
+    // X and Y positions of the screenModeLeftArrowButton in percentage relative to the stage.
     private final double screenModeLeftArrowButtonPX = 35;
     private final double screenModeLeftArrowButtonPY = 60;
 
+    // X and Y positions of the screenModeRightArrowButton in percentage relative to the stage.
     private final double screenModeRightArrowButtonPX = 65;
     private final double screenModeRightArrowButtonPY = 60;
+
+    /* Boolean value used to set if images are rendered with smooth property.
+     * (for the moment it can only be changed in the source code depending on the game performance)
+     */
+    private boolean smoothImages = false;
 
     @FXML
     private Rectangle background;
@@ -59,11 +72,7 @@ public final class OptionsMenuUIController {
     @FXML
     public void resolutionLeftArrowClicked() {
         System.out.println("Resolution left arrow clicked");
-        /*File file = new File("resources/images/texts/1920x1080textImage.png");
-        Image image = new Image(file.toURI().toString());
-        resolutionImage.setImage(image);
-        resolutionImage.setLayoutX(Main.getStage().getWidth() / 2);
-        resolutionImage.setLayoutY(Main.getStage().getHeight() / 2);*/
+        Main.getStage().setFullScreen(false);
         ScreenUtilities.setPreviousResolution();
         this.draw();
     }
@@ -71,6 +80,7 @@ public final class OptionsMenuUIController {
     @FXML
     public void resolutionRightArrowClicked() {
         System.out.println("Resolution right arrow clicked");
+        Main.getStage().setFullScreen(false);
         ScreenUtilities.setNextResolution();
         this.draw();
     }
@@ -78,88 +88,100 @@ public final class OptionsMenuUIController {
     @FXML
     public void screenModeLeftArrowClicked() {
         System.out.println("Screen mode left arrow clicked");
+        if (Main.getStage().isFullScreen()) { 
+        Main.getStage().setFullScreen(false);
+        this.draw();
+        } else if (ScreenUtilities.screenResolutionIsAllowed()) {
+            ScreenUtilities.setMaxResolution();
+            Main.getStage().setFullScreen(true);
+            this.draw();
+        }
     }
 
     @FXML
     public void screenModeRightArrowClicked() {
         System.out.println("Screen mode right arrow clicked");
+        if (Main.getStage().isFullScreen()) { 
+            Main.getStage().setFullScreen(false);
+            this.draw();
+        } else if (ScreenUtilities.screenResolutionIsAllowed()) {
+            ScreenUtilities.setMaxResolution();
+            Main.getStage().setFullScreen(true);
+            this.draw();
+        }
     }
 
     public void draw() {
-        //view.DrawOptionsMenu.resize(this);
-        //view.DrawOptionsMenu.reposition(this);
-
         //--------------------------------------------------BACKGROUND--------------------------------------------------
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
 
         //--------------------------------------------------BACKGROUND IMAGE--------------------------------------------
-        backgroundImage.setImage(ImageLoader.loadImage("resources/images/menuBackground.png"));
-        //backgroundImage.setFitWidth(backgroundImage.imageProperty().get().getWidth());
-        //backgroundImage.setFitHeight(backgroundImage.imageProperty().get().getHeight());
-        backgroundImage.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        backgroundImage.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        backgroundImage.setLayoutX(backgroundImagePX * ScreenUtilities.getCurrentWidth() / 100 - backgroundImage.getFitWidth() / 2);
-        backgroundImage.setLayoutY(backgroundImagePY * ScreenUtilities.getCurrentHeight() / 100 - backgroundImage.getFitHeight() / 2);
+        resizeAndReposition(backgroundImage, backgroundImagePX, backgroundImagePY);
 
         //--------------------------------------------------RESOLUTION TEXT---------------------------------------------
+        String path = null;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
-            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/3840x2160Text.png"));
+            path = "resources/images/texts/3840x2160Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getQHDHeight()) {
-            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/2560x1440Text.png"));
+            path = "resources/images/texts/2560x1440Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getFHDHeight()) {
-            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1920x1080Text.png"));
+            path = "resources/images/texts/1920x1080Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDPHeight()) {
-            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1600x900Text.png"));
+            path = "resources/images/texts/1600x900Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDHeight()) {
-            resolutionTextImage.setImage(ImageLoader.loadImage("resources/images/texts/1280x720Text.png"));
+            path = "resources/images/texts/1280x720Text.png";
         } else {
             System.out.println("Resolution text image not found");
             System.exit(-1);
         }
-
-        //System.out.println(resolutionTextImage.getFitWidth() + " | " + resolutionTextImage.getFitHeight());
-        resolutionTextImage.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        resolutionTextImage.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        //System.out.println(resolutionTextImage.getFitWidth() + " | " + resolutionTextImage.getFitHeight());
-        //System.out.println(resolutionTextImage.getFitWidth() * ScreenUtilities.getCurrentScaleFactor() + " | " + resolutionTextImage.getFitHeight() * ScreenUtilities.getCurrentScaleFactor());
-        resolutionTextImage.setLayoutX(resolutionTextImagePX * ScreenUtilities.getCurrentWidth() / 100 - resolutionTextImage.getFitWidth() / 2);
-        resolutionTextImage.setLayoutY(resolutionTextImagePY * ScreenUtilities.getCurrentHeight() / 100 - resolutionTextImage.getFitHeight() / 2);
-        //System.out.println(resolutionTextImage.getLayoutX() + " | " + resolutionTextImage.getLayoutY());
+        Image image = ImageLoader.loadImage(path);
+        resolutionTextImage.setImage(image);
+        resolutionTextImage.setFitWidth(image.getWidth());
+        resolutionTextImage.setFitHeight(image.getHeight());
+        resizeAndReposition(resolutionTextImage, resolutionTextImagePX, resolutionTextImagePY);
 
         //--------------------------------------------------RESOLUTION LEFT ARROW---------------------------------------
-        //resolutionLeftArrowButton.setImage(ImageLoader.loadImage("resources/images/buttons/leftArrowButton.png"));
-        resolutionLeftArrowButton.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        resolutionLeftArrowButton.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        resolutionLeftArrowButton.setLayoutX(resolutionLeftArrowButtonPX * ScreenUtilities.getCurrentWidth() / 100 - resolutionLeftArrowButton.getFitWidth() / 2);
-        resolutionLeftArrowButton.setLayoutY(resolutionLeftArrowButtonPY * ScreenUtilities.getCurrentHeight() / 100 - resolutionLeftArrowButton.getFitHeight() / 2);
+        resizeAndReposition(resolutionLeftArrowButton, resolutionLeftArrowButtonPX, resolutionLeftArrowButtonPY);
 
         //--------------------------------------------------RESOLUTION RIGHT ARROW--------------------------------------
-        //resolutionRightArrowButton.setImage(ImageLoader.loadImage("resources/images/buttons/rightArrowButton.png"));
-        resolutionRightArrowButton.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        resolutionRightArrowButton.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        resolutionRightArrowButton.setLayoutX(resolutionRightArrowButtonPX * ScreenUtilities.getCurrentWidth() / 100 - resolutionRightArrowButton.getFitWidth() / 2);
-        resolutionRightArrowButton.setLayoutY(resolutionRightArrowButtonPY * ScreenUtilities.getCurrentHeight() / 100 - resolutionRightArrowButton.getFitHeight() / 2);
+        resizeAndReposition(resolutionRightArrowButton, resolutionRightArrowButtonPX, resolutionRightArrowButtonPY);
 
         //--------------------------------------------------SCREEN MODE TEXT--------------------------------------------
-        screenModeTextImage.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        screenModeTextImage.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        screenModeTextImage.setLayoutX(screenModeTextImagePX * ScreenUtilities.getCurrentWidth() / 100 - screenModeTextImage.getFitWidth() / 2);
-        screenModeTextImage.setLayoutY(screenModeTextImagePY * ScreenUtilities.getCurrentHeight() / 100 - screenModeTextImage.getFitHeight() / 2);
+        if (Main.getStage().isFullScreen()) {
+            path = "resources/images/texts/fullscreenText.png";
+        } else {
+            path = "resources/images/texts/windowedText.png";
+        }
+        image = ImageLoader.loadImage(path);
+        screenModeTextImage.setImage(image);
+        screenModeTextImage.setFitWidth(image.getWidth());
+        screenModeTextImage.setFitHeight(image.getHeight());
+        resizeAndReposition(screenModeTextImage, screenModeTextImagePX, screenModeTextImagePY);
 
         //--------------------------------------------------RESOLUTION LEFT ARROW---------------------------------------
-        //resolutionLeftArrowButton.setImage(ImageLoader.loadImage("resources/images/buttons/leftArrowButton.png"));
-        screenModeLeftArrowButton.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        screenModeLeftArrowButton.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        screenModeLeftArrowButton.setLayoutX(screenModeLeftArrowButtonPX * ScreenUtilities.getCurrentWidth() / 100 - screenModeLeftArrowButton.getFitWidth() / 2);
-        screenModeLeftArrowButton.setLayoutY(screenModeLeftArrowButtonPY * ScreenUtilities.getCurrentHeight() / 100 - screenModeLeftArrowButton.getFitHeight() / 2);
+        resizeAndReposition(screenModeLeftArrowButton, screenModeLeftArrowButtonPX, screenModeLeftArrowButtonPY);
 
         //--------------------------------------------------RESOLUTION RIGHT ARROW--------------------------------------
-        //resolutionRightArrowButton.setImage(ImageLoader.loadImage("resources/images/buttons/rightArrowButton.png"));
-        screenModeRightArrowButton.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        screenModeRightArrowButton.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        screenModeRightArrowButton.setLayoutX(screenModeRightArrowButtonPX * ScreenUtilities.getCurrentWidth() / 100 - screenModeRightArrowButton.getFitWidth() / 2);
-        screenModeRightArrowButton.setLayoutY(screenModeRightArrowButtonPY * ScreenUtilities.getCurrentHeight() / 100 - screenModeRightArrowButton.getFitHeight() / 2);
+        resizeAndReposition(screenModeRightArrowButton, screenModeRightArrowButtonPX, screenModeRightArrowButtonPY);
+    }
 
+    /*private void resize(final ImageView image) {
+        image.setSmooth(smoothImages);
+        image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+    }
+
+    private void reposition(final ImageView image, final double x, final double y) {
+        image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
+        image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
+    }*/
+
+    private void resizeAndReposition(final ImageView image, final double x, final double y) {
+        image.setSmooth(smoothImages);
+        image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+        image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
+        image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
     }
 
 }
