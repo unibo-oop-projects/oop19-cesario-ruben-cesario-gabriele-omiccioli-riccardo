@@ -3,8 +3,9 @@ package application;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.ImageCursor;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyCode;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -49,14 +50,17 @@ public final class Main extends Application {
 
         scene = new Scene(root, initialWidth, initialHeight);
 
+        // Setting mouse cursor image
+        Image image = utilities.ImageLoader.loadImage("resources/images/mousePointer.png");
+        scene.setCursor(new ImageCursor(image));
 
         stage.initStyle(StageStyle.UNDECORATED);
         stage.centerOnScreen();
 
-        /* stage not resizable */
-        //stage.setResizable(false);
+        // Disabled full screen text and exit full screen with ESC key
         stage.fullScreenExitHintProperty().set("");
         stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
+
         stage.setScene(scene);
         stage.show();
         stage.toFront();
@@ -75,8 +79,11 @@ public final class Main extends Application {
          * at the instant that the mouse button was pressed
          */
         final EventHandler<MouseEvent> mouseDraggedHandler = event -> {
-            stage.setX(stageX + (event.getScreenX() - mouseX));
-            stage.setY(stageY + (event.getScreenY() - mouseY));
+            // If the stage is in full screen it is not possible to move it by mouse drag
+            if (!stage.isFullScreen()) {
+                stage.setX(stageX + (event.getScreenX() - mouseX));
+                stage.setY(stageY + (event.getScreenY() - mouseY));
+            }
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
