@@ -4,13 +4,8 @@ import java.io.IOException;
 import application.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
-import view.ArenaUIController;
 
 public class KeyEvent {
-
-    private ArenaUIController arenaUIController;
-
-    private static final double ASPECT_RATIO = 16.0 / 9.0;
 
     public KeyEvent() {
 
@@ -38,16 +33,16 @@ public class KeyEvent {
             }
             break;
         case UP:
-            arenaUIController.moveUp();
+
             break;
         case DOWN:
-            arenaUIController.moveDown();
+
             break;
         case LEFT:
-            arenaUIController.moveLeft();
+
             break;
         case RIGHT:
-            arenaUIController.moveRight();
+
             break;
         case END:
             System.exit(0);
@@ -58,7 +53,4 @@ public class KeyEvent {
 
     }
 
-    public final void setArenaUIController(final ArenaUIController a) {
-        this.arenaUIController = a;
-    }
 }
