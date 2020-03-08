@@ -12,6 +12,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import utilities.ScreenUtilities;
+import utilities.UIUtilities;
 import view.MainMenuUIController;
 
 /**
@@ -21,8 +23,6 @@ public final class Main extends Application {
 
     private static Scene scene;
     private static Stage stageRef;
-
-    private static MainMenuUIController mainMenuUIController;
 
     private static controller.KeyEvent keyEvent;
 
@@ -37,18 +37,17 @@ public final class Main extends Application {
         // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-
         FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
         final Pane root = fxmlLoader.load();
-        mainMenuUIController = fxmlLoader.getController();
+        UIUtilities.setMainMenuUIController(fxmlLoader.getController());
 
         //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
-        utilities.ScreenUtilities.initializeScreenSize();
-        final double initialWidth = utilities.ScreenUtilities.getCurrentWidth();
-        final double initialHeight = utilities.ScreenUtilities.getCurrentHeight();
+        // Calculating best initial resolution of the game.
+        ScreenUtilities.initializeScreenSize();
 
-        scene = new Scene(root, initialWidth, initialHeight);
+        scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        ((MainMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
         Image image = utilities.ImageLoader.loadImage("resources/images/mousePointer.png");
@@ -115,10 +114,6 @@ public final class Main extends Application {
 
     public static Stage getStage() {
         return stageRef;
-    }
-
-    public static MainMenuUIController getMainMenuUIController() {
-        return mainMenuUIController;
     }
 
     public static controller.KeyEvent getKeyEvent() {

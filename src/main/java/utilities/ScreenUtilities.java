@@ -167,12 +167,30 @@ public final class ScreenUtilities {
     }
 
     /**
+     * @param position the X position in percentage on the stage.
+     * @param offset the width in pixels of the object.
+     * @return The X position in pixels of the percentage position on the stage considering the offset given by the width of the object.
+     */
+    public static double getPercXPos(final double position, final double offset) {
+        return position * currentWidth / 100 - offset / 2;
+    }
+
+    /**
      * @param position the Y position in percentage on the stage.
      * @param image the image whose position needs to be calculated.
      * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the image.
      */
     public static double getPercYPos(final double position, final ImageView image) {
         return position * currentHeight / 100 - image.getFitHeight() / 2;
+    }
+
+    /**
+     * @param position the Y position in percentage on the stage.
+     * @param offset the height in pixels of the object.
+     * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the object.
+     */
+    public static double getPercYPos(final double position, final double offset) {
+        return position * currentHeight / 100 - offset / 2;
     }
 
     /**

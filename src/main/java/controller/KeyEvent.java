@@ -4,6 +4,7 @@ import java.io.IOException;
 import application.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
+import view.MainMenuUIController;
 
 public class KeyEvent {
 
@@ -26,11 +27,18 @@ public class KeyEvent {
             utilities.ScreenUtilities.setPreviousResolution();
             break;
         case ESCAPE:
+            //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
+            FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
+            //fxmlLoader.setController(utilities.UIUtilities.getMainMenuUIController());
+            utilities.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
             try {
-                Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
+                Main.getScene().setRoot(fxmlLoader.load());
             } catch (IOException e) {
+                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
+            //utilities.UIUtilities.getMainMenuUIController().draw();
+            ((MainMenuUIController) fxmlLoader.getController()).draw();
             break;
         case UP:
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.text.*?>
 <?import javafx.scene.image.*?>
 <?import java.lang.*?>
 <?import javafx.scene.control.*?>
@@ -8,32 +9,35 @@
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainMenuUIController">
 
   <children>
-      <ImageView id="backgroundImage" fx:id="mainMenuBackgroundImage" fitHeight="900.0" fitWidth="1600.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="backgroundImage" fx:id="mainMenuBackgroundImage" fitHeight="2160.0" fitWidth="3840.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/mainMenuBackground.png" />
          </image>
       </ImageView>
-      <ImageView id="startButton" fx:id="startButton" fitHeight="83.0" fitWidth="417.0" layoutX="592.0" layoutY="300.0" onMouseClicked="#startButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="startButton" fx:id="startButton" fitHeight="200.0" fitWidth="1000.0" layoutX="1420.0" layoutY="764.0" onMouseClicked="#startButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/startButton.png" />
          </image>
       </ImageView>
-      <ImageView id="leaderboardButton" fx:id="leaderboardButton" fitHeight="83.0" fitWidth="354.0" layoutX="623.0" layoutY="450.0" onMouseClicked="#leaderboardButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="leaderboardButton" fx:id="leaderboardButton" fitHeight="200.0" fitWidth="850.0" layoutX="1495.0" layoutY="1088.0" onMouseClicked="#leaderboardButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/leaderboardButton.png" />
          </image>
       </ImageView>
-      <ImageView id="optionsButton" fx:id="optionsButton" fitHeight="83.0" fitWidth="229.0" layoutX="686.0" layoutY="600.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="optionsButton" fx:id="optionsButton" fitHeight="200.0" fitWidth="550.0" layoutX="1645.0" layoutY="1412.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/optionsButton.png" />
          </image>
       </ImageView>
-      <ImageView id="quitButton" fx:id="quitButton" fitHeight="83.0" fitWidth="146.0" layoutX="727.0" layoutY="750.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="quitButton" fx:id="quitButton" fitHeight="200.0" fitWidth="350.0" layoutX="1745.0" layoutY="1736.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/quitButton.png" />
          </image>
       </ImageView>
-      <Label id="label" fx:id="label" layoutX="1510.0" layoutY="870.0" text="OverGit V1.0" textFill="GAINSBORO" />
+      <Label id="label" fx:id="label" layoutX="2147.0" layoutY="2059.0" prefHeight="73.0" prefWidth="1620.0" text="Cesario Ruben, Cesario Jahrim Gabriele, Omiccioli Riccardo - OverGit V1.0" textFill="#404040">
+         <font>
+            <Font size="50.0" />
+         </font></Label>
   </children>
 
 </Pane>
