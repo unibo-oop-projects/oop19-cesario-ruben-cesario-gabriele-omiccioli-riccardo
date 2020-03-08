@@ -14,10 +14,10 @@ public interface Weapon {
      * Creates one or more projectiles according to position of the 
      * user of this weapon and the target aimed.
      * @param origin : position of the user of this weapon
-     * @param target : target aimed by the user of this weapon
+     * @param direction : direction of the shots in radians
      * @return the projectiles created by shooting this weapon
      */
-    Collection<Projectile> shoot(Point2D origin, Point2D target);
+    Collection<Projectile> shoot(Point2D origin, double direction);
 
     /*CLASS SETTERS & GETTERS------------------------------------------------
     public Projectile getProjectile();

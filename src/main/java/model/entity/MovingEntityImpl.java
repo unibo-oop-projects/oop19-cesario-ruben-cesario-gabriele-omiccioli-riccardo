@@ -2,20 +2,20 @@ package model.entity;
 
 import utilities.Point2D;
 import utilities.Vector2D;
+import utilities.Vector2DImpl;
 import view.sprite.Sprite;
 
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 
-    /* TODO: private static final Vector DEFAULT_SPEED */
-    // private static final double DEFAULT_RADIUS = 0;
+    private static final Vector2D DEFAULT_SPEED = new Vector2DImpl(0, 0);
+    private static final double DEFAULT_RADIUS = 0;
 
     private Vector2D speed;
     private double radius;
 
-    /* TODO:
-    public MovingEntityImpl(Point position, Sprite sprite, double radiantAngle) {
+    public MovingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle) {
         this(position, sprite, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
-    }*/
+    }
 
     public MovingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle, final Vector2D speed, final double radius) {
         super(position, sprite, radiantAngle);
@@ -28,8 +28,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public void move() {
-        //TODO <----------------------------------------------------------------------------------------------------
-        //this.resetPosition(this.getPosition().translate(this.speed.components()));
+        this.resetPosition(this.getPosition().translate(this.speed.components()));
     }
 
     /**
@@ -37,8 +36,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public void resetSpeed(final Vector2D newSpeed) {
-        //TODO <----------------------------------------------------------------------------------------------------
-        //this.speed = newSpeed;
+        this.speed = newSpeed;
     }
 
     /**
@@ -46,8 +44,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public void accelerate(final Vector2D acceleration) {
-      //TODO <----------------------------------------------------------------------------------------------------
-        //speed.add(acceleration);
+        speed.add(acceleration);
     }
 
     /**
