@@ -2,7 +2,6 @@ package model.ship;
 
 import java.util.Collection;
 import model.entity.MovingEntity;
-import utilities.Point2D;
 import model.weapon.Weapon.Projectile;
 
 /**
@@ -16,10 +15,9 @@ public interface SpaceShip extends MovingEntity {
     /**
      * Makes this ship shoot with all its ready weapons, aiming at a certain
      * target on the stage.
-     * @param target : target aimed by the ship
      * @return the projectiles shot by the ship
      */
-    Collection<Projectile> shoot(Point2D target);
+    Collection<Projectile> shoot();
 
     /**
      * Slows down this ship according to its drag and possibly other ship
@@ -48,6 +46,7 @@ public interface SpaceShip extends MovingEntity {
      */
     boolean isDestroyed();
 
+    //TODO: when implementing upgrades
     /* TO_DECIDE : POSSIBLE UPGRADES FROM CONSUMABLES-----------------------
     public void upgradeMaxHealth...
     default public void downgradeMaxHealth...
@@ -62,22 +61,5 @@ public interface SpaceShip extends MovingEntity {
     default public void downgradeWeaponDamage...
     ...
     ------------------------------------------------------------------------*/
-
-    /*CLASS SETTERS & GETTERS------------------------------------------------
-    public int getHealth();
-    public void setHealth(int newHealth);
-
-    public int getMaxHealth();
-    public void setMaxHealth(int newMaxHealth);
-
-    public double getMaxSpeed();
-    public void setMaxSpeed(double newMaxSpeed);
-
-    public double getDrag();
-    public void setDrag(double newDrag);
-
-    public Collection<Weapon> getWeapons();
-    public void setWeapons(Collection<Weapon> newWeapons);
-    -------------------------------------------------------------------------*/
 
 }

@@ -22,8 +22,8 @@ public class BasicWeapon implements Weapon {
      * {@inheritDoc}
      */
     @Override
-    public final Collection<Projectile> shoot(final Point2D origin, final double direction) {
-        return Set.of(new StandardProjectile(origin, PROJECTILE_TEMPLATE.sprite, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
+    public Collection<Projectile> shoot(final Point2D origin, final double direction) {
+        return Set.of(new StandardProjectile(PROJECTILE_TEMPLATE.sprite, origin, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
                                              PROJECTILE_TEMPLATE.radius, PROJECTILE_TEMPLATE.damage));
     }
 
@@ -41,8 +41,8 @@ public class BasicWeapon implements Weapon {
 
         private final int damage;
 
-        public StandardProjectile(final Point2D position, final Sprite sprite, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
-            super(position, sprite, radiantAngle, speed, radius);
+        public StandardProjectile(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
+            super(sprite, position, radiantAngle, speed, radius);
             this.damage = damage;
         }
 
@@ -50,7 +50,7 @@ public class BasicWeapon implements Weapon {
          * {@inheritDoc}
          */
         @Override
-        public final int getDamage() {
+        public int getDamage() {
             return this.damage;
         }
     }
@@ -78,7 +78,7 @@ public class BasicWeapon implements Weapon {
          * Returns the sprite of projectiles of this template.
          * @return the sprite of projectiles of this template.
          */
-        public final Sprite getSprite() {
+        public Sprite getSprite() {
             return sprite;
         }
 
@@ -86,7 +86,7 @@ public class BasicWeapon implements Weapon {
          * Returns the initial speed of projectiles of this template.
          * @return the initial speed of projectiles of this template.
          */
-        public final double getSpeed() {
+        public double getSpeed() {
             return speed;
         }
 
@@ -94,7 +94,7 @@ public class BasicWeapon implements Weapon {
          * Returns the radius of the circles occupied by projectiles of this template.
          * @return the radius of the circles occupied by projectiles of this template
          */
-        public final double getRadius() {
+        public double getRadius() {
             return radius;
         }
 
@@ -102,7 +102,7 @@ public class BasicWeapon implements Weapon {
          * Returns the damage dealt by projectiles of this template.
          * @return the damage dealt by projectiles of this template.
          */
-        public final int getDamage() {
+        public int getDamage() {
             return damage;
         }
         /*-----------------------------------------------------------------*/

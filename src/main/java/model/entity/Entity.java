@@ -9,15 +9,15 @@ import view.sprite.Sprite;
 public interface Entity {
 
     /**
-     * Changes the position of this entity instantaneously.
-     * @param newPosition : the new position of this entity.
-     */
-    void resetPosition(Point2D newPosition);
-
-    /**
      * Returns the image associated with this entity.
      * @return the image associated with this entity.
      */
     Sprite getSprite();
+
+    /**
+     * Changes the position of this entity instantaneously.
+     * @param newPosition : the new position of this entity.
+     */
+    void resetPosition(Point2D newPosition);
 
 }

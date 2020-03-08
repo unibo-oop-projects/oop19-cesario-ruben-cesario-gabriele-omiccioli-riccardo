@@ -13,12 +13,16 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
     private Vector2D speed;
     private double radius;
 
-    public MovingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle) {
-        this(position, sprite, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
+    public MovingEntityImpl() {
+        super();
+        this.speed = DEFAULT_SPEED;
+        this.radius = DEFAULT_RADIUS;
     }
-
-    public MovingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle, final Vector2D speed, final double radius) {
-        super(position, sprite, radiantAngle);
+    public MovingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle) {
+        this(sprite, position, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
+    }
+    public MovingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
+        super(sprite, position, radiantAngle);
         this.speed = speed;
         this.radius = radius;
     }

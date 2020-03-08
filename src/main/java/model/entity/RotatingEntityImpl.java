@@ -9,11 +9,15 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
 
     private double radiantAngle;
 
-    public RotatingEntityImpl(final Point2D position, final Sprite sprite) {
-        this(position, sprite, DEFAULT_ANGLE);
+    public RotatingEntityImpl() {
+        super();
+        this.radiantAngle = DEFAULT_ANGLE;
     }
-    public RotatingEntityImpl(final Point2D position, final Sprite sprite, final double radiantAngle) {
-        super(position, sprite);
+    public RotatingEntityImpl(final Sprite sprite, final Point2D position) {
+        this(sprite, position, DEFAULT_ANGLE);
+    }
+    public RotatingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle) {
+        super(sprite, position);
         this.radiantAngle = radiantAngle;
     }
 

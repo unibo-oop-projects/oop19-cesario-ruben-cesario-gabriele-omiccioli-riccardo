@@ -1,50 +1,58 @@
 package model.entity;
 
 import utilities.Point2D;
+import utilities.Point2DImpl;
 import view.sprite.Sprite;
+import view.sprite.SpriteImpl;
 
 public class EntityImpl implements Entity {
 
-    /* TODO: private static final Sprite DEFAULT_SPRITE = ... 
-     *       private static final Point DEFAULT_POSITION = ... */
+    private static final Sprite DEFAULT_SPRITE = new SpriteImpl(null); 
+    private static final Point2D DEFAULT_POSITION = new Point2DImpl(0, 0);
 
-    private Point2D position;
     private Sprite sprite;
+    private Point2D position;
 
-    /* TODO:
     public EntityImpl() {
-        this(DEFAULT_POSITION, DEFAULT_SPRITE);
-    }*/ 
-    public EntityImpl(final Point2D position, final Sprite sprite) {
-        this.position = position;
+        this(DEFAULT_SPRITE, DEFAULT_POSITION);
+    }
+
+    public EntityImpl(final Sprite sprite, final Point2D position) {
         this.sprite = sprite;
+        this.position = position;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public final void resetPosition(final Point2D newPosition) {
-        this.position = newPosition;
-    }
-
-    @Override
-    public final Sprite getSprite() {
+    public Sprite getSprite() {
         return this.sprite;
     }
 
-    /*SETTERS & GETTERS------------------------------------------------*/
     /**
-     * Returns the position of this entity.
-     * @return the position of this entity.
+     * {@inheritDoc}
      */
-    public Point2D getPosition() {
-        return position;
+    @Override
+    public void resetPosition(final Point2D newPosition) {
+        this.position = newPosition;
     }
 
+    /*SETTERS & GETTERS------------------------------------------------*/
     /**
      * Changes the sprite of this entity into a new sprite.
      * @param newSprite : the sprite which will replace the sprite of this entity.
      */
     public void setSprite(final Sprite newSprite) {
         this.sprite = newSprite;
+    }
+
+    /**
+     * Returns the position of this entity.
+     * @return the position of this entity.
+     */
+    public Point2D getPosition() {
+        return position;
     }
     /*-----------------------------------------------------------------*/
 

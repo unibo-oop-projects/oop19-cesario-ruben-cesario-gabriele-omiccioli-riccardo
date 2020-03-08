@@ -33,4 +33,6 @@ public interface Vector2D {
         return this.add(vector.opposite());
     }
 
+    //TODO: Vector2D multiply(double scalar);
+
 }
