@@ -34,7 +34,6 @@ public class KeyEvent {
             try {
                 Main.getScene().setRoot(fxmlLoader.load());
             } catch (IOException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
             //utilities.UIUtilities.getMainMenuUIController().draw();

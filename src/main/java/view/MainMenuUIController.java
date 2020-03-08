@@ -34,8 +34,8 @@ public final class MainMenuUIController {
     private final double quitButtonPY = 85;
 
     // X and Y positions of the label in percentage relative to the stage.
-    private final double labelPX = 77;
-    private final double labelPY = 97;
+    private final double labelPX = 82;
+    private final double labelPY = 98;
 
     @FXML
     private ImageView mainMenuBackgroundImage;
@@ -85,7 +85,11 @@ public final class MainMenuUIController {
     @FXML
     public void quitButtonClicked() throws IOException {
         System.out.println("Quit button clicked");
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quitMenu.fxml")));
+        //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quitMenu.fxml")));
+        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/quitMenu.fxml"));
+        Main.getScene().setRoot(fxmlLoader.load());
+        QuitMenuDrawer.setController(fxmlLoader.getController());
+        QuitMenuDrawer.draw();
     }
 
     public void draw() {

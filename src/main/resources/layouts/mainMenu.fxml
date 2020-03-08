@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.image.*?>
 <?import java.lang.*?>
@@ -34,10 +35,13 @@
             <Image url="@../../../../resources/images/buttons/quitButton.png" />
          </image>
       </ImageView>
-      <Label id="label" fx:id="label" layoutX="2147.0" layoutY="2059.0" prefHeight="73.0" prefWidth="1620.0" text="Cesario Ruben, Cesario Jahrim Gabriele, Omiccioli Riccardo - OverGit V1.0" textFill="#404040">
+      <Label id="label" fx:id="label" layoutX="2501.0" layoutY="2089.0" prefHeight="58.0" prefWidth="1295.0" text="Cesario Ruben, Cesario Jahrim Gabriele, Omiccioli Riccardo - OverGit V1.0" textAlignment="CENTER" textFill="#252525">
          <font>
-            <Font size="50.0" />
-         </font></Label>
+            <Font size="40.0" />
+         </font>
+         <effect>
+            <DropShadow height="80.0" radius="40.0" spread="0.8" width="80.0" />
+         </effect></Label>
   </children>
 
 </Pane>
