@@ -24,7 +24,7 @@ public final class Main extends Application {
     private static Scene scene;
     private static Stage stageRef;
 
-    private static controller.KeyEvent keyEvent;
+    private static controller.KeyEventImpl keyEvent;
 
     // Used to store stage position when a mouse button is pressed
     private double stageX, stageY;
@@ -86,12 +86,17 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
-        // Keyboard key pressed handler
-        keyEvent = new controller.KeyEvent();
+        // Keyboard key handler
+        keyEvent = new controller.KeyEventImpl();
         final EventHandler<KeyEvent> keyPressedHandler = event -> {
-            keyEvent.keyAction(event.getCode());
+            keyEvent.keyPressed(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
+        final EventHandler<KeyEvent> keyReleasedHandler = event -> {
+            keyEvent.keyReleased(event.getCode());
+        };
+        stage.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedHandler);
+
     }
 
     /**
@@ -116,7 +121,7 @@ public final class Main extends Application {
         return stageRef;
     }
 
-    public static controller.KeyEvent getKeyEvent() {
+    public static controller.KeyEventImpl getKeyEvent() {
         return keyEvent;
     }
 }

@@ -1,63 +1,48 @@
 package controller;
 
-import java.io.IOException;
-import application.Main;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
-import view.MainMenuUIController;
 
-public class KeyEvent {
+/**
+ * Necessary to memorize and set the state of the pressed keys in order to make possible a "virtual" n-key rollover.
+ */
 
-    public KeyEvent() {
+public interface KeyEvent {
 
-    }
     /**
-     * 
+     * Sets the state of a key to pressed.
      * @param key
-     * @return 
      */
-    public void keyAction(final KeyCode key) {
-        System.out.println(key);
+    void keyPressed(KeyCode key);
 
-        switch (key) {
-        case PERIOD:
-            utilities.ScreenUtilities.setNextResolution();
-            break;
-        case COMMA:
-            utilities.ScreenUtilities.setPreviousResolution();
-            break;
-        case ESCAPE:
-            //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
-            FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
-            //fxmlLoader.setController(utilities.UIUtilities.getMainMenuUIController());
-            utilities.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
-            try {
-                Main.getScene().setRoot(fxmlLoader.load());
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            //utilities.UIUtilities.getMainMenuUIController().draw();
-            ((MainMenuUIController) fxmlLoader.getController()).draw();
-            break;
-        case UP:
+    /**
+     * Sets the state of a key to not pressed.
+     * @param key
+     */
+    void keyReleased(KeyCode key);
+ 
+    /**
+     * @return The state of the UP key.
+     */
+    boolean isUpPressed();
 
-            break;
-        case DOWN:
+    /**
+     * @return The state of the DOWN key.
+     */
+    boolean isDownPressed();
 
-            break;
-        case LEFT:
+    /**
+     * @return The state of the LEFT key.
+     */
+    boolean isLeftPressed();
 
-            break;
-        case RIGHT:
+    /**
+     * @return The state of the RIGHT key.
+     */
+    boolean isRightPressed();
 
-            break;
-        case END:
-            System.exit(0);
-            break;
-        default:
-            break;
-        }
-
-    }
+    /**
+     * @return The state of the SPACE key.
+     */
+    boolean isSpacePressed();
 
 }
