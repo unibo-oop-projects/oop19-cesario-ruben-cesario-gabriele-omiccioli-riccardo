@@ -3,7 +3,6 @@ package model.entity;
 import utilities.Point2D;
 import utilities.Vector2D;
 import utilities.Vector2DImpl;
-import view.sprite.Sprite;
 
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 
@@ -18,11 +17,11 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
         this.speed = DEFAULT_SPEED;
         this.radius = DEFAULT_RADIUS;
     }
-    public MovingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle) {
-        this(sprite, position, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
+    public MovingEntityImpl(final Point2D position, final double radiantAngle) {
+        this(position, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
     }
-    public MovingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
-        super(sprite, position, radiantAngle);
+    public MovingEntityImpl(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
+        super(position, radiantAngle);
         this.speed = speed;
         this.radius = radius;
     }
@@ -125,7 +124,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public String toString() {
-        return "MovingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite()
+        return "MovingEntityImpl [ID=" + this.getID() + ", position=" + getPosition()
                + ", radiantAngle=" + getRotation() + ", speed=" + speed + ", radius=" + radius + "]";
     }
     /*-----------------------------------------------------------------*/

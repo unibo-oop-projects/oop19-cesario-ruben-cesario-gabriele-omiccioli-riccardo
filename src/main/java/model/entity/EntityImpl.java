@@ -2,23 +2,18 @@ package model.entity;
 
 import utilities.Point2D;
 import utilities.Point2DImpl;
-import view.sprite.Sprite;
-import view.sprite.SpriteImpl;
 
 public class EntityImpl implements Entity {
 
-    private static final Sprite DEFAULT_SPRITE = new SpriteImpl(null); 
     private static final Point2D DEFAULT_POSITION = new Point2DImpl(0, 0);
 
-    private Sprite sprite;
     private Point2D position;
 
     public EntityImpl() {
-        this(DEFAULT_SPRITE, DEFAULT_POSITION);
+        this(DEFAULT_POSITION);
     }
 
-    public EntityImpl(final Sprite sprite, final Point2D position) {
-        this.sprite = sprite;
+    public EntityImpl(final Point2D position) {
         this.position = position;
     }
 
@@ -26,8 +21,8 @@ public class EntityImpl implements Entity {
      * {@inheritDoc}
      */
     @Override
-    public Sprite getSprite() {
-        return this.sprite;
+    public EntityID getID() {
+        return EntityID.DEFAULT_ENTITY;
     }
 
     /**
@@ -39,14 +34,6 @@ public class EntityImpl implements Entity {
     }
 
     /*SETTERS & GETTERS------------------------------------------------*/
-    /**
-     * Changes the sprite of this entity into a new sprite.
-     * @param newSprite : the sprite which will replace the sprite of this entity.
-     */
-    public void setSprite(final Sprite newSprite) {
-        this.sprite = newSprite;
-    }
-
     /**
      * Returns the position of this entity.
      * @return the position of this entity.
@@ -65,9 +52,9 @@ public class EntityImpl implements Entity {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((position == null) ? 0 : position.hashCode());
-        result = prime * result + ((sprite == null) ? 0 : sprite.hashCode());
         return result;
     }
+
     /**
      * {@inheritDoc}
      */
@@ -90,13 +77,6 @@ public class EntityImpl implements Entity {
         } else if (!position.equals(other.position)) {
             return false;
         }
-        if (sprite == null) {
-            if (other.sprite != null) {
-                return false;
-            }
-        } else if (!sprite.equals(other.sprite)) {
-            return false;
-        }
         return true;
     }
 
@@ -105,7 +85,7 @@ public class EntityImpl implements Entity {
      */
     @Override
     public String toString() {
-        return "EntityImpl [position=" + position + ", sprite=" + sprite + "]";
+        return "EntityImpl [ID=" + this.getID() + ", position=" + position + "]";
     }
     /*-----------------------------------------------------------------*/
 }

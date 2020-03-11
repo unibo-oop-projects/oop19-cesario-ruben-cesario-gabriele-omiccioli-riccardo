@@ -6,8 +6,7 @@ import java.util.Set;
 import utilities.Point2D;
 import utilities.Vector2D;
 import utilities.Vector2DImpl;
-import view.sprite.Sprite;
-import view.sprite.SpriteImpl;
+import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
 
 /**
@@ -15,15 +14,15 @@ import model.entity.MovingEntityImpl;
  */
 public class BasicWeapon implements Weapon {
 
-    //TODO: missing sprite | statistics still to be decided | when implementing upgrades, it can't be a static final field
-    private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(new SpriteImpl(null), 0, 0, 0);
+    //TODO: statistics still to be decided | when implementing upgrades, it can't be a static final field
+    private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(0, 0, 0);
 
     /**
      * {@inheritDoc}
      */
     @Override
     public Collection<Projectile> shoot(final Point2D origin, final double direction) {
-        return Set.of(new StandardProjectile(PROJECTILE_TEMPLATE.sprite, origin, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
+        return Set.of(new StandardProjectile(origin, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
                                              PROJECTILE_TEMPLATE.radius, PROJECTILE_TEMPLATE.damage));
     }
 
@@ -41,9 +40,17 @@ public class BasicWeapon implements Weapon {
 
         private final int damage;
 
-        public StandardProjectile(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
-            super(sprite, position, radiantAngle, speed, radius);
+        public StandardProjectile(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
+            super(position, radiantAngle, speed, radius);
             this.damage = damage;
+        }
+
+        /**
+         * {@inheritDoc}
+         */
+        @Override
+        public EntityID getID() {
+            return EntityID.PROJECTILE_STANDARD;
         }
 
         /**
@@ -60,13 +67,11 @@ public class BasicWeapon implements Weapon {
      */
     public static class StandardProjectileTemplate {
 
-        private final Sprite sprite;
         private final double speed;
         private final double radius;
         private final int damage;
 
-        public StandardProjectileTemplate(final Sprite sprite, final double speed, final double radius, final int damage) {
-            this.sprite = sprite;
+        public StandardProjectileTemplate(final double speed, final double radius, final int damage) {
             this.speed = speed;
             this.radius = radius;
             this.damage = damage;
@@ -74,14 +79,6 @@ public class BasicWeapon implements Weapon {
 
         //TODO: when implementing upgrades, setters will be added
         /*SETTERS & GETTERS------------------------------------------------*/
-        /**
-         * Returns the sprite of projectiles of this template.
-         * @return the sprite of projectiles of this template.
-         */
-        public Sprite getSprite() {
-            return sprite;
-        }
-
         /**
          * Returns the initial speed of projectiles of this template.
          * @return the initial speed of projectiles of this template.

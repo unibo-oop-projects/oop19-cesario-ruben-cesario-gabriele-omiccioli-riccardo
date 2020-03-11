@@ -1,18 +1,18 @@
 package model.entity;
 
 import utilities.Point2D;
-import view.sprite.Sprite;
 
 /**
- *  Models a visible entity, determined by its position and image.
+ *  Models a visible entity, determined by its identifier, which describes
+ *  the category it belongs to, and its position.
  */
 public interface Entity {
 
     /**
-     * Returns the image associated with this entity.
-     * @return the image associated with this entity.
+     * Returns the identifier associated with this entity.
+     * @return the identifier associated with this entity.
      */
-    Sprite getSprite();
+    EntityID getID();
 
     /**
      * Changes the position of this entity instantaneously.
