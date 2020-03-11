@@ -20,15 +20,13 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
      * @return The X component of this vector
      */
     public double getXComponent() {
         return this.xComponent;
     }
 
-    /**
-     * 
+    /** 
      * @return The Y component of this vector
      */
     public double getYComponent() {
@@ -36,15 +34,15 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * Sets the X component.
      * @param x
      */
     public void seXComponent(final double x) {
         this.xComponent = x;
     } 
 
-    /**
-     * 
+    /** 
+     * Set the Y component.
      * @param y
      */
     public void seYComponent(final double y) {
@@ -52,7 +50,7 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * {@inheritDoc}
      */
     @Override
     public Point2D components() {
@@ -60,7 +58,7 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * {@inheritDoc}
      */
     @Override
     public Vector2D opposite() {
@@ -68,11 +66,19 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * {@inheritDoc}
      */
     @Override
     public Vector2D add(final Vector2D vector) {
         return new Vector2DImpl(this.components().translate(vector.components()));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Vector2D multiply(final double scalar) {
+        return new Vector2DImpl(new Point2DImpl(this.xComponent * scalar, this.yComponent * scalar));
     }
 
 }

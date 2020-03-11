@@ -6,7 +6,7 @@ package utilities;
 public interface Vector2D {
 
     /**
-     * Returns the components of this vector.
+     * Returns a new Point2D containing the components of this vector.
      * @return the components of this vector.
      */
     Point2D components();
@@ -33,6 +33,11 @@ public interface Vector2D {
         return this.add(vector.opposite());
     }
 
-    //TODO: Vector2D multiply(double scalar);
+    /**
+     * Scalar multiplication of the vector.
+     * @param scalar
+     * @return a new vector containing the result of the scalar multiplication.
+     */
+    Vector2D multiply(double scalar);
 
 }

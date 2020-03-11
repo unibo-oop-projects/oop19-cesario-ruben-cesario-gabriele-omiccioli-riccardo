@@ -1,5 +1,7 @@
 package utilities;
 
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import view.ArenaUIController;
@@ -40,6 +42,11 @@ public final class UIUtilities {
         image.setSmooth(smoothImages);
         image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+    }
+
+    public static void resize(final Node node) {
+        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
     }
 
     public static void reposition(final ImageView image, final double x, final double y) {
