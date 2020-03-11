@@ -5,23 +5,23 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
 import model.weapon.BasicWeapon;
 import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
 import utilities.Point2D;
 import utilities.Vector2D;
-import view.sprite.Sprite;
 
 public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
 
-    //TODO: think about handling sprite constant | statistics still to be decided
+    //TODO: statistics still to be decided
     private static final int DEFAULT_MAX_HEALTH = 100;
     private static final int DEFAULT_MAX_SPEED = 3;
     private static final double DEFAULT_DRAG = 0.1D;
     private static final List<Weapon> DEFAULT_WEAPONS = List.of(new BasicWeapon());
 
-    private List<Weapon> weapons = new ArrayList<Weapon>();
+    private final List<Weapon> weapons = new ArrayList<>();
     private int maxHealth;
     private int health;
     private double maxSpeed;
@@ -32,17 +32,25 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
         super();
         this.setProperties(DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
     }
-    public BasicSpaceShip(final Sprite sprite, final Point2D position, final double radiantAngle) {
-        super(sprite, position, radiantAngle);
+    public BasicSpaceShip(final Point2D position, final double radiantAngle) {
+        super(position, radiantAngle);
         this.setProperties(DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
     }
-    public BasicSpaceShip(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
-        this(sprite, position, radiantAngle, speed, radius, DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
+    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
+        this(position, radiantAngle, speed, radius, DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
     }
-    public BasicSpaceShip(final Sprite sprite, final Point2D position, final double radiantAngle, final Vector2D speed, final double radius,
+    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius,
                           final int maxHealth, final double maxSpeed, final double drag, final Collection<Weapon> weapons) {
-        super(sprite, position, radiantAngle, speed, radius);
+        super(position, radiantAngle, speed, radius);
         this.setProperties(maxHealth, maxSpeed, drag, weapons);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public EntityID getID() {
+        return EntityID.SPACESHIP_BASIC;
     }
 
     /**

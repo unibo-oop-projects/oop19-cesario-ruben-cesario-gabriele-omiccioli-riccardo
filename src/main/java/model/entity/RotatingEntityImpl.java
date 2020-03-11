@@ -1,7 +1,6 @@
 package model.entity;
 
 import utilities.Point2D;
-import view.sprite.Sprite;
 
 public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
 
@@ -13,11 +12,11 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
         super();
         this.radiantAngle = DEFAULT_ANGLE;
     }
-    public RotatingEntityImpl(final Sprite sprite, final Point2D position) {
-        this(sprite, position, DEFAULT_ANGLE);
+    public RotatingEntityImpl(final Point2D position) {
+        this(position, DEFAULT_ANGLE);
     }
-    public RotatingEntityImpl(final Sprite sprite, final Point2D position, final double radiantAngle) {
-        super(sprite, position);
+    public RotatingEntityImpl(final Point2D position, final double radiantAngle) {
+        super(position);
         this.radiantAngle = radiantAngle;
     }
 
@@ -81,7 +80,7 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
      */
     @Override
     public String toString() {
-        return "RotatingEntityImpl [position=" + getPosition() + ", sprite=" + getSprite() + ", radiantAngle=" + radiantAngle + "]";
+        return "RotatingEntityImpl [ID=" + this.getID() + ", position=" + getPosition() + ", radiantAngle=" + radiantAngle + "]";
     }
     /*-----------------------------------------------------------------*/
 }
