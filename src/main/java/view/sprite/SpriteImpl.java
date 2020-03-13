@@ -1,37 +1,28 @@
 package view.sprite;
 
-import java.io.File;
-
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-/**
- * 
- * @author Ruben
- *
- */
-public class SpriteImpl implements Sprite {
+public class SpriteImpl extends ViewComponentImpl implements Sprite {
 
-    private final ImageView image;
-    private File file;
+    private Image image;
     
-    public SpriteImpl(ImageView image) {
+    public SpriteImpl(ImageView component, double xPosition, double yPosition) {
+        super(component, xPosition, yPosition);
+    }
+    
+    public SpriteImpl(ImageView component, double xPosition, double yPosition, Image image) {
+        super(component, xPosition, yPosition);
         this.image = image;
     }
 
-    public ImageView getImage() {
+    public Image getImage() {
         return image;
     }
 
-    public File getFile() {
-        return file;
+    public void setImage(Image image) {
+        this.image = image;
     }
     
-    /**
-     * {@inheritDoc}
-     */
-    public Image loadImage(String path) {
-        return new Image(new File(path).toURI().toString());
-    }
     
 }
