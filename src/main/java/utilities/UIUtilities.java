@@ -11,7 +11,7 @@ import view.QuitMenuUIController;
 
 public final class UIUtilities {
 
-    private static boolean smoothImages = false;
+    private static boolean smoothImages;
 
     private static MainMenuUIController mainMenuUIController;
     private static ArenaUIController arenaUIController;
@@ -57,7 +57,7 @@ public final class UIUtilities {
         smoothImages = value;
     }
 
-    public static boolean getSmooth() {
+    public static boolean isSmooth() {
         return smoothImages;
     }
 

@@ -20,6 +20,7 @@ public class KeyEventImpl implements KeyEvent {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void keyPressed(final KeyCode key) {
         switch (key) {
         case UP:
@@ -61,7 +62,8 @@ public class KeyEventImpl implements KeyEvent {
     /**
      * {@inheritDoc}
      */
-   public void keyReleased(final KeyCode key) {
+    @Override
+    public void keyReleased(final KeyCode key) {
         switch (key) {
         case UP:
             up = false;
@@ -83,30 +85,34 @@ public class KeyEventImpl implements KeyEvent {
         }
     }
 
-   /**
-    * {@inheritDoc}
-    */
-   public final boolean isUpPressed() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final boolean isUpPressed() {
        return up;
    }
 
-   /**
-    * {@inheritDoc}
-    */
-   public final boolean isDownPressed() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final boolean isDownPressed() {
        return down;
    }
 
-   /**
-    * {@inheritDoc}
-    */
-   public final boolean isLeftPressed() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final boolean isLeftPressed() {
        return left;
    }
 
-   /**
-    * {@inheritDoc}
-    */
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public final boolean isRightPressed() {
         return right;
     }
@@ -114,6 +120,7 @@ public class KeyEventImpl implements KeyEvent {
     /**
      * {@inheritDoc}
      */
+    @Override
     public final boolean isSpacePressed() {
         return space;
     }
