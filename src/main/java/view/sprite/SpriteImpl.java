@@ -1,8 +1,15 @@
 package view.sprite;
 
+import java.io.File;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/**
+ * 
+ * @author Ruben
+ *
+ */
 public class SpriteImpl extends ViewComponentImpl implements Sprite {
 
     private Image image;
@@ -13,10 +20,10 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
         this.component = component;
     }
     
-    public SpriteImpl(final ImageView component, final double xPosition, final double yPosition, final Image image) {
+    public SpriteImpl(final ImageView component, final double xPosition, final double yPosition, final String path) {
         super(xPosition, yPosition);
         this.component = component;
-        this.image = image;
+        setImage(path);
     }
 
     public ImageView getComponent() {
@@ -27,9 +34,20 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
         return image;
     }
 
-    public void setImage(final Image image) {
-        this.image = image;
+    /**
+     * {@inheritDoc}
+     */
+    public void setImage(final String path) {
+        this.image = new Image((new File(path)).toURI().toString());
     }
     
-    
+    /**
+     * {@inheritDoc}
+     */
+    public void loadCurrentImage() {
+        if (this.image.getUrl() == null)
+            throw new NullPointerException("No image is loaded.");
+        this.component.setImage(this.image);
+        
+    }
 }
