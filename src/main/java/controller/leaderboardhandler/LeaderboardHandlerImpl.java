@@ -30,11 +30,7 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	}
 	
 	/**
-	 * Try to save the score of the player in an external file.
-     * If the score isn't in the top ten scores ever it will not be saved.
-	 * @param score
-	 * @param levelBeaten
-	 * @param name
+	 * {@inheritDoc}
 	 */
 	@Override
 	public void save(int score, int levelBeaten, String name) {
@@ -86,8 +82,7 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	}
 	
 	/**
-	 * Return a list containing all elements of the leaderboard.
-	 * @return a list containing all elements of the leaderboard.
+	 * {@inheritDoc}
 	 */
 	@Override
 	public List<PlayerScore> getLeaderboard() {

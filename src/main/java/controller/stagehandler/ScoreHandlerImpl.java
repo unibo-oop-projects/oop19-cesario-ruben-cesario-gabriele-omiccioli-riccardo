@@ -21,34 +21,31 @@ public class ScoreHandlerImpl implements ScoreHandler {
 	}
 	
 	/**
-	 * Increases the total player's score by the value score.
-	 * @param score
-	 */
+     * {@inheritDoc}
+     */
 	@Override
 	public void increment (final int score) {
 		this.totalScore += score;
 	}
 	
 	/**
-	 * Increases the number of beaten levels by the player by 1.
-	 */
+     * {@inheritDoc}
+     */
 	@Override
 	public void progress () {
 		this.levelBeaten++;
 	}
 	
 	/**
-	 * Set the name of the player to the one given by the value name.
-	 * @param name
-	 */
+     * {@inheritDoc}
+     */
 	@Override
 	public void name (final String name) {
 		this.name = name;
 	}
 	
 	/**
-	 * Try to save the result in the leaderboard. If the score isn't in the top ten 
-	 * scores ever it will not be saved.
+	 * {@inheritDoc}
 	 */
 	@Override
 	public void saveScore() {
