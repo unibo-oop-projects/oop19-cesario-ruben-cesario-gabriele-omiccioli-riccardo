@@ -10,7 +10,7 @@ public class ViewComponentImpl implements ViewComponent {
     private double xPosition;
     private double yPosition;
     
-    public ViewComponentImpl(double xPosition, double yPosition) {
+    public ViewComponentImpl(final double xPosition, final double yPosition) {
         this.xPosition = xPosition;
         this.yPosition = yPosition;
     }
@@ -27,7 +27,7 @@ public class ViewComponentImpl implements ViewComponent {
     /**
      * {@inheritDoc}
      */
-    public void changePosition(double xPosition, double yPosition) {
+    public void changePosition(final double xPosition, final double yPosition) {
         this.xPosition = xPosition;
         this.yPosition = yPosition;
     }
