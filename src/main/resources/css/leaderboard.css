@@ -33,11 +33,6 @@
 .table-row-cell:empty {
     -fx-background-color: transparent;
 }
- 
-.table-row-cell:empty .table-cell {
-    -fx-border-width: 0px;
-}
-
 /* scroll bar starts here */
 
 /* The increment and decrement button CSS class of scrollbar */

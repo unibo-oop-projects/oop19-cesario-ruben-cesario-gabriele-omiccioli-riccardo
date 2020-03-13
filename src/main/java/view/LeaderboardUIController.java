@@ -6,12 +6,14 @@ import java.util.ResourceBundle;
 import com.google.common.util.concurrent.SettableFuture;
 
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import model.ship.PlayerShip.PlayerScore;
@@ -42,6 +44,8 @@ public class LeaderboardUIController implements Initializable {
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
+        this.leaderboard.setFixedCellSize(50);
+        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(30));
     }
 
     /**

@@ -5,9 +5,5 @@ package controller.stagehandler;
  * Handles all the steps to determine enemy ships behaviour.
  */
 public interface OpponentsHandler {
-
-    /**TO DO..........................................................**/
-    /**...............................................................**/
-    /**...............................................................**/
     
 }
