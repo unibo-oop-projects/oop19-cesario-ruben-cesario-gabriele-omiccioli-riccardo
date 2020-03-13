@@ -37,7 +37,7 @@ public final class Main extends Application {
         // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
         final Pane root = fxmlLoader.load();
         UIUtilities.setMainMenuUIController(fxmlLoader.getController());
 
@@ -50,7 +50,7 @@ public final class Main extends Application {
         ((MainMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
-        Image image = utilities.ImageLoader.loadImage("resources/images/mousePointer.png");
+        final Image image = utilities.ImageLoader.loadImage("resources/images/mousePointer.png");
         scene.setCursor(new ImageCursor(image));
 
         stage.initStyle(StageStyle.UNDECORATED);

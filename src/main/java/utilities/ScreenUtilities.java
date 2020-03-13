@@ -9,46 +9,46 @@ import javafx.scene.image.ImageView;
 public final class ScreenUtilities {
 
     //  4K resolution width and height in pixels.
-    static final double WIDTH_4K   = 3840;
-    static final double HEIGHT_4K  = 2160;
+    private static final double WIDTH_4K   = 3840;
+    private static final double HEIGHT_4K  = 2160;
 
     // QHD resolution width and height in pixels.
-    static final double WIDTH_QHD  = 2560;
-    static final double HEIGHT_QHD = 1440;
+    private static final double WIDTH_QHD  = 2560;
+    private static final double HEIGHT_QHD = 1440;
 
     // FHD resolution width and height in pixels.
-    static final double WIDTH_FHD  = 1920;
-    static final double HEIGHT_FHD = 1080;
+    private static final double WIDTH_FHD  = 1920;
+    private static final double HEIGHT_FHD = 1080;
 
     // HDP resolution width and height in pixels.
-    static final double WIDTH_HDP  = 1600;
-    static final double HEIGHT_HDP =  900;
+    private static final double WIDTH_HDP  = 1600;
+    private static final double HEIGHT_HDP =  900;
 
     //  HD resolution width and height in pixels.
-    static final double WIDTH_HD   = 1280;
-    static final double HEIGHT_HD  =  720;
+    private static final double WIDTH_HD   = 1280;
+    private static final double HEIGHT_HD  =  720;
 
     // Aspect ratio of the resolutions used in the game.
-    static final double ASPECT_RATIO = 16 / 9;
+    private static final double ASPECT_RATIO = 16 / 9;
 
     // Scale factors compared to 4k resolution.
-    static final double SCALE_FACTOR_4K  = 1; 
-    static final double SCALE_FACTOR_QHD = HEIGHT_QHD / HEIGHT_4K; // ~= 0.66667
-    static final double SCALE_FACTOR_FHD = HEIGHT_FHD / HEIGHT_4K; //  = 0.5
-    static final double SCALE_FACTOR_HDP = HEIGHT_HDP / HEIGHT_4K; // ~= 0.41667
-    static final double SCALE_FACTOR_HD  = HEIGHT_HD  / HEIGHT_4K; // ~= 0.33334
+    private static final double SCALE_FACTOR_4K  = 1; 
+    private static final double SCALE_FACTOR_QHD = HEIGHT_QHD / HEIGHT_4K; // ~= 0.66667
+    private static final double SCALE_FACTOR_FHD = HEIGHT_FHD / HEIGHT_4K; //  = 0.5
+    private static final double SCALE_FACTOR_HDP = HEIGHT_HDP / HEIGHT_4K; // ~= 0.41667
+    private static final double SCALE_FACTOR_HD  = HEIGHT_HD  / HEIGHT_4K; // ~= 0.33334
 
     // Variables used to store the screen resolution.
-    static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    static final int SCREEN_WIDTH  = (int) SCREEN_SIZE.getWidth();
-    static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final int SCREEN_WIDTH  = (int) SCREEN_SIZE.getWidth();
+    private static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();
 
     // Variables used to store the current game resolution.
-    private static double currentWidth = 0;
-    private static double currentHeight = 0;
+    private static double currentWidth;
+    private static double currentHeight;
 
     // Variable used to store the scale factor of the current game resolution.
-    private static double currentScaleFactor = 0;
+    private static double currentScaleFactor;
 
     private ScreenUtilities() {
 
@@ -76,11 +76,11 @@ public final class ScreenUtilities {
      */ 
     public static boolean screenResolutionIsAllowed() {
 
-        return     (SCREEN_WIDTH == WIDTH_4K  && SCREEN_HEIGHT == HEIGHT_4K)
-                || (SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD)
-                || (SCREEN_WIDTH == WIDTH_FHD && SCREEN_HEIGHT == HEIGHT_FHD)
-                || (SCREEN_WIDTH == WIDTH_HDP && SCREEN_HEIGHT == HEIGHT_HDP)
-                || (SCREEN_WIDTH == WIDTH_HD  && SCREEN_HEIGHT == HEIGHT_HD);
+        return     SCREEN_WIDTH == WIDTH_4K  && SCREEN_HEIGHT == HEIGHT_4K
+                || SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD
+                || SCREEN_WIDTH == WIDTH_FHD && SCREEN_HEIGHT == HEIGHT_FHD
+                || SCREEN_WIDTH == WIDTH_HDP && SCREEN_HEIGHT == HEIGHT_HDP
+                || SCREEN_WIDTH == WIDTH_HD  && SCREEN_HEIGHT == HEIGHT_HD;
     }
 
     /**
@@ -148,6 +148,13 @@ public final class ScreenUtilities {
      */
     public static double getCurrentHeight() {
         return currentHeight;
+    }
+
+    /**
+     * @return Return the aspect ratio. 
+     */
+    public static double getAspectRatio() {
+        return ASPECT_RATIO;
     }
 
     /**
