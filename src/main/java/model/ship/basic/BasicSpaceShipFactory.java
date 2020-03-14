@@ -1,0 +1,89 @@
+package model.ship.basic;
+
+import model.entity.EntityID;
+import model.ship.EnemyShip;
+import model.ship.PlayerShip;
+import model.ship.basic.BasicEnemyShip.BasicEnemyShipTemplate;
+import model.ship.basic.BasicSpaceShip.BasicSpaceShipTemplate;
+import model.weapon.BasicWeapon;
+import utilities.Pair;
+import utilities.Point2D;
+import utilities.Vector2D;
+import utilities.Vector2DImpl;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * Models a BasicSpaceShip factory that makes building ship more user-friendly.
+ */
+public class BasicSpaceShipFactory {
+
+    private static final Map<EntityID, BasicEnemyShipTemplate> ENEMYMODEL_TABLE = new EnumMap<>(EntityID.class);
+    private static final Map<EntityID, BasicSpaceShipTemplate> PLAYERMODEL_TABLE = new EnumMap<>(EntityID.class);
+
+    private static final Vector2D INITIAL_SPEED = new Vector2DImpl(0, 0);
+    private static final double INITIAL_ROTATION = 0;
+
+    static {
+        initializeData();
+    };
+
+    /**
+     * Builds an EnemyShip out of the specified model at the given position.
+     * @param modelID : model of the ship to be built
+     * @param position : position where the ship will be built
+     * @return an EnemyShip of the specified model at the given position.
+     */
+    public EnemyShip buildEnemyShip(final EntityID modelID, final Point2D position) {
+        if (!ENEMYMODEL_TABLE.containsKey(EntityID.requireSpaceShipID(modelID))) {
+            throw new IllegalStateException("Data Error: mysmatch between EntityID - BasicSpaceShipFactory: "
+                    + "BasicSpaceShipFactory doesn't contain data on [" + modelID + "] model of enemy ship.");
+        }
+        return new BasicEnemyShip(position, INITIAL_ROTATION, INITIAL_SPEED, ENEMYMODEL_TABLE.get(modelID));
+    }
+
+
+    /**
+     * Builds a PlayerShip out of the specified model at the given position.
+     * @param modelID : model of the ship to be built
+     * @param position : position where the ship will be built
+     * @param playerName : name of the player in control of this ship
+     * @return a PlayerShip out of the specified model at the given position.
+     */
+    public PlayerShip buildPlayerShip(final EntityID modelID, final Point2D position, final String playerName) {
+        if (!PLAYERMODEL_TABLE.containsKey(EntityID.requireSpaceShipID(modelID))) {
+            throw new IllegalStateException("Data Error: mysmatch between EntityID - BasicSpaceShipFactory: "
+                    + "BasicSpaceShipFactory doesn't contain data on [" + modelID + "] model of player ship.");
+        }
+        return new BasicPlayerShip(position, INITIAL_ROTATION, INITIAL_SPEED, PLAYERMODEL_TABLE.get(modelID), playerName);
+    }
+
+    /**
+     * Initialises the tables that maps each EntityID to their model both for enemy ships and for player ships.
+     */
+    //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
+    private static void initializeData() {
+        ENEMYMODEL_TABLE.putAll(
+                Set.<BasicEnemyShipTemplate>of(
+
+                        /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, radius, drag, weapons, scorepointValue)*/
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 10, 0.1D, List.of(new BasicWeapon()), 100)
+
+                ).stream().map((enemyModel) -> new Pair<EntityID, BasicEnemyShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
+                .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
+        );
+        PLAYERMODEL_TABLE.putAll(
+                Set.<BasicSpaceShipTemplate>of(
+
+                        /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, radius, drag, weapons)*/
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 10, 0.1D, List.of(new BasicWeapon()))
+
+                ).stream().map((enemyModel) -> new Pair<EntityID, BasicSpaceShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
+                .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
+        );
+    }
+}
