@@ -6,7 +6,7 @@ import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
 
-public class BasicOpponentIA implements Attack, Move, Turn {
+public class BasicOpponentIAImpl extends BasicBehavior {
 
    //private final double TRIGGER_DISTANCE = 30.0D;
     
