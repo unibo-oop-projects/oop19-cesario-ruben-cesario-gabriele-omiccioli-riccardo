@@ -29,4 +29,17 @@ public enum EntityID {
     public boolean belongsToSpaceShip() {
         return this.equals(SPACESHIP_BASIC);
     }
+
+    /**
+     * Throw an IllegalArgumentException if an EntityID doesn't refers to a spaceship.
+     * @param modelID : the EntityID which needs to be checked
+     * @return the checked EntityID, if it refers to a spaceship.
+     */
+    public static EntityID requireSpaceShipID(final EntityID modelID) {
+        if (modelID.belongsToSpaceShip()) {
+            return modelID;
+        } else {
+            throw new IllegalArgumentException("The EntityID [" + modelID + "] doesn't refers to a spaceship.");
+        }
+    }
 }
