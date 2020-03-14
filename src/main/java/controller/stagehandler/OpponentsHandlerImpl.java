@@ -10,9 +10,17 @@ import utilities.Vector2D;
 
 public class OpponentsHandlerImpl {
 
-    private final double TRIGGER_DISTANCE = 30.0D;
+    //private final double TRIGGER_DISTANCE = 30.0D;
     
-    public boolean isHit(EnemyShip enemy, Collection<Weapon.Projectile> playerProjectiles) {
+    public void activate(EnemyShip enemy, PlayerShip player) {
+        switch (enemy.getID()){
+        case SPACESHIP_BASIC:
+            break;
+        default:
+            break;
+        }
+    }
+    /*public boolean isHit(EnemyShip enemy, Collection<Weapon.Projectile> playerProjectiles) {
         return playerProjectiles.stream()
                                 .filter(projectile -> projectile.getRadialHitbox() == enemy.getRadialHitbox())
                                 .count() > 0;
@@ -21,7 +29,7 @@ public class OpponentsHandlerImpl {
     public Collection<Weapon.Projectile> attack(EnemyShip enemy, PlayerShip player){
         //se il nemico è abbastanza vicino al player, spara
         //se il nemico è lontano dal player, decelera, ruota verso di lui e accelera verso di lui
-        if(isNear(enemy,player)) {
+        if(isNearThePlayer(enemy,player)) {
             if (canSeeThePlayer(enemy, player)) {
                 return enemy.shoot();
             }
@@ -38,7 +46,7 @@ public class OpponentsHandlerImpl {
         return enemy.getRotation() == player.getRotation();
     }
 
-    private boolean isNear(EnemyShip enemy, PlayerShip player) {
+    private boolean isNearThePlayer(EnemyShip enemy, PlayerShip player) {
         //double distance = Math.sqrt(Math.pow(enemy.getPosition.getX()-player.getPosition.getX(), 2) +
         //        Math.pow(enemy.getPosition.getY()-player.getPosition.getY());
         //return distance == TRIGGER_DISTANCE
@@ -55,5 +63,5 @@ public class OpponentsHandlerImpl {
         turn(enemy, player);
         //enemy.accelerate(new Vector2D(new Point2D(enemy.getPosition().getX()-player.getPosition().getX(),enemy.getPosition().getY()-enemy.getPosition().getY())));
         
-    }
+    }*/
 }
