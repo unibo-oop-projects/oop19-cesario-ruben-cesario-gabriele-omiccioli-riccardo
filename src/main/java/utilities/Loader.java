@@ -18,8 +18,7 @@ public final class Loader {
      * @return the Image specified in the path.
      */
     public static Image loadImage(final String path) {
-        final File file = new File(path);
-        return new Image(file.toURI().toString());
+        return new Image((new File(path)).toURI().toString());
     }
 
     /**
