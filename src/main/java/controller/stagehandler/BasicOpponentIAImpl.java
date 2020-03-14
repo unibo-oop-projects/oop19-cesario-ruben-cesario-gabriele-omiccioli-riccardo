@@ -1,6 +1,7 @@
 package controller.stagehandler;
 
 import java.util.Collection;
+import java.util.Collections;
 
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
@@ -23,6 +24,9 @@ public class BasicOpponentIAImpl extends BasicBehavior {
         //enemy.accelerate(new Vector2D(new Point2D(enemy.getPosition().getX()-player.getPosition().getX(),enemy.getPosition().getY()-enemy.getPosition().getY())));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Collection<Projectile> attack(EnemyShip enemy, PlayerShip player) {
       //se il nemico è abbastanza vicino al player, spara
@@ -37,7 +41,7 @@ public class BasicOpponentIAImpl extends BasicBehavior {
         }else {
             move(enemy,player);
         }
-        return null;
+        return Collections.emptyList();
     }
     
     private boolean canSeeThePlayer(EnemyShip enemy, PlayerShip player) {
