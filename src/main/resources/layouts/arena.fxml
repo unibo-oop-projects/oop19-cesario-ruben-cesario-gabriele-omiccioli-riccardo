@@ -8,12 +8,7 @@
 
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ArenaUIController">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" height="900.0" stroke="LIME" strokeDashOffset="20.0" strokeType="INSIDE" strokeWidth="5.0" width="1600.0" />
-      <ImageView id="playerSpaceship" fx:id="playerSpaceship" fitHeight="50.0" fitWidth="50.0" layoutX="800.0" layoutY="450.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../resources/images/spaceships/player_spaceship.png" />
-         </image>
-      </ImageView>
+      <Rectangle fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="LIME" strokeDashOffset="20.0" strokeType="INSIDE" strokeWidth="5.0" width="3840.0" />
    </children>
 
 </Pane>

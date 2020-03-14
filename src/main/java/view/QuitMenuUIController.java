@@ -6,20 +6,38 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import utilities.ScreenUtilities;
+import utilities.UIUtilities;
 
-/* The Controller related to the quitMenu.fxml GUI.
- *
+/* 
+ * The Controller related to the quitMenu.fxml GUI.
  */
 public final class QuitMenuUIController {
+
+    // X and Y positions of the backgorundImage in percentage relative to the stage.
+    private static final double BACKGROUND_IMG_X = 50;
+    private static final double BACKGROUND_IMG_Y = 50;
+
+    // X and Y positions of the quitText in percentage relative to the stage.
+    private static final double TEXT_X = 50;
+    private static final double TEXT_Y = 35;
+
+    // X and Y positions of the yesButton in percentage relative to the stage.
+    private static final double YES_BTN_X = 40;
+    private static final double YES_BTN_Y = 50;
+
+    // X and Y positions of the noButton in percentage relative to the stage.
+    private static final double NO_BTN_X = 60;
+    private static final double NO_BTN_Y = 50;
 
     @FXML
     private Rectangle background;
 
     @FXML
-    private ImageView menuBackgroundImage;
+    private ImageView backgroundImage;
 
     @FXML
-    private ImageView quitMenuText;
+    private ImageView quitText;
 
     @FXML
     private ImageView yesButton;
@@ -29,71 +47,22 @@ public final class QuitMenuUIController {
 
     @FXML
     public void noButtonClicked() throws IOException {
-        System.out.println("No button clicked");
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml")); 
-        try {
-            Main.getScene().setRoot(fxmlLoader.load());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml")); 
+        Main.getScene().setRoot(fxmlLoader.load());
         ((MainMenuUIController) fxmlLoader.getController()).draw();
     }
 
     @FXML
-    public void yesButtonClicked() throws IOException {
-        System.out.println("Yes button clicked");
+    public void yesButtonClicked() {
         System.exit(0);
     }
 
-    public void backgroundTrasform(final double width, final double height) {
-        background.resize(width, height);
+    public void draw() {
+        background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        UIUtilities.resizeAndReposition(quitText, TEXT_X, TEXT_Y);
+        UIUtilities.resizeAndReposition(yesButton, YES_BTN_X, YES_BTN_Y);
+        UIUtilities.resizeAndReposition(noButton, NO_BTN_X, NO_BTN_Y);
     }
 
-    public void quitMenuBackgorundImageTransform(final double xScale, final double yScale, final double x, final double y) {
-        menuBackgroundImage.setScaleX(xScale);
-        menuBackgroundImage.setScaleY(yScale);
-        menuBackgroundImage.setLayoutX(x);
-        menuBackgroundImage.setLayoutY(y);
-    }
-
-    public void quitMenuTextTransform(final double xScale, final double yScale, final double x, final double y) {
-        quitMenuText.setScaleX(xScale);
-        quitMenuText.setScaleY(yScale);
-        quitMenuText.setLayoutX(x);
-        quitMenuText.setLayoutY(y);
-    }
-
-    public void yesButtonTransform(final double xScale, final double yScale, final double x, final double y) {
-        yesButton.setScaleX(xScale);
-        yesButton.setScaleY(yScale);
-        yesButton.setLayoutX(x);
-        yesButton.setLayoutY(y);
-    }
-
-    public void noButtonTransform(final double xScale, final double yScale, final double x, final double y) {
-        noButton.setScaleX(xScale);
-        noButton.setScaleY(yScale);
-        noButton.setLayoutX(x);
-        noButton.setLayoutY(y);
-    }
-
-    public Rectangle getBackground() {
-        return background;
-    }
-
-    public ImageView getBackgorundImage() {
-        return menuBackgroundImage;
-    }
-
-    public ImageView getQuitMenuText() {
-        return quitMenuText;
-    }
-
-    public ImageView getYesButton() {
-        return yesButton;
-    }
-
-    public ImageView getNoButton() {
-        return noButton;
-    }
 }

@@ -13,32 +13,32 @@ import utilities.UIUtilities;
  */
 public final class MainMenuUIController {
 
-    // X and Y positions of the mainMenuBackgorundImage in percentage relative to the stage.
-    private final double mainMenuBackgroundImagePX = 50;
-    private final double mainMenuBackgroundImagePY = 50;
+    // X and Y positions of the backgroundImage in percentage relative to the stage.
+    private static final double BACKGROUND_IMG_X = 50;
+    private static final double BACKGROUND_IMG_Y = 50;
 
-    // X and Y positions of the startButton in percentage relative to the stage.
-    private final double startButtonPX = 50;
-    private final double startButtonPY = 40;
+    // X and Y positions of the startButton image in percentage relative to the stage.
+    private static final double START_BTN_X = 50;
+    private static final double START_BTN_Y = 40;
 
-    // X and Y positions of the leaderboardButton in percentage relative to the stage.
-    private final double leaderboardButtonPX = 50;
-    private final double leaderboardButtonPY = 55;
+    // X and Y positions of the leaderboardButton image in percentage relative to the stage.
+    private static final double LEADERBOARD_BTN_X = 50;
+    private static final double LEADERBOARD_BTN_Y = 55;
 
-    // X and Y positions of the optionsButton in percentage relative to the stage.
-    private final double optionsButtonPX = 50;
-    private final double optionsButtonPY = 70;
+    // X and Y positions of the optionsButton image in percentage relative to the stage.
+    private static final double OPTIONS_BTN_X = 50;
+    private static final double OPTIONS_BTN_Y = 70;
 
-    // X and Y positions of the quitButton in percentage relative to the stage.
-    private final double quitButtonPX = 50;
-    private final double quitButtonPY = 85;
+    // X and Y positions of the quitButton image in percentage relative to the stage.
+    private static final double QUIT_BTN_X = 50;
+    private static final double QUIT_BTN_Y = 85;
 
     // X and Y positions of the label in percentage relative to the stage.
-    private final double labelPX = 82;
-    private final double labelPY = 98;
+    private static final double LABEL_X = 82;
+    private static final double LABEL_Y = 98;
 
     @FXML
-    private ImageView mainMenuBackgroundImage;
+    private ImageView backgroundImage;
 
     @FXML
     private ImageView startButton;
@@ -57,14 +57,9 @@ public final class MainMenuUIController {
 
     @FXML
     public void startButtonClicked() throws IOException {
-        System.out.println("Start button clicked");
-
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-        //KeyEvent keyEvent = new KeyEvent();
-        //keyEvent = Main.getKeyEvent();
-        //keyEvent.setArenaUIController((ArenaUIController) fxmlLoader.getController());
-
+        ((ArenaUIController) fxmlLoader.getController()).draw();
     }
 
     @FXML
@@ -74,31 +69,25 @@ public final class MainMenuUIController {
 
     @FXML
     public void optionsButtonClicked() throws IOException {
-        System.out.println("Options button clicked");
-        //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/optionsMenu.fxml")));
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/optionsMenu.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/optionsMenu.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-        OptionsMenuUIController controller = fxmlLoader.getController();
-        controller.draw();
+        ((MainMenuUIController) fxmlLoader.getController()).draw();
     }
 
     @FXML
     public void quitButtonClicked() throws IOException {
-        System.out.println("Quit button clicked");
-        //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/quitMenu.fxml")));
-        FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/quitMenu.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/quitMenu.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-        QuitMenuDrawer.setController(fxmlLoader.getController());
-        QuitMenuDrawer.draw();
+        ((MainMenuUIController) fxmlLoader.getController()).draw();
     }
 
     public void draw() {
-        UIUtilities.resizeAndReposition(mainMenuBackgroundImage, mainMenuBackgroundImagePX, mainMenuBackgroundImagePY);
-        UIUtilities.resizeAndReposition(startButton, startButtonPX, startButtonPY);
-        UIUtilities.resizeAndReposition(leaderboardButton, leaderboardButtonPX, leaderboardButtonPY);
-        UIUtilities.resizeAndReposition(optionsButton, optionsButtonPX, optionsButtonPY);
-        UIUtilities.resizeAndReposition(quitButton, quitButtonPX, quitButtonPY);
-        UIUtilities.resizeAndReposition(label, labelPX, labelPY);
+        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        UIUtilities.resizeAndReposition(startButton, START_BTN_X, START_BTN_Y);
+        UIUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);
+        UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
+        UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
+        UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
     }
 
 }

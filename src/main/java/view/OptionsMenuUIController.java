@@ -2,48 +2,44 @@ package view;
 
 import application.Main;
 import javafx.fxml.FXML;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import utilities.ImageLoader;
+import utilities.LoaderImpl;
 import utilities.ScreenUtilities;
+import utilities.UIUtilities;
 
-/* The Controller related to the optionsMenu.fxml GUI.
+/* 
+ * The Controller related to the optionsMenu.fxml GUI.
  */
 public final class OptionsMenuUIController {
 
     // X and Y positions of the backgorundImage in percentage relative to the stage.
-    private final double backgroundImagePX = 50;
-    private final double backgroundImagePY = 50;
+    private static final double BACKGROUND_IMG_X = 50;
+    private static final double BACKGROUND_IMG_Y = 50;
 
-    // X and Y positions of the resolutionTextImage in percentage relative to the stage.
-    private final double resolutionTextImagePX = 50;
-    private final double resolutionTextImagePY = 40;
+    // X and Y positions of the resText image in percentage relative to the stage.
+    private static final double RES_TEXT_X = 50;
+    private static final double RES_TEXT_Y = 40;
 
-    // X and Y positions of the resolutionLeftArrowButton in percentage relative to the stage.
-    private final double resolutionLeftArrowButtonPX = 35;
-    private final double resolutionLeftArrowButtonPY = 40;
+    // X and Y positions of the resLButton image in percentage relative to the stage.
+    private static final double RES_L_BTN_X = 35;
+    private static final double RES_L_BTN_Y = 40;
 
-    // X and Y positions of the reoslutionRightArrowButton in percentage relative to the stage.
-    private final double resolutionRightArrowButtonPX = 65;
-    private final double resolutionRightArrowButtonPY = 40;
+    // X and Y positions of the resRButton image in percentage relative to the stage.
+    private static final double RES_R_BTN_X = 65;
+    private static final double RES_R_BTN_Y = 40;
 
-    // X and Y positions of the screenModeTextImage in percentage relative to the stage.
-    private final double screenModeTextImagePX = 50;
-    private final double screenModeTextImagePY = 60;
+    // X and Y positions of the modeText image in percentage relative to the stage.
+    private static final double MODE_TEXT_X = 50;
+    private static final double MODE_TEXT_Y = 60;
 
-    // X and Y positions of the screenModeLeftArrowButton in percentage relative to the stage.
-    private final double screenModeLeftArrowButtonPX = 35;
-    private final double screenModeLeftArrowButtonPY = 60;
+    // X and Y positions of the modeLButton image in percentage relative to the stage.
+    private static final double MODE_L_BTN_X = 35;
+    private static final double MODE_L_BTN_Y = 60;
 
-    // X and Y positions of the screenModeRightArrowButton in percentage relative to the stage.
-    private final double screenModeRightArrowButtonPX = 65;
-    private final double screenModeRightArrowButtonPY = 60;
-
-    /* Boolean value used to set if images are rendered with smooth property.
-     * (for the moment it can only be changed in the source code depending on the game performance)
-     */
-    private boolean smoothImages = false;
+    // X and Y positions of the modeRButton image in percentage relative to the stage.
+    private static final double MODE_R_BTN_X = 65;
+    private static final double MODE_R_BTN_Y = 60;
 
     @FXML
     private Rectangle background;
@@ -52,55 +48,39 @@ public final class OptionsMenuUIController {
     private ImageView backgroundImage;
 
     @FXML
-    private ImageView resolutionTextImage;
+    private ImageView resText;
 
     @FXML
-    private ImageView resolutionLeftArrowButton;
+    private ImageView resLButton;
 
     @FXML
-    private ImageView resolutionRightArrowButton;
+    private ImageView resRButton;
 
     @FXML
-    private ImageView screenModeTextImage;
+    private ImageView modeText;
 
     @FXML
-    private ImageView screenModeLeftArrowButton;
+    private ImageView modeLButton;
 
     @FXML
-    private ImageView screenModeRightArrowButton;
+    private ImageView modeRButton;
 
     @FXML
-    public void resolutionLeftArrowClicked() {
-        System.out.println("Resolution left arrow clicked");
+    public void resLButtonClicked() {
         Main.getStage().setFullScreen(false);
         ScreenUtilities.setPreviousResolution();
         this.draw();
     }
 
     @FXML
-    public void resolutionRightArrowClicked() {
-        System.out.println("Resolution right arrow clicked");
+    public void resRButtonClicked() {
         Main.getStage().setFullScreen(false);
         ScreenUtilities.setNextResolution();
         this.draw();
     }
 
     @FXML
-    public void screenModeLeftArrowClicked() {
-        System.out.println("Screen mode left arrow clicked");
-        if (Main.getStage().isFullScreen()) { 
-        Main.getStage().setFullScreen(false);
-        this.draw();
-        } else if (ScreenUtilities.screenResolutionIsAllowed()) {
-            ScreenUtilities.setMaxResolution();
-            Main.getStage().setFullScreen(true);
-            this.draw();
-        }
-    }
-
-    @FXML
-    public void screenModeRightArrowClicked() {
-        System.out.println("Screen mode right arrow clicked");
+    public void modeButtonClicked() {
         if (Main.getStage().isFullScreen()) { 
             Main.getStage().setFullScreen(false);
             this.draw();
@@ -112,13 +92,9 @@ public final class OptionsMenuUIController {
     }
 
     public void draw() {
-        //--------------------------------------------------BACKGROUND--------------------------------------------------
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
 
-        //--------------------------------------------------BACKGROUND IMAGE--------------------------------------------
-        resizeAndReposition(backgroundImage, backgroundImagePX, backgroundImagePY);
-
-        //--------------------------------------------------RESOLUTION TEXT---------------------------------------------
         String path = null;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
             path = "resources/images/texts/3840x2160Text.png";
@@ -134,54 +110,22 @@ public final class OptionsMenuUIController {
             System.out.println("Resolution text image not found");
             System.exit(-1);
         }
-        Image image = ImageLoader.loadImage(path);
-        resolutionTextImage.setImage(image);
-        resolutionTextImage.setFitWidth(image.getWidth());
-        resolutionTextImage.setFitHeight(image.getHeight());
-        resizeAndReposition(resolutionTextImage, resolutionTextImagePX, resolutionTextImagePY);
+        LoaderImpl.changeImageView(path, resText);
+        UIUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
 
-        //--------------------------------------------------RESOLUTION LEFT ARROW---------------------------------------
-        resizeAndReposition(resolutionLeftArrowButton, resolutionLeftArrowButtonPX, resolutionLeftArrowButtonPY);
+        UIUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
+        UIUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
 
-        //--------------------------------------------------RESOLUTION RIGHT ARROW--------------------------------------
-        resizeAndReposition(resolutionRightArrowButton, resolutionRightArrowButtonPX, resolutionRightArrowButtonPY);
-
-        //--------------------------------------------------SCREEN MODE TEXT--------------------------------------------
         if (Main.getStage().isFullScreen()) {
             path = "resources/images/texts/fullscreenText.png";
         } else {
             path = "resources/images/texts/windowedText.png";
         }
-        image = ImageLoader.loadImage(path);
-        screenModeTextImage.setImage(image);
-        screenModeTextImage.setFitWidth(image.getWidth());
-        screenModeTextImage.setFitHeight(image.getHeight());
-        resizeAndReposition(screenModeTextImage, screenModeTextImagePX, screenModeTextImagePY);
+        LoaderImpl.changeImageView(path, modeText);
+        UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
 
-        //--------------------------------------------------RESOLUTION LEFT ARROW---------------------------------------
-        resizeAndReposition(screenModeLeftArrowButton, screenModeLeftArrowButtonPX, screenModeLeftArrowButtonPY);
-
-        //--------------------------------------------------RESOLUTION RIGHT ARROW--------------------------------------
-        resizeAndReposition(screenModeRightArrowButton, screenModeRightArrowButtonPX, screenModeRightArrowButtonPY);
-    }
-
-    /*private void resize(final ImageView image) {
-        image.setSmooth(smoothImages);
-        image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-    }
-
-    private void reposition(final ImageView image, final double x, final double y) {
-        image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
-        image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
-    }*/
-
-    private void resizeAndReposition(final ImageView image, final double x, final double y) {
-        image.setSmooth(smoothImages);
-        image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
-        image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
+        UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
+        UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
     }
 
 }

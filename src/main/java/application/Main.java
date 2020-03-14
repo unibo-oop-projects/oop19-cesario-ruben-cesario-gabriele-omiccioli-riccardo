@@ -50,7 +50,7 @@ public final class Main extends Application {
         ((MainMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
-        final Image image = utilities.ImageLoader.loadImage("resources/images/mousePointer.png");
+        final Image image = utilities.LoaderImpl.loadImage("resources/images/mousePointer.png");
         scene.setCursor(new ImageCursor(image));
 
         stage.initStyle(StageStyle.UNDECORATED);

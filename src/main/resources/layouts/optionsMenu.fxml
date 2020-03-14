@@ -14,32 +14,32 @@
             <Image url="@../../../../resources/images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView id="resolutionLeftArrowButton" fx:id="resolutionLeftArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resolutionLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="resLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resLButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView id="resolutionTextImage" fx:id="resolutionTextImage" fitHeight="97.0" fitWidth="647.0" layoutX="1597.0" layoutY="816.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="resText" fitHeight="97.0" fitWidth="647.0" layoutX="1597.0" layoutY="816.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/texts/3840x2160Text.png" />
          </image>
       </ImageView>
-      <ImageView id="resolutionRightArrowButton" fx:id="resolutionRightArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resolutionRightArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="resRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resRButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView id="screenModeLeftArrowButton" fx:id="screenModeLeftArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#screenModeLeftArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="modeLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="screenModeTextImage" fitHeight="97.0" fitWidth="537.0" layoutX="1652.0" layoutY="1248.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="modeText" fitHeight="97.0" fitWidth="537.0" layoutX="1652.0" layoutY="1248.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/texts/windowedText.png" />
          </image>
       </ImageView>
-      <ImageView id="screenModeRightArrowButton" fx:id="screenModeRightArrowButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#screenModeRightArrowClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="modeRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
          </image>

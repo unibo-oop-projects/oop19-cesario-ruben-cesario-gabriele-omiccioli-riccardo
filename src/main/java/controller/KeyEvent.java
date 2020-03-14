@@ -5,7 +5,6 @@ import javafx.scene.input.KeyCode;
 /**
  * Necessary to memorize and set the state of the pressed keys in order to make possible a "virtual" n-key rollover.
  */
-
 public interface KeyEvent {
 
     /**
