@@ -5,14 +5,11 @@ package model.ship;
  *  score points upon destruction.
  */
 public interface EnemyShip extends SpaceShip {
+
     /**
      * Returns the amount of points this ship will grant upon destruction.
      * @return the amount of points this ship will grant upon destruction.
      */
     int getScorePoints();
 
-    /*CLASS SETTERS & GETTERS------------------------------------------------
-    public int getScoreValue();
-    public void setScoreValue();
-    -------------------------------------------------------------------------*/
 }
