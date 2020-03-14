@@ -20,6 +20,13 @@ public enum EntityID {
     /**
      * Identifies an entity belonging to the StandardProjectile category.
      */
-    PROJECTILE_STANDARD
+    PROJECTILE_STANDARD;
 
+    /**
+     * Returns true if this EntityID identifies a spaceship. 
+     * @return true if this EntityID identifies a spaceship; false otherwise.
+     */
+    public boolean belongsToSpaceShip() {
+        return this.equals(SPACESHIP_BASIC);
+    }
 }

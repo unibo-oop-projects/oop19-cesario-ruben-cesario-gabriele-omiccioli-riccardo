@@ -26,17 +26,20 @@ public interface PlayerShip extends SpaceShip {
 
         private static final String DEFAULT_NAME = "OverGit_Bot";
 
+        private String playerName;
         private int totalScore;
         private int levelBeaten;
-        private String playerName;
 
         public PlayerScore() {
-            this(0, 0, DEFAULT_NAME);
+            this(DEFAULT_NAME, 0, 0);
         }
-        public PlayerScore(final int totalScore, final int levelBeaten, final String playerName) {
+        public PlayerScore(final String playerName) {
+            this(playerName, 0, 0);
+        }
+        public PlayerScore(final String playerName, final int totalScore, final int levelBeaten) {
+            this.playerName = playerName;
             this.totalScore = totalScore;
             this.levelBeaten = levelBeaten;
-            this.playerName = playerName;
         }
 
         /*SETTERS & GETTERS------------------------------------------------*/

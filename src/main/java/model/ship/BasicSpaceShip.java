@@ -2,12 +2,12 @@ package model.ship;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
-import model.weapon.BasicWeapon;
 import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
 import utilities.Point2D;
@@ -16,33 +16,19 @@ import utilities.Vector2D;
 public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
 
     //TODO: statistics still to be decided
-    private static final int DEFAULT_MAX_HEALTH = 100;
-    private static final int DEFAULT_MAX_SPEED = 3;
-    private static final double DEFAULT_DRAG = 0.1D;
-    private static final List<Weapon> DEFAULT_WEAPONS = List.of(new BasicWeapon());
+    private static final BasicSpaceShipTemplate DEFAULT_MODEL = new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 0, 0, 0, 0D, Collections.emptyList());
 
-    private final List<Weapon> weapons = new ArrayList<>();
-    private int maxHealth;
+    private final BasicSpaceShipTemplate shipModel;
     private int health;
-    private double maxSpeed;
-    private double drag;
 
-    //TODO: think about thinning constructors
-    public BasicSpaceShip() {
-        super();
-        this.setProperties(DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
+    //TODO: think about thinning constructors (~~): think about factories for enemy ships
+    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed) {
+        this(position, radiantAngle, speed, DEFAULT_MODEL);
     }
-    public BasicSpaceShip(final Point2D position, final double radiantAngle) {
-        super(position, radiantAngle);
-        this.setProperties(DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
-    }
-    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
-        this(position, radiantAngle, speed, radius, DEFAULT_MAX_HEALTH, DEFAULT_MAX_SPEED, DEFAULT_DRAG, DEFAULT_WEAPONS);
-    }
-    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius,
-                          final int maxHealth, final double maxSpeed, final double drag, final Collection<Weapon> weapons) {
-        super(position, radiantAngle, speed, radius);
-        this.setProperties(maxHealth, maxSpeed, drag, weapons);
+    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, 
+                          final BasicSpaceShipTemplate model) {
+        super(position, radiantAngle, speed, model.radius);
+        this.shipModel = model;
     }
 
     /**
@@ -50,7 +36,7 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
      */
     @Override
     public EntityID getID() {
-        return EntityID.SPACESHIP_BASIC;
+        return this.shipModel.modelID;
     }
 
     /**
@@ -58,18 +44,18 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
      */
     @Override
     public Collection<Projectile> shoot() {
-        return weapons.stream().flatMap((weapon) -> weapon.shoot(this.getPosition(), this.getRotation()).stream())
-                               .collect(Collectors.toSet());
+        return this.getWeapons().stream().flatMap((weapon) -> weapon.shoot(this.getPosition(), this.getRotation()).stream())
+                                .collect(Collectors.toSet());
     }
 
     /**
      * {@inheritDoc}
-     * For a BasicSpaceShip, reduces its speed to a certain percentage
-     * represented by its drag.
+     * For a BasicSpaceShip, reduces its speed to a certain percentage of itself
+     * depending on its drag. The higher the drag, the lower the percentage.
      */
     @Override
     public void decelerateByDrag() {
-        //TODO: needing method Vector2D.multiply : this.decelerate(this.getSpeed().multiply(drag));
+        this.decelerate(this.getSpeed().multiply(1 - this.getDrag()));
     }
 
     /**
@@ -90,38 +76,30 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
         return this.health <= 0;
     }
 
-    /*PRIVATE UTILITIES------------------------------------------------*/
-    /**
-     * Initialises the property of this ship.
-     * @param maxHealth : the maximum amount of health obtainable by this ship.
-     * @param maxSpeed : the maximum amount of speed reachable by this ship.
-     * @param drag : the amount of drag received by this ship.
-     * @param weapons : the weapons available to this ship.
-     */
-    private void setProperties(final int maxHealth, final double maxSpeed, final double drag, final Collection<Weapon> weapons) {
-        this.maxHealth = maxHealth;
-        this.health = this.maxHealth;
-        this.maxSpeed = maxSpeed;
-        this.drag = drag;
-        this.weapons.addAll(weapons);
-    }
-    /*-----------------------------------------------------------------*/
-
     //TODO: when implementing upgrades, setters will be added
     /*SETTERS & GETTERS------------------------------------------------*/
+    /**
+     * Returns the model of this ship.
+     * @return the model of this ship.
+     */
+    public BasicSpaceShipTemplate getShipModel() {
+        return shipModel;
+    }
+
     /**
      * Returns the weapons available to this ship.
      * @return the weapons available to this ship.
      */
     public List<Weapon> getWeapons() {
-        return weapons;
+        return this.shipModel.weapons;
     }
+
     /**
      * Returns the maximum amount of health obtainable by this ship.
      * @return the maximum amount of health obtainable by this ship.
      */
     public int getMaxHealth() {
-        return maxHealth;
+        return this.shipModel.maxHealth;
     }
     /**
      * Returns the amount of health remained to this ship.
@@ -135,15 +113,52 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
      * @return the maximum amount of speed reachable by this ship.
      */
     public double getMaxSpeed() {
-        return maxSpeed;
+        return this.shipModel.maxSpeed;
     }
     /**
      * Returns the amount of drag received by this ship.
      * @return the amount of drag received by this ship.
      */
     public double getDrag() {
-        return drag;
+        return this.shipModel.drag;
     }
     /*-----------------------------------------------------------------*/
 
+    /**
+     * Represents the model of a BasicSpaceShip, containing all its
+     * model-dependent properties.
+     */
+    public static class BasicSpaceShipTemplate {
+
+        private final EntityID modelID;
+        private final int maxHealth;
+        private final double maxSpeed;
+        private final double radius;
+        private final double drag;
+        private final List<Weapon> weapons = new ArrayList<>();
+
+        public BasicSpaceShipTemplate(final EntityID modelID, final int maxHealth, final double maxSpeed, final double radius, final double drag, final Collection<Weapon> weapons) {
+            this.modelID = requireSpaceShipID(modelID);
+            this.maxHealth = maxHealth;
+            this.maxSpeed = maxSpeed;
+            this.drag = drag;
+            this.radius = radius;
+            this.weapons.addAll(weapons);
+        }
+
+        /**
+         * Throw an IllegalArgumentException if an EntityID doesn't refers to a spaceship.
+         * @param modelID : the EntityID which needs to be checked
+         * @return the checked EntityID, if it refers to a spaceship
+         */
+        private static EntityID requireSpaceShipID(final EntityID modelID) {
+            if (modelID.belongsToSpaceShip()) {
+                return modelID;
+            } else {
+                throw new IllegalArgumentException("The EntityID [" + modelID + "] doesn't refers to a spaceship.");
+            }
+        }
+    }
+
 }
+

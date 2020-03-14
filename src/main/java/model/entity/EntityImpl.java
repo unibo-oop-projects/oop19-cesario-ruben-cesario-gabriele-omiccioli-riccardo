@@ -33,15 +33,13 @@ public class EntityImpl implements Entity {
         this.position = newPosition;
     }
 
-    /*SETTERS & GETTERS------------------------------------------------*/
     /**
-     * Returns the position of this entity.
-     * @return the position of this entity.
+     * {@inheritDoc}
      */
+    @Override
     public Point2D getPosition() {
-        return position;
+        return this.position;
     }
-    /*-----------------------------------------------------------------*/
 
     /*EQUALS & TOSTRING------------------------------------------------*/
     /**

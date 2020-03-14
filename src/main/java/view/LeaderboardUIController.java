@@ -56,16 +56,16 @@ public class LeaderboardUIController implements Initializable {
         ObservableList<PlayerScore> items = FXCollections.observableArrayList();
         //this.leaderboardHandler.getLeaderboard().forEach(e -> items.add(e));
         //TODO remove
-        items.add(new PlayerScore(1500, 3, "Marco"));
-        items.add(new PlayerScore(100, 1, "Luigi"));
-        items.add(new PlayerScore(13000, 20, "Franco"));
-        items.add(new PlayerScore(4000, 5, "Giovanna"));
-        items.add(new PlayerScore(500, 2, "Francesco"));
-        items.add(new PlayerScore(3000, 4, "Riccardo"));
-        items.add(new PlayerScore(2500, 4, "Giovanna"));
-        items.add(new PlayerScore(200, 1, "Ashley"));
-        items.add(new PlayerScore(10, 1, "Luna"));
-        items.add(new PlayerScore(5, 0, "Perdente"));
+        items.add(new PlayerScore("Marco", 1500, 3));
+        items.add(new PlayerScore("Luigi", 100, 1));
+        items.add(new PlayerScore("Franco", 13000, 20));
+        items.add(new PlayerScore("Giovanna", 4000, 5));
+        items.add(new PlayerScore("Francesco", 500, 2));
+        items.add(new PlayerScore("Riccardo", 3000, 4));
+        items.add(new PlayerScore("Giovanna", 2500, 4));
+        items.add(new PlayerScore("Ashley", 200, 1));
+        items.add(new PlayerScore("Luna", 10, 1));
+        items.add(new PlayerScore("Perdente", 5, 0));
         return items;
     }
 }
