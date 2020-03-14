@@ -1,26 +1,40 @@
 package utilities;
 
+import java.io.File;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 /**
- * Provides several methods for loading or reloading objects.
+ * Provides methods for loading or reloading objects.
  */
-public interface Loader {
+public final class Loader {
+
+    private Loader() {
+    }
 
     /**
      * Loads and returns the Image specified in the path.
      * @param path
      * @return the Image specified in the path.
      */
-    Image loadImage(String path);
+    public static Image loadImage(final String path) {
+        final File file = new File(path);
+        return new Image(file.toURI().toString());
+    }
 
     /**
      * Loads and returns the ImageView specified in the path.
      * @param path
      * @return the ImageView specified in the path.
      */
-    ImageView loadImageView(String path);
+    public static ImageView loadImageView(final String path) {
+        final Image image = loadImage(path);
+        final ImageView imageView = new ImageView();
+        imageView.setImage(image);
+        imageView.setFitWidth(image.getWidth());
+        imageView.setFitHeight(image.getHeight());
+        return imageView;
+    }
 
     /**
      * Changes the image in the imageView with the image specified in the path and sets 
@@ -28,6 +42,11 @@ public interface Loader {
      * @param path
      * @param imageView
      */
-    void changeImageView(String path, ImageView imageView);
+    public static void changeImageView(final String path, final ImageView imageView) {
+        final Image image = loadImage(path);
+        imageView.setImage(image);
+        imageView.setFitWidth(image.getWidth());
+        imageView.setFitHeight(image.getHeight());
+    }
 
 }

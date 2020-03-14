@@ -4,7 +4,7 @@ import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import utilities.LoaderImpl;
+import utilities.Loader;
 import utilities.ScreenUtilities;
 import utilities.UIUtilities;
 
@@ -110,7 +110,7 @@ public final class OptionsMenuUIController {
             System.out.println("Resolution text image not found");
             System.exit(-1);
         }
-        LoaderImpl.changeImageView(path, resText);
+        Loader.changeImageView(path, resText);
         UIUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
 
         UIUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
@@ -121,7 +121,7 @@ public final class OptionsMenuUIController {
         } else {
             path = "resources/images/texts/windowedText.png";
         }
-        LoaderImpl.changeImageView(path, modeText);
+        Loader.changeImageView(path, modeText);
         UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
 
         UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
