@@ -20,4 +20,9 @@ public interface Entity {
      */
     void resetPosition(Point2D newPosition);
 
+    /**
+     * Returns the position of this entity.
+     * @return the position of this entity.
+     */
+    Point2D getPosition();
 }
