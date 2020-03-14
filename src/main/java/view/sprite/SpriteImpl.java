@@ -47,7 +47,7 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
     public void loadCurrentImage() {
         //TODO this is a possible JUnit test
         if (this.image.getUrl() == null) {
-            throw new NullPointerException("No image is loaded.");
+            //throw new NullPointerException("No image is loaded.");
         }  
         this.component.setImage(this.image);
         

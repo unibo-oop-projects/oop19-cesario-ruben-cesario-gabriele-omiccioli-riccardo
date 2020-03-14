@@ -15,11 +15,14 @@ public class BasicOpponentIAImpl extends BasicBehavior {
     public void turn(EnemyShip enemy, PlayerShip player) {
         enemy.rotateClockwise(player.getRotation()-enemy.getRotation());
     }
-
+    
     @Override
     public void move(EnemyShip enemy, PlayerShip player) {
         //TODO: the change cant' be instantaneous, it must divided by frame per second
-        enemy.decelerateByDrag();
+        //Es: actual velocity = 100. Velocity to reach = 50 --> 5 step with -10 to decelerate (optional with turning)
+        //Then change event and accelerate
+        //decelerate and accelerate are considered to be a single turn event
+        //enemy.decelerate(acceleration);
         turn(enemy, player);
         //enemy.accelerate(new Vector2D(new Point2D(enemy.getPosition().getX()-player.getPosition().getX(),enemy.getPosition().getY()-enemy.getPosition().getY())));
     }
