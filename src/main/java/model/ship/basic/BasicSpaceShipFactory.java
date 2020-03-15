@@ -1,6 +1,7 @@
 package model.ship.basic;
 
 import model.entity.EntityID;
+import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip.BasicEnemyShipTemplate;
@@ -39,11 +40,8 @@ public class BasicSpaceShipFactory {
      * @return an EnemyShip of the specified model at the given position.
      */
     public EnemyShip buildEnemyShip(final EntityID modelID, final Point2D position) {
-        if (!ENEMYMODEL_TABLE.containsKey(EntityID.requireSpaceShipID(modelID))) {
-            throw new IllegalStateException("Data Error: mysmatch between EntityID - BasicSpaceShipFactory: "
-                    + "BasicSpaceShipFactory doesn't contain data on [" + modelID + "] model of enemy ship.");
-        }
-        return new BasicEnemyShip(position, INITIAL_ROTATION, INITIAL_SPEED, ENEMYMODEL_TABLE.get(modelID));
+        return new BasicEnemyShip(position, INITIAL_ROTATION, INITIAL_SPEED, 
+                                  ENEMYMODEL_TABLE.get(EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC)));
     }
 
 
@@ -55,11 +53,8 @@ public class BasicSpaceShipFactory {
      * @return a PlayerShip out of the specified model at the given position.
      */
     public PlayerShip buildPlayerShip(final EntityID modelID, final Point2D position, final String playerName) {
-        if (!PLAYERMODEL_TABLE.containsKey(EntityID.requireSpaceShipID(modelID))) {
-            throw new IllegalStateException("Data Error: mysmatch between EntityID - BasicSpaceShipFactory: "
-                    + "BasicSpaceShipFactory doesn't contain data on [" + modelID + "] model of player ship.");
-        }
-        return new BasicPlayerShip(position, INITIAL_ROTATION, INITIAL_SPEED, PLAYERMODEL_TABLE.get(modelID), playerName);
+        return new BasicPlayerShip(position, INITIAL_ROTATION, INITIAL_SPEED, 
+                                   PLAYERMODEL_TABLE.get(EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC)), playerName);
     }
 
     /**
@@ -76,6 +71,10 @@ public class BasicSpaceShipFactory {
                 ).stream().map((enemyModel) -> new Pair<EntityID, BasicEnemyShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
         );
+        if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
+            throw new RuntimeException("BasicSpaceShipFactory.initializeData: the enemy-model table doesn't have a key for each possible BasicSpaceShip ID.");
+        }
+
         PLAYERMODEL_TABLE.putAll(
                 Set.<BasicSpaceShipTemplate>of(
 
@@ -85,5 +84,8 @@ public class BasicSpaceShipFactory {
                 ).stream().map((enemyModel) -> new Pair<EntityID, BasicSpaceShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
         );
+        if (!PLAYERMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
+            throw new RuntimeException("BasicSpaceShipFactory.initializaData: the player-model table doesn't have a key for each possible BasicSpaceShip ID.");
+        }
     }
 }

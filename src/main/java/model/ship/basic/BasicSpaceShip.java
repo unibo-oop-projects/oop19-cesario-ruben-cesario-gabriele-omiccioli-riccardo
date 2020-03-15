@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
+import model.entity.EntityID.EntityIDCategory;
 import model.ship.SpaceShip;
 import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
@@ -140,7 +141,7 @@ class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
         private final List<Weapon> weapons = new ArrayList<>();
 
         public BasicSpaceShipTemplate(final EntityID modelID, final int maxHealth, final double maxSpeed, final double radius, final double drag, final Collection<Weapon> weapons) {
-            this.modelID = EntityID.requireSpaceShipID(modelID);
+            this.modelID = EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC);
             this.maxHealth = maxHealth;
             this.maxSpeed = maxSpeed;
             this.drag = drag;
