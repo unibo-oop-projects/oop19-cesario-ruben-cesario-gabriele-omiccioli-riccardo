@@ -1,4 +1,4 @@
-package utilities;
+package utilities.math;
 
 /**
  *  Models functions for 2-dimensional vectors.

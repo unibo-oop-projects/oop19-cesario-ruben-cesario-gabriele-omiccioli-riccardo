@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.Vector2D;
+import utilities.math.Vector2D;
 
 /**
  *  Models a rotating entity capable of moving and collide with other

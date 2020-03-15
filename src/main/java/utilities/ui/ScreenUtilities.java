@@ -1,4 +1,4 @@
-package utilities;
+package utilities.ui;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;

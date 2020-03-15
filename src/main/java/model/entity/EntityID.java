@@ -3,6 +3,8 @@ package model.entity;
 import java.util.HashSet;
 import java.util.Set;
 
+import utilities.exception.NotImplementedException;
+
 /**
  * Models an identifier for an entity, describing the category
  * this entity belongs to.
@@ -39,7 +41,7 @@ public enum EntityID {
         case PROJECTILES:
             return EntityIDCategory.PROJECTILE_IDS.contains(this);
         default:
-            throw new IllegalStateException("The category [" + category + "] isn't yet considered in this method.");
+            throw new NotImplementedException("The category [" + category + "] isn't yet considered in this method.");
         }
     }
 

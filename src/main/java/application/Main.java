@@ -12,8 +12,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilities.ScreenUtilities;
-import utilities.UIUtilities;
+import utilities.ui.ScreenUtilities;
+import utilities.ui.UIUtilities;
 import view.MainMenuUIController;
 
 /**
@@ -50,7 +50,7 @@ public final class Main extends Application {
         ((MainMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
-        final Image image = utilities.Loader.loadImage("resources/images/mousePointer.png");
+        final Image image = utilities.ui.Loader.loadImage("resources/images/mousePointer.png");
         scene.setCursor(new ImageCursor(image));
 
         stage.initStyle(StageStyle.UNDECORATED);

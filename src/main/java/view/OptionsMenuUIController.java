@@ -4,9 +4,9 @@ import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import utilities.Loader;
-import utilities.ScreenUtilities;
-import utilities.UIUtilities;
+import utilities.ui.Loader;
+import utilities.ui.ScreenUtilities;
+import utilities.ui.UIUtilities;
 
 /* 
  * The Controller related to the optionsMenu.fxml GUI.

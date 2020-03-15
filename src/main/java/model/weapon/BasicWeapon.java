@@ -3,11 +3,11 @@ package model.weapon;
 import java.util.Collection;
 import java.util.Set;
 
-import utilities.Point2D;
-import utilities.Vector2D;
-import utilities.Vector2DImpl;
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
+import utilities.math.Vector2DImpl;
 
 /**
  *  Basic implementation of the interface weapon.

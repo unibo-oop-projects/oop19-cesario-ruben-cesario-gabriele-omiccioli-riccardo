@@ -2,15 +2,14 @@ package model.ship.basic;
 
 import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
-import model.ship.EnemyShip;
-import model.ship.PlayerShip;
-import model.ship.basic.BasicEnemyShip.BasicEnemyShipTemplate;
-import model.ship.basic.BasicSpaceShip.BasicSpaceShipTemplate;
+import model.ship.basic.BasicEnemyShipImpl.BasicEnemyShipTemplate;
+import model.ship.basic.BasicSpaceShipImpl.BasicSpaceShipTemplate;
 import model.weapon.BasicWeapon;
 import utilities.Pair;
-import utilities.Point2D;
-import utilities.Vector2D;
-import utilities.Vector2DImpl;
+import utilities.exception.IllegalInitializationException;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
+import utilities.math.Vector2DImpl;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -39,8 +38,8 @@ public class BasicSpaceShipFactory {
      * @param position : position where the ship will be built
      * @return an EnemyShip of the specified model at the given position.
      */
-    public EnemyShip buildEnemyShip(final EntityID modelID, final Point2D position) {
-        return new BasicEnemyShip(position, INITIAL_ROTATION, INITIAL_SPEED, 
+    public BasicEnemyShip buildEnemyShip(final EntityID modelID, final Point2D position) {
+        return new BasicEnemyShipImpl(position, INITIAL_ROTATION, INITIAL_SPEED, 
                                   ENEMYMODEL_TABLE.get(EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC)));
     }
 
@@ -52,8 +51,8 @@ public class BasicSpaceShipFactory {
      * @param playerName : name of the player in control of this ship
      * @return a PlayerShip out of the specified model at the given position.
      */
-    public PlayerShip buildPlayerShip(final EntityID modelID, final Point2D position, final String playerName) {
-        return new BasicPlayerShip(position, INITIAL_ROTATION, INITIAL_SPEED, 
+    public BasicPlayerShip buildPlayerShip(final EntityID modelID, final Point2D position, final String playerName) {
+        return new BasicPlayerShipImpl(position, INITIAL_ROTATION, INITIAL_SPEED, 
                                    PLAYERMODEL_TABLE.get(EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC)), playerName);
     }
 
@@ -72,7 +71,7 @@ public class BasicSpaceShipFactory {
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
         );
         if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
-            throw new RuntimeException("BasicSpaceShipFactory.initializeData: the enemy-model table doesn't have a key for each possible BasicSpaceShip ID.");
+            throw new IllegalInitializationException("BasicSpaceShipFactory.initializeData: the enemy-model table doesn't have a key for each possible BasicSpaceShip ID.");
         }
 
         PLAYERMODEL_TABLE.putAll(
@@ -85,7 +84,7 @@ public class BasicSpaceShipFactory {
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
         );
         if (!PLAYERMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
-            throw new RuntimeException("BasicSpaceShipFactory.initializaData: the player-model table doesn't have a key for each possible BasicSpaceShip ID.");
+            throw new IllegalInitializationException("BasicSpaceShipFactory.initializaData: the player-model table doesn't have a key for each possible BasicSpaceShip ID.");
         }
     }
 }

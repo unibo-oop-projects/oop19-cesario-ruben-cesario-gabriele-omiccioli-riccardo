@@ -1,4 +1,4 @@
-package utilities;
+package utilities.math;
 
 /**
  *  Models a point in a n-dimensional space.
