@@ -2,7 +2,7 @@ package model.weapon;
 
 import java.util.Collection;
 import model.entity.MovingEntity;
-import utilities.Point2D;
+import utilities.math.Point2D;
 
 /**
  *  Models a weapon capable of shooting projectiles, in type and

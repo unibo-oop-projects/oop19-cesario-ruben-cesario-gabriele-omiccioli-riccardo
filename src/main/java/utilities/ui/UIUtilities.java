@@ -1,4 +1,4 @@
-package utilities;
+package utilities.ui;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;

@@ -1,18 +1,21 @@
-package model.ship;
+package model.ship.basic;
 
-import utilities.Point2D;
-import utilities.Vector2D;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
 
-public class BasicPlayerShip extends BasicSpaceShip implements PlayerShip {
+/**
+ * Standard implementation for BasicPlayerShip.
+ */
+class BasicPlayerShipImpl extends BasicSpaceShipImpl implements BasicPlayerShip {
 
     private final PlayerScore playerScore;
 
-    public BasicPlayerShip(final Point2D position, final double radiantAngle, final Vector2D speed) {
+    BasicPlayerShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed) {
         super(position, radiantAngle, speed);
         playerScore = new PlayerScore();
     }
 
-    public BasicPlayerShip(final Point2D position, final double radiantAngle, final Vector2D speed, 
+    BasicPlayerShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed, 
                            final BasicSpaceShipTemplate model, final String playerName) {
         super(position, radiantAngle, speed, model);
         playerScore = new PlayerScore(playerName);

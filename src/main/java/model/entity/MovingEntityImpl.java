@@ -1,8 +1,8 @@
 package model.entity;
 
-import utilities.Point2D;
-import utilities.Vector2D;
-import utilities.Vector2DImpl;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
+import utilities.math.Vector2DImpl;
 
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 

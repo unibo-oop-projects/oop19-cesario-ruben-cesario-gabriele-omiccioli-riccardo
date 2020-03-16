@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.Point2D;
+import utilities.math.Point2D;
 
 public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
 

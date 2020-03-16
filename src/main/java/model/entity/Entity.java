@@ -1,6 +1,6 @@
 package model.entity;
 
-import utilities.Point2D;
+import utilities.math.Point2D;
 
 /**
  *  Models a visible entity, determined by its identifier, which describes

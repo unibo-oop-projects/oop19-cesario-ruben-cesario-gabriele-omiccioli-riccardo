@@ -12,5 +12,12 @@ public abstract class BasicBehavior {
     
     abstract void move(EnemyShip enemy, PlayerShip player);
     
+    /**
+     * Try to shoot at the player, checking these conditions:
+     * -the enemy 
+     * @param enemy
+     * @param player
+     * @return
+     */
     abstract Collection<Projectile> attack(EnemyShip enemy, PlayerShip player);
 }

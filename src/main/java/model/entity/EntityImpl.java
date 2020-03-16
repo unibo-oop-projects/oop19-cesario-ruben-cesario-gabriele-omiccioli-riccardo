@@ -1,7 +1,7 @@
 package model.entity;
 
-import utilities.Point2D;
-import utilities.Point2DImpl;
+import utilities.math.Point2D;
+import utilities.math.Point2DImpl;
 
 public class EntityImpl implements Entity {
 

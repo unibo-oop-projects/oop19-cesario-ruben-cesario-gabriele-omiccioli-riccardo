@@ -2,7 +2,7 @@ package view;
 
 import javafx.fxml.FXML;
 import javafx.scene.shape.Rectangle;
-import utilities.ScreenUtilities;
+import utilities.ui.ScreenUtilities;
 
 /**
  * The Controller related to the arena.fxml GUI.

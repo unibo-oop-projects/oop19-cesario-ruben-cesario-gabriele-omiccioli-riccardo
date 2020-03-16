@@ -1,4 +1,4 @@
-package model.ship;
+package model.ship.basic;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -8,28 +8,32 @@ import java.util.stream.Collectors;
 
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
+import model.entity.EntityID.EntityIDCategory;
 import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
-import utilities.Point2D;
-import utilities.Vector2D;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
 
-public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
+/**
+ * Standard implementation for BasicSpaceShip.
+ */
+class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
 
-    //TODO: statistics still to be decided
     private static final BasicSpaceShipTemplate DEFAULT_MODEL = new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 0, 0, 0, 0D, Collections.emptyList());
 
     private final BasicSpaceShipTemplate shipModel;
     private int health;
 
-    //TODO: think about thinning constructors (~~): think about factories for enemy ships
-    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed) {
+    BasicSpaceShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed) {
         this(position, radiantAngle, speed, DEFAULT_MODEL);
     }
-    public BasicSpaceShip(final Point2D position, final double radiantAngle, final Vector2D speed, 
+    BasicSpaceShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed, 
                           final BasicSpaceShipTemplate model) {
         super(position, radiantAngle, speed, model.radius);
         this.shipModel = model;
     }
+
+    //TODO: overriding movement methods and such
 
     /**
      * {@inheritDoc}
@@ -76,7 +80,46 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
         return this.health <= 0;
     }
 
-    //TODO: when implementing upgrades, setters will be added
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Weapon> getWeapons() {
+        return this.shipModel.weapons;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getMaxHealth() {
+        return this.shipModel.maxHealth;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getHealth() {
+        return health;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double getMaxSpeed() {
+        return this.shipModel.maxSpeed;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double getDrag() {
+        return this.shipModel.drag;
+    }
+
     /*SETTERS & GETTERS------------------------------------------------*/
     /**
      * Returns the model of this ship.
@@ -85,50 +128,13 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
     public BasicSpaceShipTemplate getShipModel() {
         return shipModel;
     }
-
-    /**
-     * Returns the weapons available to this ship.
-     * @return the weapons available to this ship.
-     */
-    public List<Weapon> getWeapons() {
-        return this.shipModel.weapons;
-    }
-
-    /**
-     * Returns the maximum amount of health obtainable by this ship.
-     * @return the maximum amount of health obtainable by this ship.
-     */
-    public int getMaxHealth() {
-        return this.shipModel.maxHealth;
-    }
-    /**
-     * Returns the amount of health remained to this ship.
-     * @return the amount of health remained to this ship.
-     */
-    public int getHealth() {
-        return health;
-    }
-    /**
-     * Returns the maximum amount of speed reachable by this ship.
-     * @return the maximum amount of speed reachable by this ship.
-     */
-    public double getMaxSpeed() {
-        return this.shipModel.maxSpeed;
-    }
-    /**
-     * Returns the amount of drag received by this ship.
-     * @return the amount of drag received by this ship.
-     */
-    public double getDrag() {
-        return this.shipModel.drag;
-    }
     /*-----------------------------------------------------------------*/
 
     /**
      * Represents the model of a BasicSpaceShip, containing all its
      * model-dependent properties.
      */
-    public static class BasicSpaceShipTemplate {
+    protected static class BasicSpaceShipTemplate {
 
         private final EntityID modelID;
         private final int maxHealth;
@@ -138,7 +144,7 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
         private final List<Weapon> weapons = new ArrayList<>();
 
         public BasicSpaceShipTemplate(final EntityID modelID, final int maxHealth, final double maxSpeed, final double radius, final double drag, final Collection<Weapon> weapons) {
-            this.modelID = requireSpaceShipID(modelID);
+            this.modelID = EntityID.requireBelonging(modelID, EntityIDCategory.SPACESHIPS_BASIC);
             this.maxHealth = maxHealth;
             this.maxSpeed = maxSpeed;
             this.drag = drag;
@@ -146,18 +152,15 @@ public class BasicSpaceShip extends MovingEntityImpl implements SpaceShip {
             this.weapons.addAll(weapons);
         }
 
+        /*SETTERS & GETTERS------------------------------------------------*/
         /**
-         * Throw an IllegalArgumentException if an EntityID doesn't refers to a spaceship.
-         * @param modelID : the EntityID which needs to be checked
-         * @return the checked EntityID, if it refers to a spaceship
+         * Returns this model ID.
+         * @return this model ID.
          */
-        private static EntityID requireSpaceShipID(final EntityID modelID) {
-            if (modelID.belongsToSpaceShip()) {
-                return modelID;
-            } else {
-                throw new IllegalArgumentException("The EntityID [" + modelID + "] doesn't refers to a spaceship.");
-            }
+        public EntityID getModelID() {
+            return this.modelID;
         }
+        /*-----------------------------------------------------------------*/
     }
 
 }

@@ -1,4 +1,4 @@
-package utilities;
+package utilities.ui;
 
 import java.io.File;
 import javafx.scene.image.Image;

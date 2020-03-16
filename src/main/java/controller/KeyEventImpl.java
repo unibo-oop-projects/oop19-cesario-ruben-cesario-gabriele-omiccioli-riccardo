@@ -42,7 +42,7 @@ public class KeyEventImpl implements KeyEvent {
             //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
             final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
             //fxmlLoader.setController(utilities.UIUtilities.getMainMenuUIController());
-            utilities.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
+            utilities.ui.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
             try {
                 Main.getScene().setRoot(fxmlLoader.load());
             } catch (IOException e) {

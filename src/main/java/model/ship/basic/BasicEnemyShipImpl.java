@@ -1,15 +1,19 @@
-package model.ship;
+package model.ship.basic;
 
 import java.util.Collection;
 
 import model.entity.EntityID;
 import model.weapon.Weapon;
-import utilities.Point2D;
-import utilities.Vector2D;
+import utilities.math.Point2D;
+import utilities.math.Vector2D;
 
-public class BasicEnemyShip extends BasicSpaceShip implements EnemyShip {
+/**
+ * Standard implementation for BasicEnemyShip.
+ */
+class BasicEnemyShipImpl extends BasicSpaceShipImpl implements BasicEnemyShip {
 
-    public BasicEnemyShip(final Point2D position, final double radiantAngle, final Vector2D speed, final BasicEnemyShipTemplate model) {
+    BasicEnemyShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed, 
+                             final BasicEnemyShipTemplate model) {
         super(position, radiantAngle, speed, model);
     }
 
@@ -25,7 +29,7 @@ public class BasicEnemyShip extends BasicSpaceShip implements EnemyShip {
      * Represents the model of a BasicEnemyShip, containing all its
      * model-dependent properties, including the scorepoint value of this ship.
      */
-    public static class BasicEnemyShipTemplate extends BasicSpaceShipTemplate {
+    protected static class BasicEnemyShipTemplate extends BasicSpaceShipTemplate {
 
         private final int scorepointValue;
 

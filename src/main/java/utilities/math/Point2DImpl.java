@@ -1,4 +1,4 @@
-package utilities;
+package utilities.math;
 
 public class Point2DImpl implements Point2D {
 

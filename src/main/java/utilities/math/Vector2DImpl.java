@@ -1,4 +1,4 @@
-package utilities;
+package utilities.math;
 
 public class Vector2DImpl implements Vector2D {
 
