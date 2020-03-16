@@ -2,15 +2,15 @@ package controller.stagehandler;
 
 import java.util.Collection;
 
-import model.ship.EnemyShip;
-import model.ship.PlayerShip;
-import model.weapon.Weapon.Projectile;
+import model.ship.basic.BasicEnemyShip;
+import model.ship.basic.BasicPlayerShip;
+import model.weapon.Weapon;
 
-public abstract class BasicBehavior {
+public interface BasicBehavior {
 
-    abstract void turn(EnemyShip enemy, PlayerShip player);
+     void turn(BasicEnemyShip enemy, BasicPlayerShip player);
     
-    abstract void move(EnemyShip enemy, PlayerShip player);
+     void move(BasicEnemyShip enemy, BasicPlayerShip player);
     
     /**
      * Try to shoot at the player, checking these conditions:
@@ -19,5 +19,5 @@ public abstract class BasicBehavior {
      * @param player
      * @return
      */
-    abstract Collection<Projectile> attack(EnemyShip enemy, PlayerShip player);
+     Collection<Weapon.Projectile> attack(BasicEnemyShip enemy, BasicPlayerShip player);
 }

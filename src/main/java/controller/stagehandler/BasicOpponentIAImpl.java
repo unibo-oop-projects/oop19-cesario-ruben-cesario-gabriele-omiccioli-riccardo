@@ -5,18 +5,18 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
 
-import model.ship.EnemyShip;
-import model.ship.PlayerShip;
+import model.ship.basic.BasicEnemyShip;
+import model.ship.basic.BasicPlayerShip;
 import model.weapon.Weapon.Projectile;
 
-public class BasicOpponentIAImpl extends BasicBehavior {
+public class BasicOpponentIAImpl implements BasicBehavior {
 
    private final Random shoot_event = new SecureRandom();
    private final int PROBABILITY_OF_FIRE = 10;
    private final double TRIGGER_DISTANCE = 30.0D;
     
     @Override
-    public void turn(EnemyShip enemy, PlayerShip player) {
+    public void turn(BasicEnemyShip enemy, BasicPlayerShip player) {
         //TODO: all rotate methods have to be their argument divided by a number of step
         if (player.getRotation() <= 180) {
             if (enemy.getRotation() > (180+player.getRotation())) {
@@ -34,7 +34,7 @@ public class BasicOpponentIAImpl extends BasicBehavior {
     }
     
     @Override
-    public void move(EnemyShip enemy, PlayerShip player) {
+    public void move(BasicEnemyShip enemy, BasicPlayerShip player) {
         //TODO: the change cant' be instantaneous, it must divided by frame per second
         //Es: actual velocity = 100. Velocity to reach = 50 --> 5 step with -10 to decelerate (optional with turning)
         //Then change event and accelerate
@@ -50,7 +50,7 @@ public class BasicOpponentIAImpl extends BasicBehavior {
      * {@inheritDoc}
      */
     @Override
-    public Collection<Projectile> attack(EnemyShip enemy, PlayerShip player) {
+    public Collection<Projectile> attack(BasicEnemyShip enemy, BasicPlayerShip player) {
       //se il nemico è abbastanza vicino al player, spara
         //se il nemico è lontano dal player, decelera, ruota verso di lui e accelera verso di lui
         if(isNearThePlayer(enemy,player)) {
@@ -67,11 +67,11 @@ public class BasicOpponentIAImpl extends BasicBehavior {
         return Collections.emptyList();
     }
     
-    private boolean canSeeThePlayer(EnemyShip enemy, PlayerShip player) {
+    private boolean canSeeThePlayer(BasicEnemyShip enemy, BasicPlayerShip player) {
         return enemy.getRotation() == player.getRotation();
     }
 
-    private boolean isNearThePlayer(EnemyShip enemy, PlayerShip player) {
+    private boolean isNearThePlayer(BasicEnemyShip enemy, BasicPlayerShip player) {
         double distance = Math.sqrt(Math.pow(enemy.getPosition().getX()-player.getPosition().getX(), 2) +
                 Math.pow(enemy.getPosition().getY()-player.getPosition().getY(), 2));
         return distance == TRIGGER_DISTANCE;
