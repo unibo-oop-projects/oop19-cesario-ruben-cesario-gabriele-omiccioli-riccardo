@@ -1,6 +1,9 @@
 package view;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
 import application.Main;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -64,7 +67,10 @@ public final class MainMenuUIController {
 
     @FXML
     public void leaderboardButtonClicked() throws IOException {
-        Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml")));
+        //TODO: all 4 methods have same code aside the path. Hint: method to load, save all path in set or similar
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
+        Main.getScene().setRoot(fxmlLoader.load());
+        ((LeaderboardUIController) fxmlLoader.getController()).draw();
     }
 
     @FXML

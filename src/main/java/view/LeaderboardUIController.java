@@ -17,6 +17,8 @@ import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import model.ship.PlayerShip.PlayerScore;
+import utilities.ui.ScreenUtilities;
+import utilities.ui.UIUtilities;
 
 /**
  * 
@@ -25,6 +27,9 @@ import model.ship.PlayerShip.PlayerScore;
  */
 public class LeaderboardUIController implements Initializable {
 
+    // X and Y positions of the resText image in percentage relative to the stage.
+    private static final double LEADERBOARD_TABLE_X = 80;
+    private static final double LEADERBOARD_TABLE_Y = 80;
     private final LeaderboardHandlerImpl leaderboardHandler;
     @FXML private TableView<PlayerScore> leaderboard;
     @FXML private TableColumn<PlayerScore, String> playerName;
@@ -44,8 +49,8 @@ public class LeaderboardUIController implements Initializable {
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
-        this.leaderboard.setFixedCellSize(50);
-        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(30));
+        //this.leaderboard.setFixedCellSize(50);
+        //this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(30));
     }
 
     /**
@@ -67,5 +72,11 @@ public class LeaderboardUIController implements Initializable {
         items.add(new PlayerScore("Luna", 10, 1));
         items.add(new PlayerScore("Perdente", 5, 0));
         return items;
+    }
+
+    public final void draw() {
+        //UIUtilities.resizeAndReposition(this.leaderboard, ScreenUtilities.getCurrentScaleFactor() * LEADERBOARD_TABLE_X, ScreenUtilities.getCurrentScaleFactor() * LEADERBOARD_TABLE_Y);
+        //UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
+        UIUtilities.resize(this.leaderboard);
     }
 }

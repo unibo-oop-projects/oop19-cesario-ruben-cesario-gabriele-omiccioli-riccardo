@@ -1,8 +1,11 @@
 package utilities.ui;
 
+import java.util.List;
+
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import view.ArenaUIController;
 import view.LeaderboardUIController;
 import view.MainMenuUIController;
@@ -43,7 +46,14 @@ public final class UIUtilities {
         image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
     }
 
-    public static void resize(final Node node) {
+    public static <E extends Region> void resizeAndReposition(E node, final double x, final double y) {
+        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+        node.setLayoutX(ScreenUtilities.getPercXPos(x, (node).getPrefWidth()));
+        node.setLayoutY(ScreenUtilities.getPercYPos(y, (node).getPrefHeight()));
+    }
+    
+    public static <E extends Region> void resize(E node) {
         node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
     }
