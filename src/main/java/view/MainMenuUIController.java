@@ -71,7 +71,7 @@ public final class MainMenuUIController {
     public void optionsButtonClicked() throws IOException {
         final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/optionsMenu.fxml"));
         Main.getScene().setRoot(fxmlLoader.load());
-        ((MainMenuUIController) fxmlLoader.getController()).draw();
+        ((OptionsMenuUIController) fxmlLoader.getController()).draw();
     }
 
     @FXML
