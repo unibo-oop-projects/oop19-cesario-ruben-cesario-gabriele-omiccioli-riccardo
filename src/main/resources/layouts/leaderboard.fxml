@@ -16,7 +16,7 @@
             <Image url="@../../../../resources/images/mainMenuBackground.png" />
          </image>
       </ImageView>
-      <TableView fx:id="leaderboard" blendMode="GREEN" layoutX="735.0" layoutY="683.0" prefHeight="1000.0" prefWidth="2000.0" stylesheets="@../css/leaderboard.css">
+      <TableView fx:id="leaderboard" blendMode="GREEN" layoutX="920.0" layoutY="832.0" prefHeight="1000.0" prefWidth="2000.0" stylesheets="@../css/leaderboard.css">
         <columns>
           <TableColumn fx:id="playerName" editable="false" maxWidth="688.0" minWidth="-Infinity" prefWidth="666.0" sortable="false" text="Name" />
           <TableColumn fx:id="playerScore" editable="false" maxWidth="1016.0" minWidth="-Infinity" prefWidth="666.0" sortable="false" text="Score" />

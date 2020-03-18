@@ -3,8 +3,6 @@ package view;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import com.google.common.util.concurrent.SettableFuture;
-
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -13,7 +11,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.image.ImageView;
@@ -31,8 +28,9 @@ public class LeaderboardUIController implements Initializable {
     // X and Y positions of the tableView in percentage relative to the stage.
     private static final double LEADERBOARD_TABLE_X = 50;
     private static final double LEADERBOARD_TABLE_Y = 60;
+    private static final double LEADERBOARD_TABLE_TEXT_SIZE = 80;
     private static final double LEADERBOARD_TABLE_CELL_SIZE = 200;
-    private static final double LEADERBOARD_TABLE_OFFSET = 120;
+    private static final double LEADERBOARD_TABLE_OFFSET = 180;
     // X and Y positions of the background image in percentage relative to the stage.
     private static final double BACKGROUND_X = 50;
     private static final double BACKGROUND_Y = 50;
@@ -46,27 +44,22 @@ public class LeaderboardUIController implements Initializable {
     public LeaderboardUIController() {
         this.leaderboardHandler = new LeaderboardHandlerImpl();
     }
-    
     /**
      * Called to initialize a controller after its root element has been completely processed.
      */
     @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    public void initialize(final URL location, final ResourceBundle resources) {
         this.playerName.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPlayerName()));
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
-        //this.leaderboard.setFixedCellSize(50);
-        //this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(30));
-        this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE*ScreenUtilities.getCurrentScaleFactor());
-        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET*ScreenUtilities.getCurrentScaleFactor()));
     }
 
     /**
      * Retrieve saved scores. 
      * @return an observable list containing all saved scores
      */
-    private ObservableList<PlayerScore> getItems(){
+    private ObservableList<PlayerScore> getItems() {
         ObservableList<PlayerScore> items = FXCollections.observableArrayList();
         //this.leaderboardHandler.getLeaderboard().forEach(e -> items.add(e));
         //TODO remove
@@ -84,6 +77,11 @@ public class LeaderboardUIController implements Initializable {
     }
 
     public final void draw() {
+        this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
+        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor()));
+        StringBuilder textSizeProperty = new StringBuilder();
+        textSizeProperty.append("-fx-font-size: ").append(LEADERBOARD_TABLE_TEXT_SIZE * ScreenUtilities.getCurrentScaleFactor()).append(";");
+        this.leaderboard.getColumns().forEach(column -> column.setStyle(textSizeProperty.toString()));
         UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
         UIUtilities.resizeAndReposition(this.background, BACKGROUND_X, BACKGROUND_Y);
     }
