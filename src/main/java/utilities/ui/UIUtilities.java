@@ -57,6 +57,11 @@ public final class UIUtilities {
         node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
     }
+    
+    public static <E extends Region> void scale(E node, final double x, final double y) {
+        node.setLayoutX(ScreenUtilities.getPercXPos(x, (node).getPrefWidth()));
+        node.setLayoutY(ScreenUtilities.getPercYPos(y, (node).getPrefHeight()));
+    }
 
     public static void reposition(final ImageView image, final double x, final double y) {
         image.setLayoutX(ScreenUtilities.getPercXPos(x, image));

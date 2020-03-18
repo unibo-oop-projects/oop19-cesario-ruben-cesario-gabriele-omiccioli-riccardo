@@ -16,6 +16,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.image.ImageView;
 import model.ship.PlayerShip.PlayerScore;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
@@ -27,10 +28,16 @@ import utilities.ui.UIUtilities;
  */
 public class LeaderboardUIController implements Initializable {
 
-    // X and Y positions of the resText image in percentage relative to the stage.
-    private static final double LEADERBOARD_TABLE_X = 80;
-    private static final double LEADERBOARD_TABLE_Y = 80;
+    // X and Y positions of the tableView in percentage relative to the stage.
+    private static final double LEADERBOARD_TABLE_X = 50;
+    private static final double LEADERBOARD_TABLE_Y = 60;
+    private static final double LEADERBOARD_TABLE_CELL_SIZE = 200;
+    private static final double LEADERBOARD_TABLE_OFFSET = 120;
+    // X and Y positions of the background image in percentage relative to the stage.
+    private static final double BACKGROUND_X = 50;
+    private static final double BACKGROUND_Y = 50;
     private final LeaderboardHandlerImpl leaderboardHandler;
+    @FXML private ImageView background;
     @FXML private TableView<PlayerScore> leaderboard;
     @FXML private TableColumn<PlayerScore, String> playerName;
     @FXML private TableColumn<PlayerScore, Number> playerScore;
@@ -51,6 +58,8 @@ public class LeaderboardUIController implements Initializable {
         this.leaderboard.setItems(getItems());
         //this.leaderboard.setFixedCellSize(50);
         //this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(30));
+        this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE*ScreenUtilities.getCurrentScaleFactor());
+        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET*ScreenUtilities.getCurrentScaleFactor()));
     }
 
     /**
@@ -75,8 +84,7 @@ public class LeaderboardUIController implements Initializable {
     }
 
     public final void draw() {
-        //UIUtilities.resizeAndReposition(this.leaderboard, ScreenUtilities.getCurrentScaleFactor() * LEADERBOARD_TABLE_X, ScreenUtilities.getCurrentScaleFactor() * LEADERBOARD_TABLE_Y);
-        //UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
-        UIUtilities.resize(this.leaderboard);
+        UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
+        UIUtilities.resizeAndReposition(this.background, BACKGROUND_X, BACKGROUND_Y);
     }
 }
