@@ -53,6 +53,7 @@ public class BasicOpponentIAImpl implements BasicBehavior {
     public Collection<Projectile> attack(BasicEnemyShip enemy, BasicPlayerShip player) {
       //se il nemico è abbastanza vicino al player, spara
         //se il nemico è lontano dal player, decelera, ruota verso di lui e accelera verso di lui
+        /* TODO
         if(isNearThePlayer(enemy,player)) {
             if (canSeeThePlayer(enemy, player)) {
                 if (this.shoot_event.nextInt(PROBABILITY_OF_FIRE) == 0)
@@ -64,6 +65,7 @@ public class BasicOpponentIAImpl implements BasicBehavior {
         }else {
             move(enemy,player);
         }
+        */
         return Collections.emptyList();
     }
     

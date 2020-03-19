@@ -1,8 +1,6 @@
 package model.ship;
 
-import java.util.Collection;
 import model.entity.MovingEntity;
-import model.weapon.Weapon.Projectile;
 
 /**
  *  Models a ship most generic. It's a MovingEntity capable of shooting
@@ -11,13 +9,6 @@ import model.weapon.Weapon.Projectile;
  *  drag, which will reduce the speed of this ship over time.
  */
 public interface SpaceShip extends MovingEntity {
-
-    /**
-     * Makes this ship shoot with all its ready weapons, aiming at a certain
-     * target on the stage.
-     * @return the projectiles shot by the ship
-     */
-    Collection<Projectile> shoot();
 
     /**
      * Slows down this ship according to its drag and possibly other ship

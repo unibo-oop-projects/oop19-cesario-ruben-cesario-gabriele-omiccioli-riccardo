@@ -4,13 +4,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
 import model.entity.EntityID.EntityIDCategory;
 import model.weapon.Weapon;
-import model.weapon.Weapon.Projectile;
 import utilities.math.Point2D;
 import utilities.math.Vector2D;
 
@@ -68,15 +66,6 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
         }*/
         super.accelerate(acceleration);
         this.capSpeed();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Collection<Projectile> shoot() {
-        return this.getWeapons().stream().flatMap((weapon) -> weapon.shoot(this.getPosition(), this.getRotation()).stream())
-                                .collect(Collectors.toSet());
     }
 
     /**
