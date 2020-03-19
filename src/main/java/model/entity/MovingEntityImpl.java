@@ -30,6 +30,14 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      * {@inheritDoc}
      */
     @Override
+    public Vector2D getSpeed() {
+        return speed;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void move() {
         this.resetPosition(this.getPosition().translate(this.speed.components()));
     }
@@ -59,14 +67,6 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
     }
 
     /*SETTERS & GETTERS------------------------------------------------*/
-    /**
-     * Returns the speed of this entity.
-     * @return the speed of this entity.
-     */
-    public Vector2D getSpeed() {
-        return speed;
-    }
-
     /**
      * Changes the radius of the circle occupied by this entity into a new radius.
      * @param newRadius : the radius which will replace the radius of the 

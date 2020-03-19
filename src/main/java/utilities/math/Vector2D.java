@@ -40,4 +40,6 @@ public interface Vector2D {
      */
     Vector2D multiply(double scalar);
 
+    //TODO : double module();  ___method to return this vector module
+
 }

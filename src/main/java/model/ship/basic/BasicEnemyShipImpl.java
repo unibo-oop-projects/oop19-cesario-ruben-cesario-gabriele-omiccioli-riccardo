@@ -33,9 +33,10 @@ class BasicEnemyShipImpl extends BasicSpaceShipImpl implements BasicEnemyShip {
 
         private final int scorepointValue;
 
-        public BasicEnemyShipTemplate(final EntityID modelID, final int maxHealth, final double maxSpeed, final double radius,
+        public BasicEnemyShipTemplate(final EntityID modelID, final int maxHealth, final double maxSpeed, 
+                                      final double maxAcceleration, final double maxAngularSpeed, final double radius,
                                       final double drag, final Collection<Weapon> weapons, final int scorepointValue) {
-            super(modelID, maxHealth, maxSpeed, radius, drag, weapons);
+            super(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons);
             this.scorepointValue = scorepointValue;
         }
     }

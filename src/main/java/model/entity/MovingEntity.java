@@ -10,6 +10,12 @@ import utilities.math.Vector2D;
 public interface MovingEntity extends RotatingEntity {
 
     /**
+     * Returns the speed of this entity.
+     * @return the speed of this entity.
+     */
+    Vector2D getSpeed();
+
+    /**
      * Changes the position of this entity according to its speed and
      * possibly other factors (es.: behaviour of special ships...).
      */
@@ -33,7 +39,7 @@ public interface MovingEntity extends RotatingEntity {
      * @param acceleration : amount and direction of acceleration
      */
     default void decelerate(Vector2D acceleration) {
-        //this.accelerate(acceleration.opposite());
+        this.accelerate(acceleration.opposite());
     }
 
     /**
