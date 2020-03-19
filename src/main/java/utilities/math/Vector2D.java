@@ -12,6 +12,12 @@ public interface Vector2D {
     Point2D components();
 
     /**
+     * Returns the module of the vector.
+     * @return the module of the vector.
+     */
+    double module();
+
+    /**
      * Returns a new vector opposite of the vector.
      * @return a new vector opposite of the vector.
      */
@@ -39,7 +45,5 @@ public interface Vector2D {
      * @return a new vector containing the result of the scalar multiplication.
      */
     Vector2D multiply(double scalar);
-
-    //TODO : double module();  ___method to return this vector module
 
 }
