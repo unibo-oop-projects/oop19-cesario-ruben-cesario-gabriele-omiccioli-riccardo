@@ -39,7 +39,7 @@ public final class MainMenuUIController {
     private static final double LABEL_Y = 98;
 
     @FXML
-    private Region backgroundImage;
+    private ImageView backgroundImage;
 
     @FXML
     private ImageView startButton;

@@ -22,43 +22,32 @@ public final class UIUtilities {
     private UIUtilities() {
     }
 
-    public static void resizeAndReposition(final Region node, final double x, final double y) {
+    public static <E extends Region> void resizeAndReposition(final E node, final double x, final double y) {
         node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
         node.setLayoutX(ScreenUtilities.getPercXPos(x, node.getPrefWidth()));
         node.setLayoutY(ScreenUtilities.getPercYPos(y, node.getPrefHeight()));
     }
-    /*public static <E extends Region> void resizeAndReposition(final E node, final double x, final double y) {
-        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-        node.setLayoutX(ScreenUtilities.getPercXPos(x, node.getPrefWidth()));
-        node.setLayoutY(ScreenUtilities.getPercYPos(y, node.getPrefHeight()));
-    }*/
 
-    /*public static void resizeAndReposition(final ImageView image, final double x, final double y) {
+    public static void resizeAndReposition(final ImageView image, final double x, final double y) {
         image.setSmooth(smoothImages);
         image.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
         image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
         image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
-    }*/
+    }
 
-    public static void resizeAndReposition(final Label label, final double x, final double y) {
+    /*public static void resizeAndReposition(final Label label, final double x, final double y) {
         label.setScaleX(ScreenUtilities.getCurrentScaleFactor());
         label.setScaleY(ScreenUtilities.getCurrentScaleFactor());
         label.setLayoutX(ScreenUtilities.getPercXPos(x, label.getPrefWidth()));
         label.setLayoutY(ScreenUtilities.getPercYPos(y, label.getPrefHeight()));
-    }
-
-    public static void resize(final Region node) {
-        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
-    }
-
-    /*public static <E extends Region> void resize(final E node) {
-        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
-        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
     }*/
+
+    public static <E extends Region> void resize(final E node) {
+        node.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        node.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+    }
 
     public static void resize(final ImageView image) {
         image.setSmooth(smoothImages);
