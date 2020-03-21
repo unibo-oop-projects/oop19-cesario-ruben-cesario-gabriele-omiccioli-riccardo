@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import utilities.ui.UIUtilities;
 
 /**
@@ -38,7 +39,7 @@ public final class MainMenuUIController {
     private static final double LABEL_Y = 98;
 
     @FXML
-    private ImageView backgroundImage;
+    private Region backgroundImage;
 
     @FXML
     private ImageView startButton;
