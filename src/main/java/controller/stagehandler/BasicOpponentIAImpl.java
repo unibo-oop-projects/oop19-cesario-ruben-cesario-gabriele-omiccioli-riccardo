@@ -20,7 +20,7 @@ public class BasicOpponentIAImpl implements BasicBehavior {
         //TODO: all rotate methods have to be their argument divided by a number of step
         if (player.getRotation() <= 180) {
             if (enemy.getRotation() > (180+player.getRotation())) {
-                enemy.rotateClockwise(360-enemy.getRotation()+player.getRotation());
+                enemy.rotateClockwise(360-enemy.getRotation()+player.getRotation()); //TODO: inside rotateClockwise/anticlock replace T.getRotation() with omega velocity.
             }else {
                 enemy.rotateAnticlockwise(enemy.getRotation()-player.getRotation());
             }
