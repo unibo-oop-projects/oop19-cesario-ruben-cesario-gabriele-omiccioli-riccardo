@@ -1,5 +1,8 @@
 package application;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -45,6 +48,12 @@ public final class Main extends Application {
 
         // Calculating best initial resolution of the game.
         ScreenUtilities.initializeScreenSize();
+
+        //------------------------------------------------------------------------------------------------------------------------------------------------------
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        System.out.println(screenSize.getWidth() + " | " + screenSize.getHeight());
+        System.out.println(Toolkit.getDefaultToolkit().getScreenResolution());
+        //------------------------------------------------------------------------------------------------------------------------------------------------------
 
         scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
         ((MainMenuUIController) fxmlLoader.getController()).draw();

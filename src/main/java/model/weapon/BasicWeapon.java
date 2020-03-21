@@ -15,7 +15,16 @@ import utilities.math.Vector2DImpl;
 public class BasicWeapon implements Weapon {
 
     //TODO: statistics still to be decided | when implementing upgrades, it can't be a static final field
-    private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(0, 0, 0);
+    private static final int DEFAULT_RATE_OF_FIRE = 100;
+    private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(20, 10, 10);
+    private final int rateOfFire;
+
+    public BasicWeapon() {
+        this.rateOfFire = DEFAULT_RATE_OF_FIRE;
+    }
+    public BasicWeapon(final int rateOfFire) {
+        this.rateOfFire = rateOfFire;
+    }
 
     /**
      * {@inheritDoc}
@@ -24,6 +33,14 @@ public class BasicWeapon implements Weapon {
     public Collection<Projectile> shoot(final Point2D origin, final double direction) {
         return Set.of(new StandardProjectile(origin, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
                                              PROJECTILE_TEMPLATE.radius, PROJECTILE_TEMPLATE.damage));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getRateOfFire() {
+        return this.rateOfFire;
     }
 
     //TODO: till upgrades are implemented, projectileTemplate will probably be a static final field

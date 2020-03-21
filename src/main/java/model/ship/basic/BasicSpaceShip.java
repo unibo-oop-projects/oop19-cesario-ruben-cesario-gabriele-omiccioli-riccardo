@@ -35,6 +35,18 @@ public interface BasicSpaceShip extends SpaceShip {
     double getMaxSpeed();
 
     /**
+     * Returns the fastest this ship can accelerate.
+     * @return the fastest this ship can accelerate.
+     */
+    double getMaxAcceleration();
+
+    /**
+     * Returns the fastest this ship can rotate.
+     * @return the fastest this ship can rotate.
+     */
+    double getMaxAngularSpeed();
+
+    /**
      * Returns the amount of drag received by this ship.
      * @return the amount of drag received by this ship.
      */

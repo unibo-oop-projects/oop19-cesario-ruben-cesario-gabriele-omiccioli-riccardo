@@ -19,6 +19,12 @@ public interface Weapon {
      */
     Collection<Projectile> shoot(Point2D origin, double direction);
 
+    /**
+     * Returns the rate of fire of this weapon.
+     * @return the rate of fire of this weapon.
+     */
+    int getRateOfFire();
+
     /*CLASS SETTERS & GETTERS------------------------------------------------
     public Projectile getProjectile();
     public void setProjectile(Projectile newProjectile);

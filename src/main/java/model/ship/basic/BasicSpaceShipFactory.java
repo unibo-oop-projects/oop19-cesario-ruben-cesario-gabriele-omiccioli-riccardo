@@ -64,8 +64,8 @@ public class BasicSpaceShipFactory {
         ENEMYMODEL_TABLE.putAll(
                 Set.<BasicEnemyShipTemplate>of(
 
-                        /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, radius, drag, weapons, scorepointValue)*/
-                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 10, 0.1D, List.of(new BasicWeapon()), 100)
+                        /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 3, Math.PI / 360, 10, 0.1, List.of(new BasicWeapon()), 100)
 
                 ).stream().map((enemyModel) -> new Pair<EntityID, BasicEnemyShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))
@@ -78,7 +78,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 10, 0.1D, List.of(new BasicWeapon()))
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 3, Math.PI / 180, 10, 0.1, List.of(new BasicWeapon()))
 
                 ).stream().map((enemyModel) -> new Pair<EntityID, BasicSpaceShipTemplate>(EntityID.SPACESHIP_BASIC, enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getFirst(), (entry) -> entry.getSecond()))

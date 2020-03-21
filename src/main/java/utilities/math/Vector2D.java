@@ -12,6 +12,12 @@ public interface Vector2D {
     Point2D components();
 
     /**
+     * Returns the module of the vector.
+     * @return the module of the vector.
+     */
+    double module();
+
+    /**
      * Returns a new vector opposite of the vector.
      * @return a new vector opposite of the vector.
      */

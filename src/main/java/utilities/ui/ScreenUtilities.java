@@ -1,6 +1,8 @@
 package utilities.ui;
 
 import java.awt.Dimension;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 
 import application.Main;
@@ -39,9 +41,16 @@ public final class ScreenUtilities {
     private static final double SCALE_FACTOR_HD  = HEIGHT_HD  / HEIGHT_4K; // ~= 0.33334
 
     // Variables used to store the screen resolution.
-    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    /*private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final int SCREEN_WIDTH  = (int) SCREEN_SIZE.getWidth();
-    private static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();
+    private static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();*/
+
+    private static GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+    private static final int SCREEN_WIDTH = gd.getDisplayMode().getWidth();
+    private static final int SCREEN_HEIGHT = gd.getDisplayMode().getHeight();
+
+    /*private static final int SCREEN_WIDTH = 1600;
+    private static final int SCREEN_HEIGHT = 900;*/
 
     // Variables used to store the current game resolution.
     private static double currentWidth;
@@ -140,6 +149,7 @@ public final class ScreenUtilities {
      * @return Return the current resolution width in pixels. 
      */
     public static double getCurrentWidth() {
+        System.out.println("Current width: " + currentWidth + " | " + Toolkit.getDefaultToolkit().getScreenResolution());
         return currentWidth;
     }
 
@@ -147,6 +157,7 @@ public final class ScreenUtilities {
      * @return Return the current resolution height in pixels. 
      */
     public static double getCurrentHeight() {
+        System.out.println("Current height: " + currentHeight);
         return currentHeight;
     }
 

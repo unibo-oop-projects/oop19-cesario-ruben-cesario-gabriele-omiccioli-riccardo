@@ -61,6 +61,14 @@ public class Vector2DImpl implements Vector2D {
      * {@inheritDoc}
      */
     @Override
+    public double module() {
+        return Math.sqrt(Math.pow(xComponent, 2) + Math.pow(yComponent, 2));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Vector2D opposite() {
         return new Vector2DImpl(new Point2DImpl(-this.xComponent, -this.yComponent));
     }
