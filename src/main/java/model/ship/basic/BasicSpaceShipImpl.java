@@ -11,6 +11,7 @@ import model.entity.EntityID.EntityIDCategory;
 import model.weapon.Weapon;
 import utilities.math.Point2D;
 import utilities.math.Vector2D;
+import utilities.math.Vector2DImpl;
 
 /**
  * Standard implementation for BasicSpaceShip.
@@ -30,8 +31,6 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
         super(position, radiantAngle, speed, model.radius);
         this.shipModel = model;
     }
-
-    //TODO: overriding movement methods and such
 
     /**
      * {@inheritDoc}
@@ -60,10 +59,9 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void accelerate(final Vector2D acceleration) {
-        /* TODO: waiting for Vector2D.module implementation
-        if (acceleration.module() > acceleration) {
+        if (acceleration.module() > this.getMaxAcceleration()) {
             throw new IllegalArgumentException("The ship [" + this.getID() + "] cannot accelerate this fast.");
-        }*/
+        }
         super.accelerate(acceleration);
         this.capSpeed();
     }
@@ -168,13 +166,11 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      * till moving backwards.
      */
     private void capSpeed() {
-        /* TODO: waiting for Vector2D.module implementation
         if (this.getSpeed().module() > this.getMaxSpeed()) {
-            this.resetSpeed(speed.multiply(this.getMaxSpeed()/speed.module()));
+            this.resetSpeed(this.getSpeed().multiply(this.getMaxSpeed() / this.getSpeed().module()));
         } else if (this.getSpeed().module() < 0) {
             this.resetSpeed(new Vector2DImpl(0, 0));
         }
-        */
     }
 
     /**

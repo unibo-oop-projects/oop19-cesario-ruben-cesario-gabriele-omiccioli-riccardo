@@ -12,6 +12,8 @@ public interface Point2D {
      */
     Point2D translate(Point2D translation);
 
+    // TODO: double distance(Point2D point);
+
     double getX();
 
     double getY();

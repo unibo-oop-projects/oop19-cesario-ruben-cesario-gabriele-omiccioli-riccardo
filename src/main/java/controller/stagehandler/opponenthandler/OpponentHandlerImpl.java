@@ -1,4 +1,4 @@
-package controller.stagehandler;
+package controller.stagehandler.opponenthandler;
 
 import java.util.Collection;
 
@@ -7,7 +7,7 @@ import model.ship.basic.BasicPlayerShip;
 import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
 
-public class OpponentsHandlerImpl implements OpponentsHandler {
+public class OpponentHandlerImpl implements OpponentHandler {
 
     @Override
     public Collection<Projectile> attack(BasicEnemyShip enemy, BasicPlayerShip player) {
