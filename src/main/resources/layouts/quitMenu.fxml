@@ -9,12 +9,12 @@
 <Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.QuitMenuUIController">
    <children>
       <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
-      <ImageView id="quitMenu" fx:id="menuBackgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="432.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView id="quitMenu" fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="432.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="quitMenuText" fitHeight="98.0" fitWidth="1662.0" layoutX="1089.0" layoutY="707.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="quitText" fitHeight="98.0" fitWidth="1662.0" layoutX="1089.0" layoutY="707.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../resources/images/texts/quitText.png" />
          </image>
