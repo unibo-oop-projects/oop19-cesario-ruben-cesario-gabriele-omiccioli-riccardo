@@ -1,10 +1,10 @@
-package controller.stagehandler.opponenthandler;
+package controller.stagehandler;
 
 import java.util.Collection;
 
+import controller.stagehandler.behaviour.BasicOpponentIAImpl;
 import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
-import model.weapon.Weapon;
 import model.weapon.Weapon.Projectile;
 
 public class OpponentHandlerImpl implements OpponentHandler {
