@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
-import view.MainMenuUIController;
+import view.InitialMenuUIController;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -37,9 +37,9 @@ public final class Main extends Application {
         // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/initialMenu.fxml"));
         final Pane root = fxmlLoader.load();
-        UIUtilities.setMainMenuUIController(fxmlLoader.getController());
+        //UIUtilities.setMainMenuUIController(fxmlLoader.getController());
 
         //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
@@ -47,7 +47,7 @@ public final class Main extends Application {
         ScreenUtilities.initializeScreenSize();
 
         scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
-        ((MainMenuUIController) fxmlLoader.getController()).draw();
+        ((InitialMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
         final Image image = utilities.ui.Loader.loadImage("resources/images/mousePointer.png");

@@ -160,6 +160,20 @@ public final class ScreenUtilities {
     /**
      * @return Return the monitor width in pixels. 
      */
+    public static double getScreenWidth() {
+        return SCREEN_WIDTH;
+    }
+
+    /**
+     * @return Return the monitor height in pixels. 
+     */
+    public static double getScreenHeight() {
+        return SCREEN_HEIGHT;
+    }
+
+    /**
+     * @return Return the monitor width in pixels. 
+     */
     public static double getMonitorWidth() {
         return MONITOR_WIDTH;
     }
