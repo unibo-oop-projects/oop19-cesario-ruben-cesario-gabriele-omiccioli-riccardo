@@ -1,4 +1,4 @@
-package controller.stagehandler;
+package controller.stagehandler.score;
 /**
  * 
  * @author Ruben
