@@ -1,6 +1,5 @@
 package utilities.ui;
 
-import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import view.ArenaUIController;
