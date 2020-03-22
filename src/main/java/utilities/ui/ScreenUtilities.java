@@ -49,7 +49,7 @@ public final class ScreenUtilities {
     private static final int MONITOR_WIDTH = graphicsDevice.getDisplayMode().getWidth();
     private static final int MONITOR_HEIGHT = graphicsDevice.getDisplayMode().getHeight();
 
-    private static final double WINDOWS_SCALING = MONITOR_HEIGHT / SCREEN_HEIGHT;
+    private static final int WINDOWS_SCALING = (int) (ScreenUtilities.getMonitorHeight() / ScreenUtilities.getScreenHeight() * 100);
 
     // Variables used to store the current game resolution.
     private static double currentWidth;
@@ -67,6 +67,7 @@ public final class ScreenUtilities {
      * set the resolution to HD.
      */
     public static void initializeScreenSize() {
+
         if (SCREEN_WIDTH == WIDTH_4K && SCREEN_HEIGHT == HEIGHT_4K) {
             setQHDResolution();
         } else if (SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD) {
@@ -186,9 +187,9 @@ public final class ScreenUtilities {
     }
 
     /**
-     * @return Return the Windows scaling factor. 
+     * @return Return the Windows scaling factor (in percentage). 
      */
-    public static double getWindowsScaling() {
+    public static int getWindowsScaling() {
         return WINDOWS_SCALING;
     }
 

@@ -72,7 +72,7 @@ public final class InitialMenuUIController {
                 + " the game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight());
         UIUtilities.resizeAndReposition(label4, 0, 55);
 
-        label5.setText("Windows scaling detected: " + (int) ScreenUtilities.getWindowsScaling() * 100 + "%");
+        label5.setText("Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%");
         UIUtilities.resizeAndReposition(label5, 25, 60);
 
         UIUtilities.resizeAndReposition(label6, 0, 65);

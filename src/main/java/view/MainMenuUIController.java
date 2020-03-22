@@ -97,9 +97,10 @@ public final class MainMenuUIController {
 
     private void printStatistics() {
         System.out.println("Monitor width: " + ScreenUtilities.getMonitorWidth() + "    Monitor height: " + ScreenUtilities.getMonitorHeight());
+        System.out.println("Screen width: " + ScreenUtilities.getScreenWidth() + "    Screen height: " + ScreenUtilities.getScreenHeight());
         System.out.println("Current width: " + ScreenUtilities.getCurrentWidth() + "    Current height: " + ScreenUtilities.getCurrentHeight());
         System.out.println("Aspect ratio: " + ScreenUtilities.getAspectRatio() + "    Current scale factor: " + ScreenUtilities.getCurrentScaleFactor());
-        System.out.println("Windows scaling: " + ScreenUtilities.getWindowsScaling() * 100 + "%");
+        System.out.println("Windows scaling: " + ScreenUtilities.getWindowsScaling() + "%");
     }
 
 }
