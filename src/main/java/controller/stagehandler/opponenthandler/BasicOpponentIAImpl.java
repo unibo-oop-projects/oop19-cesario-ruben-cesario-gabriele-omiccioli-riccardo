@@ -1,4 +1,4 @@
-package controller.stagehandler;
+package controller.stagehandler.opponenthandler;
 
 import java.security.SecureRandom;
 import java.util.Collection;

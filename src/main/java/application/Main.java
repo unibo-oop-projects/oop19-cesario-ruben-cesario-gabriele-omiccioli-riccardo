@@ -1,8 +1,5 @@
 package application;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -17,7 +14,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
-import view.MainMenuUIController;
+import view.InitialMenuUIController;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -40,23 +37,17 @@ public final class Main extends Application {
         // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/initialMenu.fxml"));
         final Pane root = fxmlLoader.load();
-        UIUtilities.setMainMenuUIController(fxmlLoader.getController());
+        //UIUtilities.setMainMenuUIController(fxmlLoader.getController());
 
         //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
 
         // Calculating best initial resolution of the game.
         ScreenUtilities.initializeScreenSize();
 
-        //------------------------------------------------------------------------------------------------------------------------------------------------------
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        System.out.println(screenSize.getWidth() + " | " + screenSize.getHeight());
-        System.out.println(Toolkit.getDefaultToolkit().getScreenResolution());
-        //------------------------------------------------------------------------------------------------------------------------------------------------------
-
         scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
-        ((MainMenuUIController) fxmlLoader.getController()).draw();
+        ((InitialMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image
         final Image image = utilities.ui.Loader.loadImage("resources/images/mousePointer.png");

@@ -11,20 +11,13 @@ import utilities.exception.NotImplementedException;
  */
 public enum EntityID {
 
-    /**
-     * Identifies an entity by default, it refers to an entity with no
-     * particular properties.
-     */
+    /** Identifies an entity by default, it refers to an entity with no particular properties. */
     DEFAULT_ENTITY,
 
-    /**
-     * Identifies an entity belonging to the BasicSpaceShip category.
-     */
+    /** Identifies an entity belonging to the BasicSpaceShip category. */
     SPACESHIP_BASIC,
 
-    /**
-     * Identifies an entity belonging to the StandardProjectile category.
-     */
+    /** Identifies an entity belonging to the StandardProjectile category. */
     PROJECTILE_STANDARD;
 
     /**
@@ -60,30 +53,21 @@ public enum EntityID {
     }
 
     public enum EntityIDCategory {
-        /**
-         * Identifies the category of all spaceships IDs.
-         */
+
+        /** Identifies the category of all spaceships IDs. */
         SPACESHIPS, 
-        /**
-         * Identifies the category of all BasicSpaceShip IDs.
-         */
+
+        /** Identifies the category of all BasicSpaceShip IDs. */
         SPACESHIPS_BASIC,
-        /**
-         * Identifies the category of all projectiles IDs.
-         */
+
+        /** Identifies the category of all projectiles IDs. */
         PROJECTILES;
 
-        /**
-         * The set of EntityIDs that refer to a spaceship.
-         */
+        /** The set of EntityIDs that refer to a spaceship. */
         public static final Set<EntityID> SPACESHIP_IDS = new HashSet<>();
-        /**
-         * The set of EntityIDs that refer to a BasicSpaceShip.
-         */
+        /** The set of EntityIDs that refer to a BasicSpaceShip. */
         public static final Set<EntityID> SPACESHIP_BASIC_IDS = new HashSet<>();
-        /**
-         * The set of EntityIDs that refer to a projectile.
-         */
+        /** The set of EntityIDs that refer to a projectile. */
         public static final Set<EntityID> PROJECTILE_IDS = new HashSet<>();
 
         static {

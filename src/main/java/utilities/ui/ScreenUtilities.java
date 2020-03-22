@@ -41,16 +41,15 @@ public final class ScreenUtilities {
     private static final double SCALE_FACTOR_HD  = HEIGHT_HD  / HEIGHT_4K; // ~= 0.33334
 
     // Variables used to store the screen resolution.
-    /*private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final int SCREEN_WIDTH  = (int) SCREEN_SIZE.getWidth();
-    private static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();*/
+    private static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();
 
-    private static GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-    private static final int SCREEN_WIDTH = gd.getDisplayMode().getWidth();
-    private static final int SCREEN_HEIGHT = gd.getDisplayMode().getHeight();
+    private static GraphicsDevice graphicsDevice = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+    private static final int MONITOR_WIDTH = graphicsDevice.getDisplayMode().getWidth();
+    private static final int MONITOR_HEIGHT = graphicsDevice.getDisplayMode().getHeight();
 
-    /*private static final int SCREEN_WIDTH = 1600;
-    private static final int SCREEN_HEIGHT = 900;*/
+    private static final int WINDOWS_SCALING = (int) (ScreenUtilities.getMonitorHeight() / ScreenUtilities.getScreenHeight() * 100);
 
     // Variables used to store the current game resolution.
     private static double currentWidth;
@@ -60,7 +59,6 @@ public final class ScreenUtilities {
     private static double currentScaleFactor;
 
     private ScreenUtilities() {
-
     }
 
     /**
@@ -69,6 +67,7 @@ public final class ScreenUtilities {
      * set the resolution to HD.
      */
     public static void initializeScreenSize() {
+
         if (SCREEN_WIDTH == WIDTH_4K && SCREEN_HEIGHT == HEIGHT_4K) {
             setQHDResolution();
         } else if (SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD) {
@@ -149,7 +148,6 @@ public final class ScreenUtilities {
      * @return Return the current resolution width in pixels. 
      */
     public static double getCurrentWidth() {
-        System.out.println("Current width: " + currentWidth + " | " + Toolkit.getDefaultToolkit().getScreenResolution());
         return currentWidth;
     }
 
@@ -157,8 +155,42 @@ public final class ScreenUtilities {
      * @return Return the current resolution height in pixels. 
      */
     public static double getCurrentHeight() {
-        System.out.println("Current height: " + currentHeight);
         return currentHeight;
+    }
+
+    /**
+     * @return Return the monitor width in pixels. 
+     */
+    public static double getScreenWidth() {
+        return SCREEN_WIDTH;
+    }
+
+    /**
+     * @return Return the monitor height in pixels. 
+     */
+    public static double getScreenHeight() {
+        return SCREEN_HEIGHT;
+    }
+
+    /**
+     * @return Return the monitor width in pixels. 
+     */
+    public static double getMonitorWidth() {
+        return MONITOR_WIDTH;
+    }
+
+    /**
+     * @return Return the monitor height in pixels. 
+     */
+    public static double getMonitorHeight() {
+        return MONITOR_HEIGHT;
+    }
+
+    /**
+     * @return Return the Windows scaling factor (in percentage). 
+     */
+    public static int getWindowsScaling() {
+        return WINDOWS_SCALING;
     }
 
     /**
@@ -257,7 +289,6 @@ public final class ScreenUtilities {
         currentHeight = height;
         currentScaleFactor = scaleFactor;
         resizeStage();
-        System.out.println(currentWidth + " | " + currentHeight + " | " + currentScaleFactor);
     }
 
     /**

@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Region;
+import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
 /**
@@ -92,6 +92,15 @@ public final class MainMenuUIController {
         UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
         UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
+        printStatistics();
+    }
+
+    private void printStatistics() {
+        System.out.println("Monitor width: " + ScreenUtilities.getMonitorWidth() + "    Monitor height: " + ScreenUtilities.getMonitorHeight());
+        System.out.println("Screen width: " + ScreenUtilities.getScreenWidth() + "    Screen height: " + ScreenUtilities.getScreenHeight());
+        System.out.println("Current width: " + ScreenUtilities.getCurrentWidth() + "    Current height: " + ScreenUtilities.getCurrentHeight());
+        System.out.println("Aspect ratio: " + ScreenUtilities.getAspectRatio() + "    Current scale factor: " + ScreenUtilities.getCurrentScaleFactor());
+        System.out.println("Windows scaling: " + ScreenUtilities.getWindowsScaling() + "%");
     }
 
 }

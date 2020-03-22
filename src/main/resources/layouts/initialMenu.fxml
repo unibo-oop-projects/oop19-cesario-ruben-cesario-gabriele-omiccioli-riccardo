@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.InitialMenuUIController">
+   <children>
+      <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
+      <ImageView fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="540.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../resources/images/menuBackground.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="label1" layoutX="1533.0" layoutY="677.0" text="Press ESC to return to main menu">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Label fx:id="label2" layoutX="1440.0" layoutY="757.0" text="Press END to end the game at any moment">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Label fx:id="label3" layoutX="1291.0" layoutY="849.0" text="Use WASD or ARROWS to move and SPACE to shoot">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <ImageView fx:id="okButton" fitHeight="150.0" fitWidth="200.0" layoutX="1865.0" layoutY="999.0" onMouseClicked="#okButtonClicked" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="label4" layoutX="1045.0" layoutY="1206.0" text="Monitor resolution read is 3840x2160 the game will start in 2160x1440">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Label fx:id="label5" layoutX="1522.0" layoutY="1297.0" text="Windows scaling detected: 200%">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Label fx:id="label6" layoutX="1007.0" layoutY="1407.0" text="Note that certain scaling values or aspects ratios not conform to 16/9 may not be working with auto-fullscreen feature">
+         <font>
+            <Font size="35.0" />
+         </font>
+      </Label>
+      
+   </children>
+
+</Pane>

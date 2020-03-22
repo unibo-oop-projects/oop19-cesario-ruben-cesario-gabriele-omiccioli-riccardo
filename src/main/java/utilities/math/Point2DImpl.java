@@ -1,5 +1,8 @@
 package utilities.math;
 
+/**
+ * @see Point2D
+ */
 public class Point2DImpl implements Point2D {
 
     private double x;
@@ -15,20 +18,9 @@ public class Point2DImpl implements Point2D {
         this.y = y;
     }
 
-    /**
-     * 
-     * @param x
-     */
-    public void setX(final double x) {
-        this.x = x;
-    }
-
-    /**
-     * 
-     * @param y
-     */
-    public void setY(final double y) {
-        this.y = y;
+    public Point2DImpl(final Point2D point) {
+        this.x = point.getX();
+        this.y = point.getY();
     }
 
     /**
@@ -51,9 +43,32 @@ public class Point2DImpl implements Point2D {
      * {@inheritDoc}
      */
     @Override
+    public void setX(final double x) {
+        this.x = x;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setY(final double y) {
+        this.y = y;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Point2D translate(final Point2D translation) {
         return new Point2DImpl(this.getX() + translation.getX(), this.getY() + translation.getY());
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double distance(final Point2D point) {
+        return Math.sqrt(Math.pow(point.getX() - this.x, 2) + Math.pow(point.getY() - this.y, 2));
+    }
 
 }

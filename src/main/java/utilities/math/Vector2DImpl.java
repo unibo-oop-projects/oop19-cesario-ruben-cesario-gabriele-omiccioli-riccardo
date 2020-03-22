@@ -1,5 +1,8 @@
 package utilities.math;
 
+/**
+ * @see Vector2D
+ */
 public class Vector2DImpl implements Vector2D {
 
     private double xComponent;
