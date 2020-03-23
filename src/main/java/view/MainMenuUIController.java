@@ -92,7 +92,7 @@ public final class MainMenuUIController {
         UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
         UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
-        printStatistics();
+        //printStatistics();
     }
 
     private void printStatistics() {

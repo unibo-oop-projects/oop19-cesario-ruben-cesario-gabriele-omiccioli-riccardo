@@ -36,6 +36,20 @@ public final class Loader {
     }
 
     /**
+     * Loads and returns the ImageView specified in the path but already resized to the correct scale.
+     * @param path
+     * @return the ImageView specified in the path.
+     */
+    public static ImageView loadResizeImageView(final String path) {
+        final ImageView imageView = loadImageView(path);
+        imageView.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        imageView.setScaleY(ScreenUtilities.getCurrentScaleFactor());
+        imageView.setFitWidth(imageView.getFitWidth() * ScreenUtilities.getCurrentScaleFactor());
+        imageView.setFitHeight(imageView.getFitHeight() * ScreenUtilities.getCurrentScaleFactor());
+        return imageView;
+    }
+
+    /**
      * Changes the image in the imageView with the image specified in the path and sets 
      * fitWidth and fitHeight respectively with the width and height of the loaded image.
      * @param path
