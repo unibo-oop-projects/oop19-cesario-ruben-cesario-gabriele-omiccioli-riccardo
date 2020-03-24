@@ -17,6 +17,9 @@ public class OpponentHandlerImpl implements OpponentHandler {
         OpponentHandlerImpl.stage = stage;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void reset() {
         for (EnemyShip enemy : stage.enemies()) {
@@ -30,13 +33,19 @@ public class OpponentHandlerImpl implements OpponentHandler {
         }
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void evaluateStrategy() {
+    public void invoke() {
         aiList.forEach(ai -> {
             ai.evaluateStrategy();
         });
     }
-
+    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void update(final List<EnemyShip> deadEnemies) {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));

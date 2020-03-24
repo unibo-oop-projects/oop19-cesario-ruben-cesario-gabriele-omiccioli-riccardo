@@ -20,10 +20,31 @@ public class BasicOpponentIAImpl implements Behaviour {
        this.target = new Vector2DImpl();
    }
    
-   public final EnemyShip getEnemy() {
-       return this.enemy;
+   /**
+    * {@inheritDoc}
+    */
+   @Override
+   public void evaluateStrategy() {
+       this.player = OpponentHandlerImpl.getPlayer();
+       //TODO: function that return vector coordinates V(?,?) from A(x1,y1) to B (x2,y2) = V(x2-x1,y2-y1)
+       this.target = new Vector2DImpl(new Point2DImpl(this.player.getPosition().getX() - this.enemy.getPosition().getX(), this.player.getPosition().getY() - this.enemy.getPosition().getY()));
+       if (isNearThePlayer()) {
+           if (canSeeThePlayer()) {
+               shoot();
+           } else {
+               turn();
+           }
+       } else {
+           if (!canSeeThePlayer()) {
+               turn();
+           }
+           move();
+       } 
    }
    
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public void turn() {
         /*
@@ -35,6 +56,9 @@ public class BasicOpponentIAImpl implements Behaviour {
         */
     }
     
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public void move() {
         if (isNearThePlayer()) {
@@ -45,25 +69,19 @@ public class BasicOpponentIAImpl implements Behaviour {
     }
 
     /**
-     * {@inheritDoc}
+     * {@inheritDoc} 
      */
     @Override
-    public void evaluateStrategy() {
-        this.player = OpponentHandlerImpl.getPlayer();
-        //TODO: function that return vector coordinates V(?,?) from A(x1,y1) to B (x2,y2) = V(x2-x1,y2-y1)
-        this.target = new Vector2DImpl(new Point2DImpl(this.player.getPosition().getX() - this.enemy.getPosition().getX(), this.player.getPosition().getY() - this.enemy.getPosition().getY()));
-        if (isNearThePlayer()) {
-            if (canSeeThePlayer()) {
-                //this.enemy.getWeapons().shoot();
-            } else {
-                turn();
-            }
-        } else {
-            if (!canSeeThePlayer()) {
-                turn();
-            }
-            move();
-        } 
+    public void shoot() {
+      //this.enemy.getWeapons().shoot();
+    }
+    
+    /**
+     * {@inheritDoc} 
+     */
+    @Override
+    public EnemyShip getEnemy() {
+        return this.enemy;
     }
     
     private boolean canSeeThePlayer() {
