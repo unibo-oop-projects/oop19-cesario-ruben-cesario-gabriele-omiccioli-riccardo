@@ -10,13 +10,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
+
 import model.ship.PlayerShip.PlayerScore;
 
-/**
- * 
- * @author Ruben
- *
- */
 public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler {
 
 	private static final int SIZE = 10;

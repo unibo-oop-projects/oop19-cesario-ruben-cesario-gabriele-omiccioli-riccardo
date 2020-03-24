@@ -4,8 +4,6 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-import controller.stagehandler.behaviour.OpponentHandler;
-import controller.stagehandler.behaviour.OpponentHandlerImpl;
 import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
@@ -48,7 +46,7 @@ public class StageHandlerImpl {
         this.currentLevel = 0;
         FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
         this.loadNewLevel();
-        this.opponentHandler = new OpponentHandlerImpl();
+        this.opponentHandler = new OpponentHandlerImpl(STAGE);
     }
 
     /**

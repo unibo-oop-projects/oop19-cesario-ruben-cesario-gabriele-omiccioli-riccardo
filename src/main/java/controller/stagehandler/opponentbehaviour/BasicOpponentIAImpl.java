@@ -1,23 +1,32 @@
-package controller.stagehandler.behaviour;
+package controller.stagehandler.opponentbehaviour;
 
 import java.security.SecureRandom;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
 
-import controller.stagehandler.StageHandlerImpl;
+import controller.stagehandler.OpponentHandlerImpl;
+import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
 import model.weapon.Weapon.Projectile;
 
-public class BasicOpponentIAImpl implements Behavior {
+public class BasicOpponentIAImpl implements Behaviour {
 
    private BasicEnemyShip enemy;
    private final Random shoot_event = new SecureRandom();
    private final int PROBABILITY_OF_FIRE = 10;
    private final double TRIGGER_DISTANCE = 30.0D;
     
+   public BasicOpponentIAImpl(BasicEnemyShip enemy) {
+       this.enemy = enemy;
+   }
+   
+   public final EnemyShip getEnemy() {
+       return this.enemy;
+   }
+   
     @Override
     public void turn() {
         PlayerShip player = OpponentHandlerImpl.getPlayer();
@@ -55,7 +64,7 @@ public class BasicOpponentIAImpl implements Behavior {
      * {@inheritDoc}
      */
     @Override
-    public void attack() {
+    public void evaluateStrategy() {
       //se il nemico è abbastanza vicino al player, spara
         //se il nemico è lontano dal player, decelera, ruota verso di lui e accelera verso di lui
         /* TODO

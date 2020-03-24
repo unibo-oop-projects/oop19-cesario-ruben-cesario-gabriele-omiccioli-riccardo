@@ -1,4 +1,4 @@
-package controller.stagehandler.behaviour;
+package controller.stagehandler;
 
 import java.util.List;
 
