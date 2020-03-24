@@ -20,6 +20,14 @@ public final class InitialMenuUIController {
     private static final double BACKGROUND_IMG_X = 50;
     private static final double BACKGROUND_IMG_Y = 50;
 
+    // X and Y positions of the backgorundImage in percentage relative to the stage.
+    private static final double OK_BTN_X = 50;
+    private static final double OK_BTN_Y = 80;
+
+    // X and Y positions of the backgorundImage in percentage relative to the stage.
+    private static final double LABEL_X = 0;
+    private static final double LABEL_Y = 50;
+
     @FXML
     private Rectangle background;
 
@@ -30,22 +38,7 @@ public final class InitialMenuUIController {
     private ImageView okButton;
 
     @FXML
-    private Label label1;
-
-    @FXML
-    private Label label2;
-
-    @FXML
-    private Label label3;
-
-    @FXML
-    private Label label4;
-
-    @FXML
-    private Label label5;
-
-    @FXML
-    private Label label6;
+    private Label label;
 
     @FXML
     public void okButtonClicked() {
@@ -62,20 +55,16 @@ public final class InitialMenuUIController {
     public void draw() {
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
-        UIUtilities.resizeAndReposition(okButton, 50, 50);
+        UIUtilities.resizeAndReposition(okButton, OK_BTN_X, OK_BTN_Y);
 
-        UIUtilities.resizeAndReposition(label1, 20, 25);
-        UIUtilities.resizeAndReposition(label2, 15, 30);
-        UIUtilities.resizeAndReposition(label3, 10, 35);
+        label.setWrapText(true);
+        label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
+                + "    Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%\n"
+                + "The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
+                + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
+        UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
+        //System.out.println(label.getWidth() + " | " + label.getHeight() + " | " + label.getPrefWidth() + " | " + label.getBoundsInLocal());
 
-        label4.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
-                + " the game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight());
-        UIUtilities.resizeAndReposition(label4, 0, 55);
-
-        label5.setText("Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%");
-        UIUtilities.resizeAndReposition(label5, 25, 60);
-
-        UIUtilities.resizeAndReposition(label6, 0, 65);
     }
 
 }
