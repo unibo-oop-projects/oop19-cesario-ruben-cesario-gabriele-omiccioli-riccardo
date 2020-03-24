@@ -1,9 +1,7 @@
-package controller.stagehandler;
+package controller.stagehandler.opponentbehaviour;
 
 import java.util.List;
 
-import controller.stagehandler.opponentbehaviour.BasicOpponentIAImpl;
-import controller.stagehandler.opponentbehaviour.Behaviour;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
@@ -44,7 +42,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));
     }
     
-    public static PlayerShip getPlayer() {
+    static PlayerShip getPlayer() {
         return stage.player();
     }
 

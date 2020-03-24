@@ -1,26 +1,23 @@
 package controller.stagehandler.opponentbehaviour;
 
-import java.security.SecureRandom;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Random;
-
-import controller.stagehandler.OpponentHandlerImpl;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
-import model.ship.basic.BasicPlayerShip;
-import model.weapon.Weapon.Projectile;
+import utilities.math.Point2DImpl;
+import utilities.math.Vector2D;
+import utilities.math.Vector2DImpl;
 
 public class BasicOpponentIAImpl implements Behaviour {
 
    private BasicEnemyShip enemy;
-   private final Random shoot_event = new SecureRandom();
-   private final int PROBABILITY_OF_FIRE = 10;
-   private final double TRIGGER_DISTANCE = 30.0D;
+   private Vector2D target;
+   private PlayerShip player;
+   private static final double TRIGGER_DISTANCE = 30.0D;
+   private static final double FIELD_OF_VIEW = 10.0D;
     
-   public BasicOpponentIAImpl(BasicEnemyShip enemy) {
+   public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
+       this.target = new Vector2DImpl();
    }
    
    public final EnemyShip getEnemy() {
@@ -29,35 +26,22 @@ public class BasicOpponentIAImpl implements Behaviour {
    
     @Override
     public void turn() {
-        PlayerShip player = OpponentHandlerImpl.getPlayer();
-        //TODO: all rotate methods have to be their argument divided by a number of step
-        if (player.getRotation() <= 180) {
-            if (enemy.getRotation() > (180+player.getRotation())) {
-                enemy.rotateClockwise(360-enemy.getRotation()+player.getRotation()); //TODO: inside rotateClockwise/anticlock replace T.getRotation() with omega velocity.
-            }else {
-                enemy.rotateAnticlockwise(enemy.getRotation()-player.getRotation());
-            }
-        }else {
-            if (enemy.getRotation() < (180-player.getRotation())) {
-                enemy.rotateAnticlockwise(360-player.getRotation()+enemy.getRotation());
-            }else {
-                enemy.rotateClockwise(player.getRotation()-enemy.getRotation());
-            }
+        /*
+        if (Math.abs(this.target.angle()) < Math.abs(this.enemy.getRotation() + 180)) {
+          enemy.rotateClockwise(enemy.getMaxAngularSpeed());
+        } else {
+          enemy.rotateAnticlockwise(enemy.getMaxAngularSpeed());
         }
+        */
     }
     
     @Override
     public void move() {
-        PlayerShip player = OpponentHandlerImpl.getPlayer();
-        //TODO: the change cant' be instantaneous, it must divided by frame per second
-        //Es: actual velocity = 100. Velocity to reach = 50 --> 5 step with -10 to decelerate (optional with turning)
-        //Then change event and accelerate
-        //decelerate and accelerate are considered to be a single turn event
-        //enemy.decelerate(acceleration);
-        if (!canSeeThePlayer(player))
-            turn();
-        //TODO: implement getVelocity() to EnemyShip.
-        //enemy.accelerate(new Vector2D(new Point2D(enemy.getPosition().getX()-player.getPosition().getX(),enemy.getPosition().getY()-enemy.getPosition().getY())));
+        if (isNearThePlayer()) {
+            this.enemy.decelerate(this.target);
+        } else {
+            this.enemy.accelerate(this.target);
+        }
     }
 
     /**
@@ -65,31 +49,31 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void evaluateStrategy() {
-      //se il nemico è abbastanza vicino al player, spara
-        //se il nemico è lontano dal player, decelera, ruota verso di lui e accelera verso di lui
-        /* TODO
-        if(isNearThePlayer(enemy,player)) {
-            if (canSeeThePlayer(enemy, player)) {
-                if (this.shoot_event.nextInt(PROBABILITY_OF_FIRE) == 0)
-                return enemy.shoot();
+        this.player = OpponentHandlerImpl.getPlayer();
+        //TODO: function that return vector coordinates V(?,?) from A(x1,y1) to B (x2,y2) = V(x2-x1,y2-y1)
+        this.target = new Vector2DImpl(new Point2DImpl(this.player.getPosition().getX() - this.enemy.getPosition().getX(), this.player.getPosition().getY() - this.enemy.getPosition().getY()));
+        if (isNearThePlayer()) {
+            if (canSeeThePlayer()) {
+                //this.enemy.getWeapons().shoot();
+            } else {
+                turn();
             }
-            else {
-                turn(enemy, player);
+        } else {
+            if (!canSeeThePlayer()) {
+                turn();
             }
-        }else {
-            move(enemy,player);
-        }
-        */
+            move();
+        } 
     }
     
-    private boolean canSeeThePlayer(PlayerShip player) {
-        return enemy.getRotation() == player.getRotation();
+    private boolean canSeeThePlayer() {
+        //TODO: function that retrieve the angle from a vector2D
+        //return Math.abs(this.target.angle()-this.enemy.getRotation()) == FIELD_OF_VIEW;
+        return false;
     }
 
-    private boolean isNearThePlayer(PlayerShip player) {
-        double distance = Math.sqrt(Math.pow(enemy.getPosition().getX()-player.getPosition().getX(), 2) +
-                Math.pow(enemy.getPosition().getY()-player.getPosition().getY(), 2));
-        return distance == TRIGGER_DISTANCE;
+    private boolean isNearThePlayer() {
+        return this.enemy.getPosition().distance(this.player.getPosition()) == TRIGGER_DISTANCE;
     }
 
 }

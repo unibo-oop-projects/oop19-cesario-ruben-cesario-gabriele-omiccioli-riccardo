@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+import controller.stagehandler.opponentbehaviour.OpponentHandler;
+import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
 import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
