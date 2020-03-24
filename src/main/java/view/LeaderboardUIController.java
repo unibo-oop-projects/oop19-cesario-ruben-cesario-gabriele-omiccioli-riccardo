@@ -18,11 +18,6 @@ import model.ship.PlayerShip.PlayerScore;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
-/**
- * 
- * @author Ruben
- *
- */
 public class LeaderboardUIController implements Initializable {
 
     // X and Y positions of the tableView in percentage relative to the stage.

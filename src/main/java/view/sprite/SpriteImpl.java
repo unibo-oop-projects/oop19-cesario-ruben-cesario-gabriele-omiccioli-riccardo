@@ -5,11 +5,6 @@ import java.io.File;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-/**
- * 
- * @author Ruben
- *
- */
 public class SpriteImpl extends ViewComponentImpl implements Sprite {
 
     private Image image;
@@ -26,11 +21,11 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
         this.image = new Image(new File(path).toURI().toString());
     }
 
-    public ImageView getComponent() {
+    public final ImageView getComponent() {
         return component;
     }
 
-    public Image getImage() {
+    public final Image getImage() {
         return image;
     }
 
@@ -50,6 +45,5 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
             //throw new NullPointerException("No image is loaded.");
         }  
         this.component.setImage(this.image);
-        
     }
 }

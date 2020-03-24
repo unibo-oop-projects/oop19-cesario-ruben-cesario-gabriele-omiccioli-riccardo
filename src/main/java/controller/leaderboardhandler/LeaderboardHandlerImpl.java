@@ -15,10 +15,10 @@ import model.ship.PlayerShip.PlayerScore;
 
 public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler {
 
-	private static final int SIZE = 10;
-	private static final long serialVersionUID = -2523894108677105048L;
-	private List<PlayerScore> leaderboard;
-	private final PlayerScore playerScore; 
+    private static final int SIZE = 10;
+    private static final long serialVersionUID = -2523894108677105048L;
+    private List<PlayerScore> leaderboard;
+    private final PlayerScore playerScore; 
 	
 	public LeaderboardHandlerImpl() {
 		this.playerScore = new PlayerScore();
@@ -29,7 +29,7 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	 * {@inheritDoc}
 	 */
 	@Override
-	public void save(int score, int levelBeaten, String name) {
+	public void save(final int score, final int levelBeaten, final String name) {
 	    System.out.println("Creato file");
 	    //TODO: SISTEMARE
 	    this.playerScore.setTotalScore(score);
@@ -58,11 +58,13 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	    System.out.println("Ordinato Lista");
 		Collections.sort(this.leaderboard, new Comparator<PlayerScore>() {
 			@Override
-			public int compare(PlayerScore p1, PlayerScore p2) {
-				return p2.getTotalScore()-p1.getTotalScore();
+			public int compare(final PlayerScore p1, final PlayerScore p2) {
+				return p2.getTotalScore() - p1.getTotalScore();
 			}
 		});
-		if (this.leaderboard.size() > SIZE) this.leaderboard.remove(this.leaderboard.size()-1);
+		if (this.leaderboard.size() > SIZE) {
+            this.leaderboard.remove(this.leaderboard.size() - 1);
+        }
 	}
 
 	/**
@@ -70,7 +72,7 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	 * @param score
 	 * @return true if the player's score is higher than one of the leaderboard.
 	 */
-	private boolean oneOfBest(PlayerScore score) {
+	private boolean oneOfBest(final PlayerScore score) {
 	    System.out.println("Comparato Punteggi");
 		return this.leaderboard.stream()
 							   .filter(leaderboardScore -> leaderboardScore.getTotalScore() >= score.getTotalScore())
@@ -90,10 +92,9 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
                  this.leaderboard.add((PlayerScore) reader.readObject());
              }
              reader.close();
-		}catch (ClassNotFoundException e) {
+		} catch (ClassNotFoundException e) {
 		    e.printStackTrace();
-        }
-		catch (IOException i) {
+        } catch (IOException i) {
 		    i.printStackTrace();
 		}
 		return this.leaderboard;

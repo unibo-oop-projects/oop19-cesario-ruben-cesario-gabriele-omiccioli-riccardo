@@ -3,11 +3,6 @@ package controller.leaderboardhandler;
 import java.util.List;
 import model.ship.PlayerShip.PlayerScore;
 
-/**
- * 
- * @author Ruben
- *
- */
 public interface LeaderboardHandler {
 
     /**
@@ -17,8 +12,8 @@ public interface LeaderboardHandler {
      * @param levelBeaten
      * @param name
      */
-	void save(int score, int levelBeaten, String name);
-
+    void save(int score, int levelBeaten, String name);
+	
 	/**
 	 * Return a list containing all elements of the leaderboard.
 	 * @return a list containing all elements of the leaderboard.

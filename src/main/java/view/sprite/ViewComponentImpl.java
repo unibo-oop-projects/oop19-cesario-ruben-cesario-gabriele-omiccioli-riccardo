@@ -1,10 +1,5 @@
 package view.sprite;
 
-/**
- * 
- * @author Ruben
- *
- */
 public class ViewComponentImpl implements ViewComponent {
 
     private double xPosition;
@@ -15,12 +10,12 @@ public class ViewComponentImpl implements ViewComponent {
         this.yPosition = yPosition;
     }
 
-    public double getxPosition() {
+    public final double getxPosition() {
         return xPosition;
     }
 
 
-    public double getyPosition() {
+    public final double getyPosition() {
         return yPosition;
     }
 

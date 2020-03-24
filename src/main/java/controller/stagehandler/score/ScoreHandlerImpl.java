@@ -2,29 +2,24 @@ package controller.stagehandler.score;
 
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 
-/**
- * 
- * @author Ruben
- *
- */
 public class ScoreHandlerImpl implements ScoreHandler {
 
-	private final LeaderboardHandlerImpl leaderboard;
-	private int totalScore;
-	private int levelBeaten;
-	private String name;
+    private final LeaderboardHandlerImpl leaderboard;
+    private int totalScore;
+    private int levelBeaten;
+    private String name;
 
-	public ScoreHandlerImpl() {
-		this.leaderboard = new LeaderboardHandlerImpl();
-		this.totalScore = 0;
-		this.levelBeaten = 0;
-	}
+    public ScoreHandlerImpl() {
+        this.leaderboard = new LeaderboardHandlerImpl();
+        this.totalScore = 0;
+        this.levelBeaten = 0;
+    }
 	
 	/**
      * {@inheritDoc}
      */
 	@Override
-	public void increment (final int score) {
+	public void increment(final int score) {
 		this.totalScore += score;
 	}
 	
@@ -32,7 +27,7 @@ public class ScoreHandlerImpl implements ScoreHandler {
      * {@inheritDoc}
      */
 	@Override
-	public void progress () {
+	public void progress() {
 		this.levelBeaten++;
 	}
 	
@@ -40,7 +35,7 @@ public class ScoreHandlerImpl implements ScoreHandler {
      * {@inheritDoc}
      */
 	@Override
-	public void name (final String name) {
+	public void name(final String name) {
 		this.name = name;
 	}
 	

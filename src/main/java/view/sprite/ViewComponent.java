@@ -10,3 +10,4 @@ public interface ViewComponent {
      */
     void changePosition(double xPosition, double yPosition);
 }
+
