@@ -62,9 +62,9 @@ public class BasicOpponentIAImpl implements Behaviour {
     @Override
     public void move() {
         if (isNearThePlayer()) {
-            this.enemy.decelerate(this.target);
+            this.enemy.decelerate(this.target.multiply(enemy.getMaxAcceleration() / this.target.module()));
         } else {
-            this.enemy.accelerate(this.target);
+            this.enemy.accelerate(this.target.multiply(enemy.getMaxAcceleration() / this.target.module()));
         }
     }
 
@@ -73,7 +73,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void shoot() {
-      //this.enemy.getWeapons().shoot();
+      //this.enemy.getWeapons().forEach(weapon -> weapon.shoot(this.target.components(), this.target.angle()));
     }
     
     /**
