@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -25,8 +26,8 @@ public final class InitialMenuUIController {
     private static final double OK_BTN_Y = 80;
 
     // X and Y positions of the backgorundImage in percentage relative to the stage.
-    private static final double LABEL_X = 0;
-    private static final double LABEL_Y = 50;
+    private static final double LABEL_X = 50;
+    private static final double LABEL_Y = 65;
 
     @FXML
     private Rectangle background;
@@ -59,11 +60,11 @@ public final class InitialMenuUIController {
 
         label.setWrapText(true);
         label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
-                + "    Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%\n"
-                + "The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
+                + "    Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
+                + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
                 + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
+        label.autosize();
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
-        //System.out.println(label.getWidth() + " | " + label.getHeight() + " | " + label.getPrefWidth() + " | " + label.getBoundsInLocal());
 
     }
 
