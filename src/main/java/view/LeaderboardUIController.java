@@ -4,6 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
+import controller.stagehandler.playerhandler.PlayerHandlerImpl;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -48,6 +49,7 @@ public class LeaderboardUIController implements Initializable {
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
+        new PlayerHandlerImpl();
     }
 
     /**
