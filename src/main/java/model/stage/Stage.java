@@ -4,6 +4,7 @@ import java.util.Collection;
 
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
+import model.weapon.BasicWeapon.StandardProjectile;
 
 /**
  *  Models the environment where the game will be resolving.
@@ -55,39 +56,39 @@ public interface Stage {
      * Returns the projectiles contained by this stage.
      * @return the projectiles contained by this stage.
      */
-    //public Collection<Projectile> projectiles();
+    Collection<StandardProjectile> projectiles();
 
     /**
      * Adds a projectile to the projectiles contained by this stage.
      * @param projectile : projectile to be added
      */
-    //public void spawnProjectile(Projectile projectile);
+    void spawnProjectile(StandardProjectile projectile);
 
     /**
      * Adds some projectiles to the projectiles contained by this stage.
      * @param projectiles : projectiles to be added
      */
-    /*default void spawnProjectiles(Collection<Projectile> projectiles) {
-        for (Projectile projectile : projectiles) {
+    default void spawnProjectiles(Collection<StandardProjectile> projectiles) {
+        for (StandardProjectile projectile : projectiles) {
             spawnProjectile(projectile);
         }
-    }*/
+    }
 
     /**
      * Remove a projectile from the projectiles contained by this stage.
      * @param projectile : projectile to be added
      */
-    //public void despawnProjectile(Projectile projectile);
+    void despawnProjectile(StandardProjectile projectile);
 
     /**
      * Remove some projectiles from the projectiles contained by this stage.
      * @param projectiles : projectiles to be added
      */
-    /*default void despawnProjectiles(Collection<Projectile> projectiles) {
-        for (Projectile projectile : projectiles) {
+    default void despawnProjectiles(Collection<StandardProjectile> projectiles) {
+        for (StandardProjectile projectile : projectiles) {
             despawnProjectile(projectile);
         }
-    }*/
+    }
 
     /**
      * Returns the player currently playing this stage.

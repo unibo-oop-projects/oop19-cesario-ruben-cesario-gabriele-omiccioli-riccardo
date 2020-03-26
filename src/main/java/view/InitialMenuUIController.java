@@ -1,14 +1,12 @@
 package view;
 
 import java.io.IOException;
-
 import application.Main;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -63,7 +61,6 @@ public final class InitialMenuUIController {
                 + "    Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
                 + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
-        label.autosize();
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
 
     }

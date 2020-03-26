@@ -13,6 +13,11 @@ public class Vector2DImpl implements Vector2D {
         this.yComponent = module * Math.cos(Math.toRadians(angle));
     }
 
+    public Vector2DImpl(final Point2D pointA, final Point2D pointB) {
+        this.xComponent = Math.sqrt(Math.pow((pointB.getX() - pointA.getX()), 2));
+        this.yComponent = Math.sqrt(Math.pow((pointB.getY() - pointA.getY()), 2));
+    }
+
     public Vector2DImpl(final Point2D components) {
         this.xComponent = components.getX();
         this.yComponent = components.getY();

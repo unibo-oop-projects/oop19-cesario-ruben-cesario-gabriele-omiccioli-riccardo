@@ -4,10 +4,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
+import model.weapon.BasicWeapon.StandardProjectile;
 
+/**
+ * @see Stage
+ */
 public class StageImpl implements Stage {
 
-    private Collection<EnemyShip> enemyShips = new ArrayList<EnemyShip>();
+    private final Collection<EnemyShip> enemyShips = new ArrayList<>();
+    private final Collection<StandardProjectile> projectiles = new ArrayList<>();
     private PlayerShip playerShip;
     private int level;
 
@@ -17,7 +22,7 @@ public class StageImpl implements Stage {
     @Override
     public Collection<EnemyShip> enemies() {
         if (!enemyShips.isEmpty()) {
-            return enemyShips;
+            return this.enemyShips;
         } else {
             return null;
         }
@@ -28,7 +33,7 @@ public class StageImpl implements Stage {
      */
     @Override
     public void spawnEnemy(final EnemyShip enemy) {
-        enemyShips.add(enemy);
+        this.enemyShips.add(enemy);
     }
 
     /**
@@ -36,7 +41,31 @@ public class StageImpl implements Stage {
      */
     @Override
     public void despawnEnemy(final EnemyShip enemy) {
-        enemyShips.remove(enemy);
+        this.enemyShips.remove(enemy);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Collection<StandardProjectile> projectiles() {
+        return this.projectiles;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void spawnProjectile(final StandardProjectile projectile) {
+        this.projectiles.add(projectile);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void despawnProjectile(final StandardProjectile projectile) {
+        this.projectiles.remove(projectile);
     }
 
     /**
