@@ -77,6 +77,7 @@ public class LeaderboardUIController implements Initializable {
         return items;
     }
 
+    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public final void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());

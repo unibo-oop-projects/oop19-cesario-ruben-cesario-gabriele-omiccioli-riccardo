@@ -1,14 +1,11 @@
 package view;
 
 import java.io.IOException;
-import application.Main;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
 /**
@@ -66,33 +63,25 @@ public final class MainMenuUIController {
 
     @FXML
     public void startButtonClicked() throws IOException {
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/arena.fxml"));
-        Main.getScene().setRoot(fxmlLoader.load());
-        ((ArenaUIController) fxmlLoader.getController()).draw();
+        ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).draw();
     }
 
     @FXML
     public void leaderboardButtonClicked() throws IOException {
-        //TODO: all 4 methods have same code aside the path. Hint: method to load, save all path in set or similar (reflection) ?
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
-        Main.getScene().setRoot(fxmlLoader.load());
-        ((LeaderboardUIController) fxmlLoader.getController()).draw();
+        ((LeaderboardUIController) utilities.ui.Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
     }
 
     @FXML
     public void optionsButtonClicked() throws IOException {
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/optionsMenu.fxml"));
-        Main.getScene().setRoot(fxmlLoader.load());
-        ((OptionsMenuUIController) fxmlLoader.getController()).draw();
+        ((OptionsMenuUIController) utilities.ui.Loader.loadFXML("layouts/optionsMenu.fxml").getController()).draw();
     }
 
     @FXML
     public void quitButtonClicked() throws IOException {
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/quitMenu.fxml"));
-        Main.getScene().setRoot(fxmlLoader.load());
-        ((QuitMenuUIController) fxmlLoader.getController()).draw();
+        ((QuitMenuUIController) utilities.ui.Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
     }
 
+    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
@@ -101,15 +90,6 @@ public final class MainMenuUIController {
         UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
         UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
-        //printStatistics();
-    }
-
-    private void printStatistics() {
-        System.out.println("Monitor width: " + ScreenUtilities.getMonitorWidth() + "    Monitor height: " + ScreenUtilities.getMonitorHeight());
-        System.out.println("Screen width: " + ScreenUtilities.getScreenWidth() + "    Screen height: " + ScreenUtilities.getScreenHeight());
-        System.out.println("Current width: " + ScreenUtilities.getCurrentWidth() + "    Current height: " + ScreenUtilities.getCurrentHeight());
-        System.out.println("Aspect ratio: " + ScreenUtilities.getAspectRatio() + "    Current scale factor: " + ScreenUtilities.getCurrentScaleFactor());
-        System.out.println("Windows scaling: " + ScreenUtilities.getWindowsScaling() + "%");
     }
 
 }

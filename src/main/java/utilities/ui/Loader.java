@@ -1,6 +1,9 @@
 package utilities.ui;
 
 import java.io.File;
+import java.io.IOException;
+import application.Main;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -10,6 +13,18 @@ import javafx.scene.image.ImageView;
 public final class Loader {
 
     private Loader() {
+    }
+
+    /**
+     * Loads the FXML file and sets it in the root of the scene.
+     * @param path The path of the FXML file.
+     * @return The fxmlLoader used to load the FXML file.
+     * @throws IOException
+     */
+    public static FXMLLoader loadFXML(final String path) throws IOException {
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource(path));
+        Main.getScene().setRoot(fxmlLoader.load());
+        return fxmlLoader;
     }
 
     /**

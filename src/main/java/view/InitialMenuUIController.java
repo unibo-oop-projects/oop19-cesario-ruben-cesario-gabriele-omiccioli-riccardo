@@ -40,15 +40,8 @@ public final class InitialMenuUIController {
     private Label label;
 
     @FXML
-    public void okButtonClicked() {
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
-        utilities.ui.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
-        try {
-            Main.getScene().setRoot(fxmlLoader.load());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        ((MainMenuUIController) fxmlLoader.getController()).draw();
+    public void okButtonClicked() throws IOException {
+        ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     public void draw() {
@@ -62,7 +55,6 @@ public final class InitialMenuUIController {
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
                 + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
-
     }
 
 }

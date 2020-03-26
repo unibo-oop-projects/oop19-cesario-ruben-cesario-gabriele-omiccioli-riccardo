@@ -1,8 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import application.Main;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 
@@ -24,32 +22,30 @@ public class KeyEventImpl implements KeyEvent {
     public void keyPressed(final KeyCode key) {
         switch (key) {
         case UP:
+        case W:
             up = true;
             break;
         case DOWN:
+        case S:
             down = true;
             break;
         case LEFT:
+        case A:
             left = true;
             break;
         case RIGHT:
+        case D:
             right = true;
             break;
         case SPACE:
             space = true;
             break;
         case ESCAPE:
-            //Main.getScene().setRoot(FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml")));
-            final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
-            //fxmlLoader.setController(utilities.UIUtilities.getMainMenuUIController());
-            utilities.ui.UIUtilities.setMainMenuUIController(fxmlLoader.getController());
             try {
-                Main.getScene().setRoot(fxmlLoader.load());
+                ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            //utilities.UIUtilities.getMainMenuUIController().draw();
-            ((MainMenuUIController) fxmlLoader.getController()).draw();
             break;
         case END:
             System.exit(0);

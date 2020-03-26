@@ -1,13 +1,10 @@
 package view;
 
 import java.io.IOException;
-import application.Main;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
 /* 
@@ -51,9 +48,7 @@ public final class QuitMenuUIController {
 
     @FXML
     public void noButtonClicked() throws IOException {
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/mainMenu.fxml")); 
-        Main.getScene().setRoot(fxmlLoader.load());
-        ((MainMenuUIController) fxmlLoader.getController()).draw();
+        ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
@@ -61,6 +56,7 @@ public final class QuitMenuUIController {
         System.exit(0);
     }
 
+    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
