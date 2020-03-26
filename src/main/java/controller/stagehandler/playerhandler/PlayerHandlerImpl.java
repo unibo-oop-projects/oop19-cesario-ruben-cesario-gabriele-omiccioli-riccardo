@@ -5,16 +5,16 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import model.ship.PlayerShip;
+import model.ship.basic.BasicPlayerShip;
 
 public class PlayerHandlerImpl implements PlayerHandler {
 
-    private Map<Key, Boolean> keys = new EnumMap<>(Key.class);
-    private PlayerShip player;
+    private Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
+    private BasicPlayerShip player;
 
     public PlayerHandlerImpl() {
-        this.keys.putAll(Stream.of(Key.values())
-                .map(value -> Map.<Key, Boolean>entry(value, false))
+        this.keys.putAll(Stream.of(PlayerAction.values())
+                .map(value -> Map.<PlayerAction, Boolean>entry(value, false))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
     }
 
@@ -22,7 +22,15 @@ public class PlayerHandlerImpl implements PlayerHandler {
      * {@inheritDoc}
      */
     @Override
-    public void update(final Key key) {
+    public void activate(final PlayerAction key) {
+        this.keys.replace(key, true);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void deactivate(final PlayerAction key) {
         this.keys.replace(key, true);
     }
 
@@ -49,30 +57,26 @@ public class PlayerHandlerImpl implements PlayerHandler {
                 }
             }
         });
-        reset();
     }
 
-    private void reset() {
-        //this.keys.replaceAll((key, isActive) -> false);
-    }
 
     private void shoot() {
-        //this.player.getWeapons().forEach(weapon -> weapon.shoot(this.player.getSpeed().components(), this.player.getRotation()));
+        this.player.getWeapons().forEach(weapon -> weapon.shoot(this.player.getSpeed().components(), this.player.getRotation()));
     }
 
     private void rotateClockwise() {
-        //this.player.rotateClockwise(this.player.getMaxAngularSpeed());
+        this.player.rotateClockwise(this.player.getMaxAngularSpeed());
     }
 
     private void rotateAnticlockwise() {
-        //this.player.rotateAnticlockwise(this.player.getMaxAngularSpeed());
+        this.player.rotateAnticlockwise(this.player.getMaxAngularSpeed());
     }
 
     private void moveDown() {
-        //this.player.decelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
+        this.player.decelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
     }
 
     private void moveUp() {
-        //this.player.accelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
+        this.player.accelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
     }
 }
