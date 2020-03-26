@@ -42,7 +42,7 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case ESCAPE:
             try {
-                ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
+                ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
             } catch (IOException e) {
                 e.printStackTrace();
             }
