@@ -98,6 +98,7 @@ public final class OptionsMenuUIController {
         }
     }
 
+    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
