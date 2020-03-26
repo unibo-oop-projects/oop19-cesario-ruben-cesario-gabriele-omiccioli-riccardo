@@ -34,9 +34,9 @@ public class PlayerHandlerImpl implements PlayerHandler {
         this.keys.forEach((key, isActive) -> {
             if (isActive) {
                 switch (key) {
-                case MOVE_UP:
+                case ACCELERATE:
                     moveUp();
-                case MOVE_DOWN:
+                case DECELERATE:
                     moveDown();
                 case ROTATE_ANTICLOCKWISE:
                     rotateAnticlockwise();
