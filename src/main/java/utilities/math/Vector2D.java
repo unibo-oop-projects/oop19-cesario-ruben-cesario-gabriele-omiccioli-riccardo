@@ -44,6 +44,34 @@ public interface Vector2D {
      * @param scalar
      * @return a new vector containing the result of the scalar multiplication.
      */
-    Vector2D multiply(double scalar);
+    Vector2D multiplyByScalar(double scalar);
+
+    /**
+     * Scalar multiplication between this vector and the vector passed as an argument.
+     * @param vector The second vector.
+     * @return the result of the scalar multiplication.
+     */
+    double multiply(Vector2D vector);
+
+    /**
+     * Sets the vector that goes from pointA to pointB (with sign).
+     * @param pointA The first point.
+     * @param pointB The second point.
+     */
+    void distance(Point2D pointA, Point2D pointB);
+
+    /**
+     * Returns the angle between this vector and the vector passed as an argument.
+     * @param vector The second vector.
+     * @return The angle between this vector and the vector passed as an argument.
+     */
+    double angle(Vector2D vector);
+
+    /**
+     * Returns the angle of this vector in degrees and starting from "top" 
+     * (in a Cartesian plane an angle of 0 degrees corresponds to the y axis).
+     * @return The angle of this vector.
+     */
+    double angleOfThisVector();
 
 }

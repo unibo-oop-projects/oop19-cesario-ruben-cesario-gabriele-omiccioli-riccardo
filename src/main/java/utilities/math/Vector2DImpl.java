@@ -14,8 +14,8 @@ public class Vector2DImpl implements Vector2D {
     }
 
     public Vector2DImpl(final Point2D pointA, final Point2D pointB) {
-        this.xComponent = Math.sqrt(Math.pow((pointB.getX() - pointA.getX()), 2));
-        this.yComponent = Math.sqrt(Math.pow((pointB.getY() - pointA.getY()), 2));
+        this.xComponent = pointB.getX() - pointA.getX();
+        this.yComponent = pointB.getY() - pointA.getY();
     }
 
     public Vector2DImpl(final Point2D components) {
@@ -93,8 +93,59 @@ public class Vector2DImpl implements Vector2D {
      * {@inheritDoc}
      */
     @Override
-    public Vector2D multiply(final double scalar) {
+    public Vector2D multiplyByScalar(final double scalar) {
         return new Vector2DImpl(new Point2DImpl(this.xComponent * scalar, this.yComponent * scalar));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public double multiply(final Vector2D vector) {
+        return this.xComponent * vector.components().getX() + this.yComponent * vector.components().getY();
+    }
+
+    /**
+     * {@inheritDoc}}
+     */
+    @Override
+    public void distance(final Point2D pointA, final Point2D pointB) {
+        this.xComponent = pointB.getX() - pointA.getX();
+        this.yComponent = pointB.getY() - pointA.getY();
+    }
+
+    /**
+     * {@inheritDoc}}
+     */
+    @Override
+    public double angle(final Vector2D vector) {
+        return multiply(vector) / (this.module() * vector.module());
+    }
+
+    /**
+     * {@inheritDoc}}
+     */
+    @Override
+    public final double angleOfThisVector() {
+        // Special cases when at least one component is 0
+        if (this.xComponent == 0) {
+            return this.yComponent > 0 ? 0 
+                    : this.yComponent == 0 ? 0 
+                    : Math.toDegrees(Math.PI);
+        } else if (this.yComponent == 0) {
+            return this.xComponent > 0 ? Math.toDegrees(Math.PI / 2) 
+                    : Math.toDegrees(Math.PI * 3 / 2);
+        }
+        // When both components are not 0
+        double res = Math.atan(this.yComponent / this.xComponent);
+        if (this.xComponent < 0 && this.yComponent < 0) { // III quadrant
+            res = Math.PI + res;
+        } else if (this.xComponent < 0) { // IV quadrant
+            res = 3 / 2 * Math.PI + res;
+        } else if (this.yComponent < 0) { // II quadrant
+            res = Math.PI / 2 + res;
+        }
+        return Math.toDegrees(res);
     }
 
 }
