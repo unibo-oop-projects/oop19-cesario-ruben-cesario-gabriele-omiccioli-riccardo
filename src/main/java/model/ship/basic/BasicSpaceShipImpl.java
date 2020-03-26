@@ -28,7 +28,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
     }
     BasicSpaceShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed, 
                           final BasicSpaceShipTemplate model) {
-        super(position, radiantAngle, speed, model.radius);
+        super(position, model.radius, radiantAngle, speed);
         this.shipModel = model;
     }
 

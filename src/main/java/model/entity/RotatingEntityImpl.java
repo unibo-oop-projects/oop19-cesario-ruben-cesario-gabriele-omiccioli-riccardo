@@ -2,7 +2,7 @@ package model.entity;
 
 import utilities.math.Point2D;
 
-public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
+public class RotatingEntityImpl extends CollidableEntityImpl implements RotatingEntity {
 
     private static final double DEFAULT_ANGLE = 0;
 
@@ -12,11 +12,11 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
         super();
         this.radiantAngle = DEFAULT_ANGLE;
     }
-    public RotatingEntityImpl(final Point2D position) {
-        this(position, DEFAULT_ANGLE);
+    public RotatingEntityImpl(final Point2D position, final double radius) {
+        this(position, radius, DEFAULT_ANGLE);
     }
-    public RotatingEntityImpl(final Point2D position, final double radiantAngle) {
-        super(position);
+    public RotatingEntityImpl(final Point2D position, final double radius, final double radiantAngle) {
+        super(position, radius);
         this.radiantAngle = radiantAngle;
     }
 
@@ -80,7 +80,8 @@ public class RotatingEntityImpl extends EntityImpl implements RotatingEntity {
      */
     @Override
     public String toString() {
-        return "RotatingEntityImpl [ID=" + this.getID() + ", position=" + getPosition() + ", radiantAngle=" + radiantAngle + "]";
+        return "RotatingEntityImpl [ID=" + this.getID() + ", position=" + getPosition()
+               + ", radius=" + this.getRadialHitbox() + ", radiantAngle=" + radiantAngle + "]";
     }
     /*-----------------------------------------------------------------*/
 }

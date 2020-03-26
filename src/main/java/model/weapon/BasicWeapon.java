@@ -58,7 +58,7 @@ public class BasicWeapon implements Weapon {
         private final int damage;
 
         public StandardProjectile(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
-            super(position, radiantAngle, speed, radius);
+            super(position, radius, radiantAngle, speed);
             this.damage = damage;
         }
 

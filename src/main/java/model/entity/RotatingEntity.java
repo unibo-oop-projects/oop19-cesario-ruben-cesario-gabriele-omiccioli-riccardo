@@ -1,9 +1,9 @@
 package model.entity;
 
 /**
- *  Models an entity capable of rotating itself.
+ *  Models a collidable entity capable of rotating itself.
  */
-public interface RotatingEntity extends Entity {
+public interface RotatingEntity extends CollidableEntity {
 
     /**
      * Returns the angle of rotation of this entity.

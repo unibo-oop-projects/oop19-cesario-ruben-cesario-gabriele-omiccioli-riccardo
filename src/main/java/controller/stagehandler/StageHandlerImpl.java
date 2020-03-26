@@ -4,8 +4,6 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-import controller.stagehandler.opponentbehaviour.OpponentHandler;
-import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
 import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
@@ -33,12 +31,12 @@ public class StageHandlerImpl {
     private static final int MAX_ENEMYQUANTITY = 6;
     private static final double MIN_SPAWNING_DISTANCE = Math.min(STAGE_WIDTH, STAGE_HEIGHT) / 4;
 
-    private static final Stage STAGE = new StageImpl();
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
 
-    private final OpponentHandler opponentHandler;
+    //TODO: private final OpponentHandler opponentHandler;
     //TODO: private final CollisionHandler collisionHandler;
 
+    private final Stage stage = new StageImpl();
     private final Set<EnemyShip> despawnedEnemyList = new HashSet<>();
     private final Set<Weapon.Projectile> despawnedProjectileList = new HashSet<>();
 
@@ -48,7 +46,7 @@ public class StageHandlerImpl {
         this.currentLevel = 0;
         FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
         this.loadNewLevel();
-        this.opponentHandler = new OpponentHandlerImpl(STAGE);
+        //TODO: this.opponentHandler = new OpponentHandlerImpl(this.stage);
     }
 
     /**
@@ -73,7 +71,7 @@ public class StageHandlerImpl {
      * @return true if the current level has ended; false otherwise.
      */
     public boolean isLevelCompleted() {
-        return STAGE.enemies().isEmpty();
+        return this.stage.enemies().isEmpty();
     }
 
     /**
@@ -81,7 +79,7 @@ public class StageHandlerImpl {
      * @return true if the game has ended; false otherwise.
      */
     public boolean isGameOver() {
-        return STAGE.player().isDestroyed();
+        return this.stage.player().isDestroyed();
     }
 
     /* TODO: think about handling scores | removing PlayerShip and let the controller handle it (?)
@@ -93,15 +91,6 @@ public class StageHandlerImpl {
         }
     }
     */
-
-    /**
-     * Returns the stage handled by the stage handler. Grants access to the stage
-     * only to other sub-parts of the stage handler.
-     * @return the stage handled by the stage handler.
-     */
-    static Stage getStage() {
-        return STAGE;
-    }
 
     /*TURN EXECUTION UTILITIES--------------------------------------------------------------*/
     /**
@@ -117,7 +106,7 @@ public class StageHandlerImpl {
      * Moves the player and check for possible collisions.
      */
     private void executePlayerPhase() {
-        moveWithinStage(STAGE.player());
+        moveWithinStage(this.stage.player());
         //TODO: collisionHandler.checkCollision(this.stage.player);
     }
     /**
@@ -125,7 +114,7 @@ public class StageHandlerImpl {
      * that may have been destroyed after a collision.
      */
     private void executeEnemyPhase() {
-        for (final EnemyShip enemy : STAGE.enemies()) {
+        for (final EnemyShip enemy : this.stage.enemies()) {
             moveWithinStage(enemy);
             //TODO: collisionHandler.checkCollision(enemy);
             if (enemy.isDestroyed()) {
@@ -152,7 +141,7 @@ public class StageHandlerImpl {
      * Makes effective the changes on the stage and load a new level if needed.
      */
     private void terminateTurn() {
-        STAGE.despawnEnemies(this.despawnedEnemyList);
+        this.stage.despawnEnemies(this.despawnedEnemyList);
         //TODO: this.stage.despawnProjectiles(this.despawnProjectileList);
         if (this.isLevelCompleted()) {
             this.loadNewLevel();
@@ -172,7 +161,7 @@ public class StageHandlerImpl {
             do {
                 enemyPosition = new Point2DImpl(randomGenerator.nextDouble() * STAGE_WIDTH,
                                                 randomGenerator.nextDouble() * STAGE_HEIGHT);
-            } while (enemyPosition.distance(STAGE.player().getPosition()) < MIN_SPAWNING_DISTANCE);
+            } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
             FACTORY.buildEnemyShip(EntityID.SPACESHIP_BASIC, enemyPosition);
         }
         this.currentLevel++;
@@ -182,7 +171,8 @@ public class StageHandlerImpl {
      * @return the number of enemies that have to be spawned in the current level.
      */
     private int evaluateEnemyQuantity() {
-        return MIN_ENEMYQUANTITY + Math.min(this.currentLevel, MAX_ENEMYQUANTITY);
+        //TODO: return MIN_ENEMYQUANTITY + Math.min(this.currentLevel, MAX_ENEMYQUANTITY);
+        return 0;
     }
     /*--------------------------------------------------------------------------------------*/
 

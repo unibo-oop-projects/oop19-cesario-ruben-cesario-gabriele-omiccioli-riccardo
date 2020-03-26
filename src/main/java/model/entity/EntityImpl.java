@@ -12,7 +12,6 @@ public class EntityImpl implements Entity {
     public EntityImpl() {
         this(DEFAULT_POSITION);
     }
-
     public EntityImpl(final Point2D position) {
         this.position = position;
     }

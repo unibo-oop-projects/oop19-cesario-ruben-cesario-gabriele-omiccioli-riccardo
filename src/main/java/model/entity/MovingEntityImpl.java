@@ -7,23 +7,19 @@ import utilities.math.Vector2DImpl;
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 
     private static final Vector2D DEFAULT_SPEED = new Vector2DImpl(0, 0);
-    private static final double DEFAULT_RADIUS = 0;
 
     private Vector2D speed;
-    private double radius;
 
     public MovingEntityImpl() {
         super();
         this.speed = DEFAULT_SPEED;
-        this.radius = DEFAULT_RADIUS;
     }
-    public MovingEntityImpl(final Point2D position, final double radiantAngle) {
-        this(position, radiantAngle, DEFAULT_SPEED, DEFAULT_RADIUS);
+    public MovingEntityImpl(final Point2D position, final double radius, final double radiantAngle) {
+        this(position, radius, radiantAngle, DEFAULT_SPEED);
     }
-    public MovingEntityImpl(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius) {
-        super(position, radiantAngle);
+    public MovingEntityImpl(final Point2D position, final double radius, final double radiantAngle, final Vector2D speed) {
+        super(position, radius, radiantAngle);
         this.speed = speed;
-        this.radius = radius;
     }
 
     /**
@@ -58,25 +54,6 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
         speed.add(acceleration);
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public double getRadialHitbox() {
-        return this.radius;
-    }
-
-    /*SETTERS & GETTERS------------------------------------------------*/
-    /**
-     * Changes the radius of the circle occupied by this entity into a new radius.
-     * @param newRadius : the radius which will replace the radius of the 
-     *                    occupied by this entity.
-     */
-    public void setRadius(final double newRadius) {
-        this.radius = newRadius;
-    }
-    /*-----------------------------------------------------------------*/
-
     /*EQUALS & TOSTRING------------------------------------------------*/
     /**
      * {@inheritDoc}
@@ -85,9 +62,6 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
     public int hashCode() {
         final int prime = 31;
         int result = super.hashCode();
-        long temp;
-        temp = Double.doubleToLongBits(radius);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
         result = prime * result + ((speed == null) ? 0 : speed.hashCode());
         return result;
     }
@@ -106,9 +80,6 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
             return false;
         }
         final MovingEntityImpl other = (MovingEntityImpl) obj;
-        if (Double.doubleToLongBits(radius) != Double.doubleToLongBits(other.radius)) {
-            return false;
-        }
         if (speed == null) {
             if (other.speed != null) {
                 return false;
@@ -125,7 +96,8 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
     @Override
     public String toString() {
         return "MovingEntityImpl [ID=" + this.getID() + ", position=" + getPosition()
-               + ", radiantAngle=" + getRotation() + ", speed=" + speed + ", radius=" + radius + "]";
+               + ", radius=" + this.getRadialHitbox() + ", radiantAngle=" + getRotation()
+               + ", speed=" + speed + "]";
     }
     /*-----------------------------------------------------------------*/
 

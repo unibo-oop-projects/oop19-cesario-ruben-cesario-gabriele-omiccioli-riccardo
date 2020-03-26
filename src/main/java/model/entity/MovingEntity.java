@@ -3,9 +3,7 @@ package model.entity;
 import utilities.math.Vector2D;
 
 /**
- *  Models a rotating entity capable of moving and collide with other
- *  objects of the type MovingEntity. A MovingEntity is considered to
- *  have a radial hitbox.
+ *  Models a rotating entity capable of moving.
  */
 public interface MovingEntity extends RotatingEntity {
 
@@ -41,11 +39,5 @@ public interface MovingEntity extends RotatingEntity {
     default void decelerate(Vector2D acceleration) {
         this.accelerate(acceleration.opposite());
     }
-
-    /**
-     * Returns the radius of the circle occupied by this entity.
-     * @return the radius of the circle occupied by this entity.
-     */
-    double getRadialHitbox();
 
 }
