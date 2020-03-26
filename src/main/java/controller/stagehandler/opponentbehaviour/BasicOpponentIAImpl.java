@@ -73,7 +73,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void shoot() {
-      //this.enemy.getWeapons().forEach(weapon -> weapon.shoot(this.target.components(), this.target.angle()));
+      //this.enemy.getWeapons().forEach(weapon -> weapon.shoot(this.enemy.getSpeed().components(), this.target.angle()));
     }
     
     /**

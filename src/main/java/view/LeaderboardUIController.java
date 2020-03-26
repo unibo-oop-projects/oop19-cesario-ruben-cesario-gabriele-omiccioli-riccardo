@@ -53,7 +53,6 @@ public class LeaderboardUIController implements Initializable {
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
-        new PlayerHandlerImpl();
     }
 
     /**
