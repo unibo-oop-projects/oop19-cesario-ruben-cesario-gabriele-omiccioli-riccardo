@@ -19,37 +19,37 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
     private static final long serialVersionUID = -2523894108677105048L;
     private List<PlayerScore> leaderboard;
     private final PlayerScore playerScore; 
-	
-	public LeaderboardHandlerImpl() {
-		this.playerScore = new PlayerScore();
+
+    public LeaderboardHandlerImpl() {
+        this.playerScore = new PlayerScore();
         this.leaderboard = new ArrayList<>();
-	}
-	
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public void save(final int score, final int levelBeaten, final String name) {
-	    System.out.println("Creato file");
-	    //TODO: SISTEMARE
-	    this.playerScore.setTotalScore(score);
-	    this.playerScore.setLevelBeaten(levelBeaten);
-	    this.playerScore.setPlayerName(name);
-	    //TODO: SISTEMARE
-		if (oneOfBest(playerScore)) {
-			this.leaderboard.add(playerScore);
-			sort();
-			try {
-		         ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"));
-		         for (PlayerScore leaderboardScore : this.leaderboard) {
-		        	 writer.writeObject(leaderboardScore);
-		         }
-		         writer.close();
-		      } catch (IOException i) {
-		         i.printStackTrace();
-		      }
-		}
-	}
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void save(final int score, final int levelBeaten, final String name) {
+        System.out.println("Creato file");
+        //TODO: SISTEMARE
+        this.playerScore.setTotalScore(score);
+        this.playerScore.setLevelBeaten(levelBeaten);
+        this.playerScore.setPlayerName(name);
+        //TODO: SISTEMARE
+        if (oneOfBest(playerScore)) {
+            this.leaderboard.add(playerScore);
+            sort();
+            try {
+                 ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"));
+                 for (PlayerScore leaderboardScore : this.leaderboard) {
+                     writer.writeObject(leaderboardScore);
+                 }
+                 writer.close();
+              } catch (IOException i) {
+                  i.printStackTrace();
+              }
+        }
+    }
 	
 	/**
 	 * Sort the elements of the leaderboard by score in descending order, eventually removing excess element.

@@ -4,7 +4,7 @@ public class ViewComponentImpl implements ViewComponent {
 
     private double xPosition;
     private double yPosition;
-    
+
     public ViewComponentImpl(final double xPosition, final double yPosition) {
         this.xPosition = xPosition;
         this.yPosition = yPosition;
@@ -26,5 +26,5 @@ public class ViewComponentImpl implements ViewComponent {
         this.xPosition = xPosition;
         this.yPosition = yPosition;
     }
-    
+
 }

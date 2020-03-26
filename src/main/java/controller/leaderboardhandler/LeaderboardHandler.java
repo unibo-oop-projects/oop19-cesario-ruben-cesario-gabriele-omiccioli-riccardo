@@ -13,11 +13,11 @@ public interface LeaderboardHandler {
      * @param name
      */
     void save(int score, int levelBeaten, String name);
-	
-	/**
-	 * Return a list containing all elements of the leaderboard.
-	 * @return a list containing all elements of the leaderboard.
-	 */
-	List<PlayerScore> getLeaderboard();
+
+    /**
+     * Return a list containing all elements of the leaderboard.
+     * @return a list containing all elements of the leaderboard.
+     */
+    List<PlayerScore> getLeaderboard();
 
 }

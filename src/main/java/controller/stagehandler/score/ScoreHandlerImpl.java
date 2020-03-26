@@ -14,36 +14,36 @@ public class ScoreHandlerImpl implements ScoreHandler {
         this.totalScore = 0;
         this.levelBeaten = 0;
     }
-	
-	/**
+
+    /**
      * {@inheritDoc}
      */
-	@Override
-	public void increment(final int score) {
-		this.totalScore += score;
-	}
-	
-	/**
+    @Override
+    public void increment(final int score) {
+        this.totalScore += score;
+    }
+
+    /**
      * {@inheritDoc}
      */
-	@Override
-	public void progress() {
-		this.levelBeaten++;
-	}
-	
-	/**
+    @Override
+    public void progress() {
+        this.levelBeaten++;
+    }
+
+    /**
      * {@inheritDoc}
      */
-	@Override
-	public void name(final String name) {
-		this.name = name;
-	}
-	
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public void saveScore() {
-		this.leaderboard.save(this.totalScore, this.levelBeaten, this.name);
-	}
+    @Override
+    public void name(final String name) {
+        this.name = name;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void saveScore() {
+        this.leaderboard.save(this.totalScore, this.levelBeaten, this.name);
+    }
 }

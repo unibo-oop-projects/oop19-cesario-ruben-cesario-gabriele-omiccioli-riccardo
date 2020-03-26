@@ -10,12 +10,12 @@ public interface OpponentHandler {
     * Demands all alive enemies'ia to manage them.
     */
    void invoke();
-   
+
    /**
     * Create a new IA for each enemy present in the current stage.
     */
    void reset();
-   
+
    /**
     * Remove the IA of dead enemies.
     * @param deadEnemies

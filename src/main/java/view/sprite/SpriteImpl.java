@@ -9,12 +9,12 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
 
     private Image image;
     private final ImageView component;
-    
+
     public SpriteImpl(final ImageView component, final double xPosition, final double yPosition) {
         super(xPosition, yPosition);
         this.component = component;
     }
-    
+
     public SpriteImpl(final ImageView component, final double xPosition, final double yPosition, final String path) {
         super(xPosition, yPosition);
         this.component = component;
@@ -35,15 +35,14 @@ public class SpriteImpl extends ViewComponentImpl implements Sprite {
     public void changeImage(final String path) {
         this.image = new Image(new File(path).toURI().toString());
     }
-    
+
     /**
      * {@inheritDoc}
      */
     public void loadCurrentImage() {
-        //TODO this is a possible JUnit test
         if (this.image.getUrl() == null) {
-            //throw new NullPointerException("No image is loaded.");
-        }  
+            throw new NullPointerException("No image is loaded.");
+        }
         this.component.setImage(this.image);
     }
 }
