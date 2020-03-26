@@ -12,11 +12,11 @@ public class OpponentHandlerImpl implements OpponentHandler {
     private List<Behaviour> aiList;
     //this is a pointer to the stage
     private static Stage stage;
-    
+
     public OpponentHandlerImpl(final Stage stage) {
         OpponentHandlerImpl.stage = stage;
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -32,7 +32,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
             }
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -42,7 +42,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
             ai.evaluateStrategy();
         });
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -50,7 +50,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
     public void update(final List<EnemyShip> deadEnemies) {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));
     }
-    
+
     static PlayerShip getPlayer() {
         return stage.player();
     }

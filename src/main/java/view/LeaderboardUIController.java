@@ -4,7 +4,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
-import controller.stagehandler.playerhandler.PlayerHandlerImpl;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -45,7 +44,7 @@ public class LeaderboardUIController implements Initializable {
         this.leaderboardHandler = new LeaderboardHandlerImpl();
     }
     /**
-     * Called to initialize a controller after its root element has been completely processed.
+     * Initialize a controller after its root element has been completely processed.
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
@@ -76,7 +75,10 @@ public class LeaderboardUIController implements Initializable {
         return items;
     }
 
-    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
+    /**
+     * This function resizes and reposition all elements when the
+     * related FXML file is loaded to adapt them to the resolution of the game.
+     */
     public final void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
