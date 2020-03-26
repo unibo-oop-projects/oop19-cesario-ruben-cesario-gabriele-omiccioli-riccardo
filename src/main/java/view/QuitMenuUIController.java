@@ -5,6 +5,7 @@ import application.Main;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
@@ -29,6 +30,9 @@ public final class QuitMenuUIController {
     // X and Y positions of the noButton in percentage relative to the stage.
     private static final double NO_BTN_X = 60;
     private static final double NO_BTN_Y = 50;
+
+    @FXML
+    private Pane panel;
 
     @FXML
     private Rectangle background;
@@ -58,7 +62,7 @@ public final class QuitMenuUIController {
     }
 
     public void draw() {
-        background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
         UIUtilities.resizeAndReposition(quitText, TEXT_X, TEXT_Y);
         UIUtilities.resizeAndReposition(yesButton, YES_BTN_X, YES_BTN_Y);

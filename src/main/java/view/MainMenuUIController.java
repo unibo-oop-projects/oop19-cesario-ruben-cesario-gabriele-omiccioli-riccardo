@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -37,6 +39,12 @@ public final class MainMenuUIController {
     // X and Y positions of the label in percentage relative to the stage.
     private static final double LABEL_X = 82;
     private static final double LABEL_Y = 98;
+
+    @FXML
+    private Pane panel;
+
+    @FXML
+    private Rectangle background;
 
     @FXML
     private ImageView backgroundImage;
@@ -86,6 +94,7 @@ public final class MainMenuUIController {
     }
 
     public void draw() {
+        UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
         UIUtilities.resizeAndReposition(startButton, START_BTN_X, START_BTN_Y);
         UIUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);

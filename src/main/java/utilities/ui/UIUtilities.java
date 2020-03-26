@@ -1,7 +1,10 @@
 package utilities.ui;
 
+import application.Main;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
+import javafx.scene.shape.Rectangle;
 import view.ArenaUIController;
 import view.LeaderboardUIController;
 import view.MainMenuUIController;
@@ -34,6 +37,19 @@ public final class UIUtilities {
         image.setScaleY(ScreenUtilities.getCurrentScaleFactor());
         image.setLayoutX(ScreenUtilities.getPercXPos(x, image));
         image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
+    }
+
+    public static void resizeAndReposition(final Pane panel, final Rectangle background) {
+        if (Main.getStage().isFullScreen()) {
+            panel.setStyle("-fx-background-color: #000000");
+            panel.setLayoutX((ScreenUtilities.getScreenWidth() - ScreenUtilities.getCurrentWidth()) / 2);
+            panel.setLayoutY((ScreenUtilities.getScreenHeight() - ScreenUtilities.getCurrentHeight()) / 2);
+        } else {
+            panel.setLayoutX(0);
+            panel.setLayoutY(0);
+        }
+        background.setWidth(ScreenUtilities.getCurrentWidth());
+        background.setHeight(ScreenUtilities.getCurrentHeight());
     }
 
     /*public static void resizeAndReposition(final Label label, final double x, final double y) {

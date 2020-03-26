@@ -1,13 +1,14 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
-
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import model.stage.Stage;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -22,15 +23,28 @@ public final class ArenaUIController {
     @FXML
     private Rectangle background;
 
-    //private ImageView playerShip = utilities.ui.Loader.loadImageView("resources/images/spaceships/player_spaceship.png");
-    //private ImageView enemyShip1 = utilities.ui.Loader.loadImageView("resources/images/spaceships/enemy_spaceship_1.png");
-    //private ImageView enemyShip2 = utilities.ui.Loader.loadImageView("resources/images/spaceships/enemy_spaceship_2.png");
-    private static HashMap<String, ImageView> cache = new HashMap<String, ImageView>();
+    /* HashMap used to store the different images used in the game.
+     * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance.
+     */
+    private static Map<String, ImageView> cache = new HashMap<>();
 
+    // The list of ImageViews to be displayed.
+    private final List<ImageView> list = new ArrayList<>();
+
+    // Reference to model.Stage
+    private Stage stageRef;
+
+    public void setStage(final Stage stage) {
+        this.stageRef = stage;
+    }
+
+    public Stage getStage() {
+        return this.stageRef;
+    }
+
+    // This function resizes and reposition all the elements when the related .fxml is loaded
     public void draw() {
-        background.setWidth(ScreenUtilities.getCurrentWidth());
-        background.setHeight(ScreenUtilities.getCurrentHeight());
-
+        UIUtilities.resizeAndReposition(panel, background);
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/reference.png"));
         cache.put("playerShip", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/player_spaceship.png"));
         cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/enemy_spaceship_1.png"));
@@ -38,14 +52,11 @@ public final class ArenaUIController {
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/enemy_projectile.png"));
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("resources/images/objects/bonus.png"));
-
         //printStatistics(cache.get("playerShip"));
-
         refresh();
     }
 
     public void refresh() {
-        List<ImageView> list = new ArrayList<ImageView>();
 
             ImageView reference = new ImageView();
             reference.setImage(cache.get("reference").getImage());

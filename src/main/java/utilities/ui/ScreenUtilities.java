@@ -95,13 +95,13 @@ public final class ScreenUtilities {
      * Set the current game resolution to the maximum resolution allowed.
      */ 
     public static void setMaxResolution() {
-        if (SCREEN_WIDTH == WIDTH_4K && SCREEN_HEIGHT == HEIGHT_4K) {
+        if (SCREEN_WIDTH >= WIDTH_4K && SCREEN_HEIGHT >= HEIGHT_4K) {
             set4KResolution();
-        } else if (SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD) {
+        } else if (SCREEN_WIDTH >= WIDTH_QHD && SCREEN_HEIGHT >= HEIGHT_QHD) {
             setQHDResolution();
-        } else if (SCREEN_WIDTH == WIDTH_FHD && SCREEN_HEIGHT == HEIGHT_FHD) {
+        } else if (SCREEN_WIDTH >= WIDTH_FHD && SCREEN_HEIGHT >= HEIGHT_FHD) {
             setFHDResolution();
-        } else if (SCREEN_WIDTH == WIDTH_HDP && SCREEN_HEIGHT == HEIGHT_HDP) {
+        } else if (SCREEN_WIDTH >= WIDTH_HDP && SCREEN_HEIGHT >= HEIGHT_HDP) {
             setHDPResolution();
         } else {
             setHDResolution();

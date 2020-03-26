@@ -10,6 +10,7 @@ import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
@@ -46,7 +47,7 @@ public final class Main extends Application {
         // Calculating best initial resolution of the game.
         ScreenUtilities.initializeScreenSize();
 
-        scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight(), Color.BLACK);
         ((InitialMenuUIController) fxmlLoader.getController()).draw();
 
         // Setting mouse cursor image

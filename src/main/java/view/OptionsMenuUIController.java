@@ -3,6 +3,7 @@ package view;
 import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import utilities.ui.Loader;
 import utilities.ui.ScreenUtilities;
@@ -41,6 +42,8 @@ public final class OptionsMenuUIController {
     private static final double MODE_R_BTN_X = 65;
     private static final double MODE_R_BTN_Y = 60;
 
+    @FXML
+    private Pane panel;
     @FXML
     private Rectangle background;
 
@@ -88,11 +91,15 @@ public final class OptionsMenuUIController {
             ScreenUtilities.setMaxResolution();
             Main.getStage().setFullScreen(true);
             this.draw();
+        } else {
+            ScreenUtilities.setMaxResolution();
+            Main.getStage().setFullScreen(true);
+            this.draw();
         }
     }
 
     public void draw() {
-        background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
+        UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
 
         String path = null;

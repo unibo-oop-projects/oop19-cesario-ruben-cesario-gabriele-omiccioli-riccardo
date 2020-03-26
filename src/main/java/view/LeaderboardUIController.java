@@ -15,6 +15,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
@@ -31,12 +33,14 @@ public class LeaderboardUIController implements Initializable {
     private static final double BACKGROUND_X = 50;
     private static final double BACKGROUND_Y = 50;
     private final LeaderboardHandlerImpl leaderboardHandler;
-    @FXML private ImageView background;
+    @FXML private Pane panel;
+    @FXML private Rectangle background;
+    @FXML private ImageView backgroundImage;
     @FXML private TableView<PlayerScore> leaderboard;
     @FXML private TableColumn<PlayerScore, String> playerName;
     @FXML private TableColumn<PlayerScore, Number> playerScore;
     @FXML private TableColumn<PlayerScore, Number> levelBeaten;
-    
+
     public LeaderboardUIController() {
         this.leaderboardHandler = new LeaderboardHandlerImpl();
     }
@@ -74,12 +78,13 @@ public class LeaderboardUIController implements Initializable {
     }
 
     public final void draw() {
+        UIUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor()));
         StringBuilder textSizeProperty = new StringBuilder();
         textSizeProperty.append("-fx-font-size: ").append(LEADERBOARD_TABLE_TEXT_SIZE * ScreenUtilities.getCurrentScaleFactor()).append(";");
         this.leaderboard.getColumns().forEach(column -> column.setStyle(textSizeProperty.toString()));
         UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
-        UIUtilities.resizeAndReposition(this.background, BACKGROUND_X, BACKGROUND_Y);
+        UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
     }
 }
