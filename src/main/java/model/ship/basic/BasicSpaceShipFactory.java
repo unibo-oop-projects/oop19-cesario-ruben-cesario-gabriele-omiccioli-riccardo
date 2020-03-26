@@ -5,7 +5,6 @@ import model.entity.EntityID.EntityIDCategory;
 import model.ship.basic.BasicEnemyShipImpl.BasicEnemyShipTemplate;
 import model.ship.basic.BasicSpaceShipImpl.BasicSpaceShipTemplate;
 import model.weapon.BasicWeapon;
-import utilities.Pair;
 import utilities.exception.IllegalInitializationException;
 import utilities.math.Point2D;
 import utilities.math.Vector2D;

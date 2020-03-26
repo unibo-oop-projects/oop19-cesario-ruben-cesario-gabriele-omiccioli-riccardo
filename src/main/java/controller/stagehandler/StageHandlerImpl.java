@@ -4,6 +4,11 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+import controller.stagehandler.collisionhandler.CollisionHandlerImpl;
+import controller.stagehandler.opponentbehaviour.OpponentHandler;
+import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
+import controller.stagehandler.playerhandler.PlayerHandler;
+import controller.stagehandler.playerhandler.PlayerHandlerImpl;
 import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
@@ -11,7 +16,7 @@ import model.ship.EnemyShip;
 import model.ship.basic.BasicSpaceShipFactory;
 import model.stage.Stage;
 import model.stage.StageImpl;
-import model.weapon.Weapon;
+import model.weapon.Weapon.Projectile;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
 
@@ -33,20 +38,26 @@ public class StageHandlerImpl {
 
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
 
-    //TODO: private final OpponentHandler opponentHandler;
-    //TODO: private final CollisionHandler collisionHandler;
+    //TODO: private final View view;
+
+    private final PlayerHandler playerHandler;
+    private final OpponentHandler opponentHandler;
+    /*TODO: extrapolate interface */ private final CollisionHandlerImpl collisionHandler;
 
     private final Stage stage = new StageImpl();
     private final Set<EnemyShip> despawnedEnemyList = new HashSet<>();
-    private final Set<Weapon.Projectile> despawnedProjectileList = new HashSet<>();
+    private final Set<Projectile> despawnedProjectileList = new HashSet<>();
 
     private int currentLevel;
 
     public StageHandlerImpl(final String playerName, final EntityID modelID) {
-        this.currentLevel = 0;
+        //TODO: this.view = new ViewImpl(this.stage);
         FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
+        /*TODO: this.playerHandler = new PlayerHandlerImpl(this.stage.player());*/ this.playerHandler = new PlayerHandlerImpl();
+        this.opponentHandler = new OpponentHandlerImpl(this.stage);
+        this.collisionHandler = new CollisionHandlerImpl(this.stage);
+        this.currentLevel = 0;
         this.loadNewLevel();
-        //TODO: this.opponentHandler = new OpponentHandlerImpl(this.stage);
     }
 
     /**
@@ -59,9 +70,9 @@ public class StageHandlerImpl {
     public void startGame() {
         while (!isGameOver()) {
             this.startTurn();
-            this.executePlayerPhase();
-            this.executeEnemyPhase();
-            this.executeProjectilePhase();
+            this.moveEntities();
+            this.collisionHandler.checkCollisions();
+            this.analyzeStageChanges();
             this.terminateTurn();
         }
     }
@@ -82,7 +93,7 @@ public class StageHandlerImpl {
         return this.stage.player().isDestroyed();
     }
 
-    /* TODO: think about handling scores | removing PlayerShip and let the controller handle it (?)
+    /* TODO: think about handling scores | let the player handles its score?
     public PlayerScore getFinalScore() {
         if (isGameOver()) {
             return this.stage.player().getScore();
@@ -95,57 +106,54 @@ public class StageHandlerImpl {
     /*TURN EXECUTION UTILITIES--------------------------------------------------------------*/
     /**
      * Starts this turn, updating the images on screen, the remaining opponents
-     * and their strategies.
+     * and their strategies and executing the queued player's actions.
      */
     private void startTurn() {
-        //TODO: View.updateStage(this.stage);
-        //TODO: this.opponentHandler.update(despawnEnemyList);
-        //TODO: this.opponentHandler.evaluateStrategy();
+        //TODO: View.redraw();
+        this.opponentHandler.invoke();
+        this.playerHandler.computeAction();
     }
     /**
-     * Moves the player and check for possible collisions.
+     * Moves the player, each enemy and each projectile.
      */
-    private void executePlayerPhase() {
+    private void moveEntities() {
         moveWithinStage(this.stage.player());
-        //TODO: collisionHandler.checkCollision(this.stage.player);
-    }
-    /**
-     * Moves each enemy and check for possible collisions. Also despawns any enemy
-     * that may have been destroyed after a collision.
-     */
-    private void executeEnemyPhase() {
         for (final EnemyShip enemy : this.stage.enemies()) {
             moveWithinStage(enemy);
-            //TODO: collisionHandler.checkCollision(enemy);
-            if (enemy.isDestroyed()) {
-                this.despawnedEnemyList.add(enemy);
-            }
+        }
+        for (final Projectile projectile : this.stage.projectiles()) {
+            projectile.move();
         }
     }
+
     /**
-     * Moves each projectile and check for possible collisions. Also despawns any projectile
-     * that may have been destroyed after a collision, or gone outside the playable stage.
+     * Analizes the stage entities deciding which entities are to be despawned.
      */
-    private void executeProjectilePhase() {
-        /*TODO: waiting for stage.projectiles()
-        for (Projectile projectile : this.stage.projectiles()) {
-            projectile.move();
-            //TODO: collisionHandler.checkCollision(enemy);
+    private void analyzeStageChanges() {
+        for (final EnemyShip enemy : this.stage.enemies()) {
+            if (enemy.isDestroyed()) {
+                this.despawnedEnemyList.add(enemy);
+                //TODO: this.stage.player().getScore().addScore(enemy.getScorePoints())
+            }
+            /*TODO: implement a way to determine if a projectile is destroyed...
             if (projectile.isDestroyed() || !isEntityInStage(projectile)) {
                 this.despawnedProjectileList.add(projectile);
             }
+            */
         }
-        */
     }
+
     /**
      * Makes effective the changes on the stage and load a new level if needed.
      */
     private void terminateTurn() {
         this.stage.despawnEnemies(this.despawnedEnemyList);
-        //TODO: this.stage.despawnProjectiles(this.despawnProjectileList);
+        //TODO: update(List) -> update(Collection) : this.opponentHandler.update(this.despawnedEnemyList);
+        //TODO: StandardProjectile in stage -> Projectile : this.stage.despawnProjectiles(this.despawnProjectileList);
+        this.despawnedEnemyList.clear();
+        this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
             this.loadNewLevel();
-            //TODO: this.opponentHandler.reset();
         }
     }
     /*--------------------------------------------------------------------------------------*/
@@ -164,6 +172,7 @@ public class StageHandlerImpl {
             } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
             FACTORY.buildEnemyShip(EntityID.SPACESHIP_BASIC, enemyPosition);
         }
+        this.opponentHandler.reset();
         this.currentLevel++;
     }
     /**
@@ -171,8 +180,7 @@ public class StageHandlerImpl {
      * @return the number of enemies that have to be spawned in the current level.
      */
     private int evaluateEnemyQuantity() {
-        //TODO: return MIN_ENEMYQUANTITY + Math.min(this.currentLevel, MAX_ENEMYQUANTITY);
-        return 0;
+        return Math.min(MIN_ENEMYQUANTITY + this.currentLevel, MAX_ENEMYQUANTITY);
     }
     /*--------------------------------------------------------------------------------------*/
 

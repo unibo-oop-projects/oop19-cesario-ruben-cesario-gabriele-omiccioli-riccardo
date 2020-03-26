@@ -5,6 +5,7 @@ public class IllegalInitializationException extends RuntimeException {
     private static final long serialVersionUID = -4439581259417957060L;
 
     public IllegalInitializationException() {
+        this("This exception is caused by wrong data initialization.");
     }
 
     public IllegalInitializationException(final String message) {

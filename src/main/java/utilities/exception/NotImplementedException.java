@@ -5,6 +5,7 @@ public class NotImplementedException extends RuntimeException {
     private static final long serialVersionUID = -1507653630213007530L;
 
     public NotImplementedException() {
+        this("This exception is caused by unfinished code.");
     }
 
     public NotImplementedException(final String message) {
