@@ -1,5 +1,7 @@
 package controller.stagehandler.opponentbehaviour;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import model.ship.EnemyShip;
@@ -14,6 +16,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
     private static Stage stage;
 
     public OpponentHandlerImpl(final Stage stage) {
+        this.aiList = new ArrayList<>();
         OpponentHandlerImpl.stage = stage;
     }
 
@@ -47,7 +50,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
      * {@inheritDoc}
      */
     @Override
-    public void update(final List<EnemyShip> deadEnemies) {
+    public void update(final Collection<EnemyShip> deadEnemies) {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));
     }
 

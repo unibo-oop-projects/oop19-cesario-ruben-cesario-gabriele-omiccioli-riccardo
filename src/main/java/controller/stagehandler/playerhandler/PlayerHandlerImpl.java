@@ -12,7 +12,8 @@ public class PlayerHandlerImpl implements PlayerHandler {
     private Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
     private BasicPlayerShip player;
 
-    public PlayerHandlerImpl() {
+    public PlayerHandlerImpl(final BasicPlayerShip player) {
+        this.player = player;
         this.keys.putAll(Stream.of(PlayerAction.values())
                 .map(value -> Map.<PlayerAction, Boolean>entry(value, false))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));

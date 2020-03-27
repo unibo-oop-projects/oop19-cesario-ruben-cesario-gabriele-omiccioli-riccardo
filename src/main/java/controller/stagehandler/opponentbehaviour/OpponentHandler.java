@@ -1,6 +1,6 @@
 package controller.stagehandler.opponentbehaviour;
 
-import java.util.List;
+import java.util.Collection;
 
 import model.ship.EnemyShip;
 
@@ -20,6 +20,6 @@ public interface OpponentHandler {
     * Remove the IA of dead enemies.
     * @param deadEnemies
     */
-   void update(List<EnemyShip> deadEnemies);
+   void update(Collection<EnemyShip> deadEnemies);
 
 }
