@@ -21,11 +21,7 @@ public class StageImpl implements Stage {
      */
     @Override
     public Collection<EnemyShip> enemies() {
-        if (!enemyShips.isEmpty()) {
-            return this.enemyShips;
-        } else {
-            return null;
-        }
+        return this.enemyShips;
     }
 
     /**

@@ -14,8 +14,8 @@ import model.weapon.Weapon.Projectile;;
 public interface Stage {
 
     /**
-     * Returns the enemies contained by this stage or null if there are no enemies in the stage.
-     * @return the enemies contained by this stage or null if there are no enemies in the stage..
+     * Returns the enemies contained by this stage.
+     * @return the enemies contained by this stage.
      */
     Collection<EnemyShip> enemies();
 
