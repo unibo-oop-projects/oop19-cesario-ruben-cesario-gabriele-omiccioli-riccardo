@@ -5,21 +5,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
-import view.ArenaUIController;
-import view.LeaderboardUIController;
-import view.MainMenuUIController;
-import view.OptionsMenuUIController;
-import view.QuitMenuUIController;
 
 public final class UIUtilities {
 
     private static boolean smoothImages;
-
-    private static MainMenuUIController mainMenuUIController;
-    private static ArenaUIController arenaUIController;
-    private static LeaderboardUIController leaderboardUIController;
-    private static OptionsMenuUIController optionsMenuUIController;
-    private static QuitMenuUIController quitMenuUIController;
 
     private UIUtilities() {
     }
@@ -86,46 +75,6 @@ public final class UIUtilities {
 
     public static boolean isSmooth() {
         return smoothImages;
-    }
-
-    public static MainMenuUIController getMainMenuUIController() {
-        return mainMenuUIController;
-    }
-
-    public static ArenaUIController getArenaUIController() {
-        return arenaUIController;
-    }
-
-    public static LeaderboardUIController getLeaderboardUIController() {
-        return leaderboardUIController;
-    }
-
-    public static OptionsMenuUIController getOptionsMenuUIController() {
-        return optionsMenuUIController;
-    }
-
-    public static QuitMenuUIController getQuitMenuUIController() {
-        return quitMenuUIController;
-    }
-
-    public static void setMainMenuUIController(final MainMenuUIController mainMenuUIController) {
-        UIUtilities.mainMenuUIController = mainMenuUIController;
-    }
-
-    public static void setArenaUIController(final ArenaUIController arenaUIController) {
-        UIUtilities.arenaUIController = arenaUIController;
-    }
-
-    public static void setLeaderboardUIController(final LeaderboardUIController leaderboardUIController) {
-        UIUtilities.leaderboardUIController = leaderboardUIController;
-    }
-
-    public static void setOptionsMenuUIController(final OptionsMenuUIController optionsMenuUIController) {
-        UIUtilities.optionsMenuUIController = optionsMenuUIController;
-    }
-
-    public static void setQuitMenuUIController(final QuitMenuUIController quitMenuUIController) {
-        UIUtilities.quitMenuUIController = quitMenuUIController;
     }
 
 }

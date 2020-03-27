@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
-import model.weapon.BasicWeapon.StandardProjectile;
+import model.weapon.Weapon.Projectile;;
 
 /**
  * @see Stage
@@ -12,7 +12,7 @@ import model.weapon.BasicWeapon.StandardProjectile;
 public class StageImpl implements Stage {
 
     private final Collection<EnemyShip> enemyShips = new ArrayList<>();
-    private final Collection<StandardProjectile> projectiles = new ArrayList<>();
+    private final Collection<Projectile> projectiles = new ArrayList<>();
     private PlayerShip playerShip;
     private int level;
 
@@ -48,7 +48,7 @@ public class StageImpl implements Stage {
      * {@inheritDoc}
      */
     @Override
-    public Collection<StandardProjectile> projectiles() {
+    public Collection<Projectile> projectiles() {
         return this.projectiles;
     }
 
@@ -56,7 +56,7 @@ public class StageImpl implements Stage {
      * {@inheritDoc}
      */
     @Override
-    public void spawnProjectile(final StandardProjectile projectile) {
+    public void spawnProjectile(final Projectile projectile) {
         this.projectiles.add(projectile);
     }
 
@@ -64,7 +64,7 @@ public class StageImpl implements Stage {
      * {@inheritDoc}
      */
     @Override
-    public void despawnProjectile(final StandardProjectile projectile) {
+    public void despawnProjectile(final Projectile projectile) {
         this.projectiles.remove(projectile);
     }
 

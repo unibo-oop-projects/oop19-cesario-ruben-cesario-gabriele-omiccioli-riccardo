@@ -1,10 +1,9 @@
 package model.stage;
 
 import java.util.Collection;
-
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
-import model.weapon.BasicWeapon.StandardProjectile;
+import model.weapon.Weapon.Projectile;;
 
 /**
  *  Models the environment where the game will be resolving.
@@ -56,20 +55,20 @@ public interface Stage {
      * Returns the projectiles contained by this stage.
      * @return the projectiles contained by this stage.
      */
-    Collection<StandardProjectile> projectiles();
+    Collection<Projectile> projectiles();
 
     /**
      * Adds a projectile to the projectiles contained by this stage.
      * @param projectile : projectile to be added
      */
-    void spawnProjectile(StandardProjectile projectile);
+    void spawnProjectile(Projectile projectile);
 
     /**
      * Adds some projectiles to the projectiles contained by this stage.
      * @param projectiles : projectiles to be added
      */
-    default void spawnProjectiles(Collection<StandardProjectile> projectiles) {
-        for (StandardProjectile projectile : projectiles) {
+    default void spawnProjectiles(Collection<Projectile> projectiles) {
+        for (Projectile projectile : projectiles) {
             spawnProjectile(projectile);
         }
     }
@@ -78,14 +77,14 @@ public interface Stage {
      * Remove a projectile from the projectiles contained by this stage.
      * @param projectile : projectile to be added
      */
-    void despawnProjectile(StandardProjectile projectile);
+    void despawnProjectile(Projectile projectile);
 
     /**
      * Remove some projectiles from the projectiles contained by this stage.
      * @param projectiles : projectiles to be added
      */
-    default void despawnProjectiles(Collection<StandardProjectile> projectiles) {
-        for (StandardProjectile projectile : projectiles) {
+    default void despawnProjectiles(Collection<Projectile> projectiles) {
+        for (Projectile projectile : projectiles) {
             despawnProjectile(projectile);
         }
     }

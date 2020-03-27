@@ -1,5 +1,6 @@
 package application;
 
+import controller.KeyEventImpl;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +15,6 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
-import utilities.ui.UIUtilities;
 import view.InitialMenuUIController;
 
 /**
@@ -23,37 +23,41 @@ import view.InitialMenuUIController;
 public final class Main extends Application {
 
     private static Scene scene;
-    private static Stage stageRef;
 
-    private static controller.KeyEventImpl keyEvent;
+    // Used to store a reference to the stage
+    private static Stage stageRef;
 
     // Used to store stage position when a mouse button is pressed
     private double stageX, stageY;
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
 
+    private static KeyEventImpl keyEvent;
+
+    /**
+     * Override of the start method in Application class.
+     */
     @Override
     public void start(final Stage stage) throws Exception {
 
         // Saving a reference of the stage in the variable stageRef
         setStage(stage);
 
-        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/initialMenu.fxml"));
-        final Pane root = fxmlLoader.load();
-        //UIUtilities.setMainMenuUIController(fxmlLoader.getController());
-
-        //final Pane root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/mainMenu.fxml"));
-
-        // Calculating best initial resolution of the game.
+        // Calculating best initial resolution of the game
         ScreenUtilities.initializeScreenSize();
 
-        scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight(), Color.BLACK);
+        // Loading first FXML in the root panel
+        final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource("layouts/initialMenu.fxml"));
+        final Pane root = fxmlLoader.load();
         ((InitialMenuUIController) fxmlLoader.getController()).draw();
+
+        scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight(), Color.BLACK);
 
         // Setting mouse cursor image
         final Image image = utilities.ui.Loader.loadImage("resources/images/mousePointer.png");
         scene.setCursor(new ImageCursor(image));
 
+        // Setting the style of the stage to UNDECORATED and positioning it in the center of the screen
         stage.initStyle(StageStyle.UNDECORATED);
         stage.centerOnScreen();
 
@@ -63,7 +67,6 @@ public final class Main extends Application {
 
         stage.setScene(scene);
         stage.show();
-        stage.toFront();
 
         // When a mouse button is pressed the mouse position and the stage position is saved
         final EventHandler<MouseEvent> mousePressedHandler = event -> {
@@ -87,12 +90,13 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
-        // Keyboard key handler
-        keyEvent = new controller.KeyEventImpl();
+        keyEvent = new KeyEventImpl();
+        // Keyboard keyPressed event handler
         final EventHandler<KeyEvent> keyPressedHandler = event -> {
             keyEvent.keyPressed(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
+        // Keyboard keyReleased event handler
         final EventHandler<KeyEvent> keyReleasedHandler = event -> {
             keyEvent.keyReleased(event.getCode());
         };
@@ -108,21 +112,30 @@ public final class Main extends Application {
     }
 
     /**
+     * Returns the JavaFX scene.
      * @return scene
      */
     public static Scene getScene() {
         return scene;
     }
 
+    /**
+     * Sets the reference to the stage.
+     * @param stage
+     */
     public static void setStage(final Stage stage) {
         stageRef = stage;
     }
 
+    /**
+     * Returns the reference to the stage.
+     * @return stageRef
+     */
     public static Stage getStage() {
         return stageRef;
     }
 
-    public static controller.KeyEventImpl getKeyEvent() {
+    /*public static KeyEventImpl getKeyEvent() {
         return keyEvent;
-    }
+    }*/
 }

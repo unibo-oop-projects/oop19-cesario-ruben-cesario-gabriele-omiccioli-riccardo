@@ -67,7 +67,6 @@ public final class ScreenUtilities {
      * set the resolution to HD.
      */
     public static void initializeScreenSize() {
-
         if (SCREEN_WIDTH == WIDTH_4K && SCREEN_HEIGHT == HEIGHT_4K) {
             setQHDResolution();
         } else if (SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD) {
@@ -83,7 +82,6 @@ public final class ScreenUtilities {
      * @return true if the screen resolution is any of the following: 4K, QHD, FHD, HDP, HD. Returns false otherwise.
      */ 
     public static boolean screenResolutionIsAllowed() {
-
         return     SCREEN_WIDTH == WIDTH_4K  && SCREEN_HEIGHT == HEIGHT_4K
                 || SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD
                 || SCREEN_WIDTH == WIDTH_FHD && SCREEN_HEIGHT == HEIGHT_FHD
