@@ -17,7 +17,15 @@ public class OpponentHandlerImpl implements OpponentHandler {
 
     public OpponentHandlerImpl(final Stage stage) {
         this.aiList = new ArrayList<>();
-        OpponentHandlerImpl.stage = stage;
+        setStage(stage);
+    }
+
+    /**
+     * Set the stage to the current running stage.
+     * @param currentStage
+     */
+    private static void setStage(final Stage currentStage) {
+       stage = currentStage;
     }
 
     /**
