@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.ship.PlayerShip;
 import model.ship.basic.BasicPlayerShip;
 
 public class PlayerHandlerImpl implements PlayerHandler {
@@ -12,8 +13,8 @@ public class PlayerHandlerImpl implements PlayerHandler {
     private Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
     private BasicPlayerShip player;
 
-    public PlayerHandlerImpl(final BasicPlayerShip player) {
-        this.player = player;
+    public PlayerHandlerImpl(final PlayerShip player) {
+        this.player = (BasicPlayerShip) player;
         this.keys.putAll(Stream.of(PlayerAction.values())
                 .map(value -> Map.<PlayerAction, Boolean>entry(value, false))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
