@@ -10,18 +10,15 @@ import controller.stagehandler.playerhandler.PlayerHandler;
  */
 public class KeyEventImpl implements KeyEvent {
 
-    private static boolean up;
-    private static boolean down;
-    private static boolean left;
-    private static boolean right;
-    private static boolean space;
-
     private PlayerHandler handler;
 
     public KeyEventImpl(final PlayerHandler handler) {
         this.handler = handler;
     }
 
+    /**
+     * 
+     */
     public KeyEventImpl() {
     }
 
@@ -93,46 +90,6 @@ public class KeyEventImpl implements KeyEvent {
         default:
             break;
         }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final boolean isUpPressed() {
-       return up;
-   }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final boolean isDownPressed() {
-       return down;
-   }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final boolean isLeftPressed() {
-       return left;
-   }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final boolean isRightPressed() {
-        return right;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final boolean isSpacePressed() {
-        return space;
     }
 
 }

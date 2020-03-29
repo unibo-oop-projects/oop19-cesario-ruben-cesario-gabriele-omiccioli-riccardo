@@ -18,30 +18,5 @@ public interface KeyEvent {
      * @param key
      */
     void keyReleased(KeyCode key);
- 
-    /**
-     * @return The state of the UP key.
-     */
-    boolean isUpPressed();
-
-    /**
-     * @return The state of the DOWN key.
-     */
-    boolean isDownPressed();
-
-    /**
-     * @return The state of the LEFT key.
-     */
-    boolean isLeftPressed();
-
-    /**
-     * @return The state of the RIGHT key.
-     */
-    boolean isRightPressed();
-
-    /**
-     * @return The state of the SPACE key.
-     */
-    boolean isSpacePressed();
 
 }
