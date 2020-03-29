@@ -1,6 +1,5 @@
 package application;
 
-import controller.KeyEventImpl;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -16,11 +15,16 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import view.InitialMenuUIController;
+import view.View;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
  */
 public final class Main extends Application {
+
+    private static View view;
+
+    //private static Controller controller;
 
     private static Scene scene;
 
@@ -32,7 +36,7 @@ public final class Main extends Application {
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
 
-    private static KeyEventImpl keyEvent;
+    //private static KeyEventImpl keyEvent;
 
     /**
      * Override of the start method in Application class.
@@ -90,15 +94,19 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
-        keyEvent = new KeyEventImpl();
+        view = new View();
+
+        //keyEvent = new KeyEventImpl();
         // Keyboard keyPressed event handler
         final EventHandler<KeyEvent> keyPressedHandler = event -> {
-            keyEvent.keyPressed(event.getCode());
+            //keyEvent.keyPressed(event.getCode());
+            view.getKeyEvent().keyPressed(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
         // Keyboard keyReleased event handler
         final EventHandler<KeyEvent> keyReleasedHandler = event -> {
-            keyEvent.keyReleased(event.getCode());
+            //keyEvent.keyReleased(event.getCode());
+            view.getKeyEvent().keyPressed(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedHandler);
 
@@ -135,7 +143,4 @@ public final class Main extends Application {
         return stageRef;
     }
 
-    /*public static KeyEventImpl getKeyEvent() {
-        return keyEvent;
-    }*/
 }

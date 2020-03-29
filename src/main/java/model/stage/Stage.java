@@ -101,16 +101,4 @@ public interface Stage {
      */
     void spawnPlayer(PlayerShip player);
 
-    /**
-     * Increases the difficulty of this stage according to the decided
-     * difficulty curve.
-     */
-    void increaseDifficulty();
-
-    /**
-     * Tells if the stage can be considered ended (es.: there's nothing
-     * more to be done by the player; all enemies are dead...).
-     * @return true: the stage is ended | false: the stage is still up
-     */
-    boolean levelCompleted();
 }

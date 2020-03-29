@@ -14,7 +14,6 @@ public class StageImpl implements Stage {
     private final Collection<EnemyShip> enemyShips = new ArrayList<>();
     private final Collection<Projectile> projectiles = new ArrayList<>();
     private PlayerShip playerShip;
-    private int level;
 
     /**
      * {@inheritDoc}
@@ -78,22 +77,6 @@ public class StageImpl implements Stage {
     @Override
     public void spawnPlayer(final PlayerShip player) {
         this.playerShip = player;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void increaseDifficulty() {
-        this.level = this.level + 1;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean levelCompleted() {
-        return enemyShips.isEmpty();
     }
 
 }

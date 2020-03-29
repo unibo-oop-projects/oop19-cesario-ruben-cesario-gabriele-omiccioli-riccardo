@@ -3,6 +3,7 @@ package controller;
 import java.io.IOException;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
+import controller.stagehandler.playerhandler.PlayerHandler;
 
 /**
  * @see KeyEvent
@@ -15,6 +16,15 @@ public class KeyEventImpl implements KeyEvent {
     private static boolean right;
     private static boolean space;
 
+    private PlayerHandler handler;
+
+    public KeyEventImpl(final PlayerHandler handler) {
+        this.handler = handler;
+    }
+
+    public KeyEventImpl() {
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -23,22 +33,22 @@ public class KeyEventImpl implements KeyEvent {
         switch (key) {
         case UP:
         case W:
-            up = true;
+            handler.activate(PlayerHandler.PlayerAction.ACCELERATE);
             break;
         case DOWN:
         case S:
-            down = true;
+            handler.activate(PlayerHandler.PlayerAction.DECELERATE);
             break;
         case LEFT:
         case A:
-            left = true;
+            handler.activate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
             break;
         case RIGHT:
         case D:
-            right = true;
+            handler.activate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
             break;
         case SPACE:
-            space = true;
+            handler.activate(PlayerHandler.PlayerAction.SHOOT);
             break;
         case ESCAPE:
             try {
@@ -62,19 +72,23 @@ public class KeyEventImpl implements KeyEvent {
     public void keyReleased(final KeyCode key) {
         switch (key) {
         case UP:
-            up = false;
+        case W:
+            handler.deactivate(PlayerHandler.PlayerAction.ACCELERATE);
             break;
         case DOWN:
-            down = false;
+        case S:
+            handler.deactivate(PlayerHandler.PlayerAction.DECELERATE);
             break;
         case LEFT:
-            left = false;
+        case A:
+            handler.deactivate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
             break;
         case RIGHT:
-            right = false;
+        case D:
+            handler.deactivate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
             break;
         case SPACE:
-            space = false;
+            handler.deactivate(PlayerHandler.PlayerAction.SHOOT);
             break;
         default:
             break;
