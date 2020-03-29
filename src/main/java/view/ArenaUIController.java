@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import model.entity.MovingEntity;
 import model.stage.Stage;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
@@ -45,6 +46,7 @@ public final class ArenaUIController {
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
+        background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/reference.png"));
         cache.put("playerShip", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/player_spaceship.png"));
         cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/enemy_spaceship_1.png"));
@@ -52,13 +54,8 @@ public final class ArenaUIController {
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/enemy_projectile.png"));
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("resources/images/objects/bonus.png"));
-        refresh();
-    }
 
-    public void refresh() {
-        list.forEach((component) -> panel.getChildren().remove(component));
-
-        ImageView reference = new ImageView();
+        final ImageView reference = new ImageView();
         reference.setImage(cache.get("reference").getImage());
         reference.setFitWidth(reference.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
         reference.setFitHeight(reference.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
@@ -67,61 +64,52 @@ public final class ArenaUIController {
         UIUtilities.reposition(reference, 0, 0);
         list.add(reference);
 
-        ImageView playerShip = new ImageView();
+        final ImageView playerShip = new ImageView();
         playerShip.setImage(cache.get("playerShip").getImage());
         playerShip.setFitWidth(playerShip.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
         playerShip.setFitHeight(playerShip.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
         playerShip.setX(playerShip.getFitWidth() / 2 + background.getStrokeWidth());
         playerShip.setY(playerShip.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(playerShip, 0, 20);
+        UIUtilities.reposition(playerShip, 0, 0);
         list.add(playerShip);
 
-        ImageView enemyShip1 = new ImageView();
-        enemyShip1.setImage(cache.get("enemyShip1").getImage());
-        enemyShip1.setFitWidth(enemyShip1.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        enemyShip1.setFitHeight(enemyShip1.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        enemyShip1.setX(enemyShip1.getFitWidth() / 2 + background.getStrokeWidth());
-        enemyShip1.setY(enemyShip1.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(enemyShip1, 10, 20);
-        list.add(enemyShip1);
+        list.forEach((component) -> panel.getChildren().add(component));
+    }
 
-        ImageView enemyShip2 = new ImageView();
-        enemyShip2.setImage(cache.get("enemyShip2").getImage());
-        enemyShip2.setFitWidth(enemyShip2.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        enemyShip2.setFitHeight(enemyShip2.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        enemyShip2.setX(enemyShip2.getFitWidth() / 2 + background.getStrokeWidth());
-        enemyShip2.setY(enemyShip2.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(enemyShip2, 20, 20);
-        list.add(enemyShip2);
+    /**
+     * Updates each game element in the panel with the correct position and angle according to the entities in the stage.
+     */
+    public void refresh() {
+        list.forEach((component) -> panel.getChildren().remove(component));
 
-        ImageView playerProjectile = new ImageView();
-        playerProjectile.setImage(cache.get("playerProjectile").getImage());
-        playerProjectile.setFitWidth(playerProjectile.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        playerProjectile.setFitHeight(playerProjectile.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        playerProjectile.setX(playerProjectile.getFitWidth() / 2 + background.getStrokeWidth());
-        playerProjectile.setY(playerProjectile.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(playerProjectile, 0, 10);
-        list.add(playerProjectile);
+        stageRef.enemies().forEach((enemy) -> {
+            refreshImageView(enemy, "enemyShip1");
+        });
 
-        ImageView enemyProjectile = new ImageView();
-        enemyProjectile.setImage(cache.get("enemyProjectile").getImage());
-        enemyProjectile.setFitWidth(enemyProjectile.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        enemyProjectile.setFitHeight(enemyProjectile.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        enemyProjectile.setX(enemyProjectile.getFitWidth() / 2 + background.getStrokeWidth());
-        enemyProjectile.setY(enemyProjectile.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(enemyProjectile, 10, 10);
-        list.add(enemyProjectile);
+        stageRef.projectiles().forEach((projectile) -> {
+            refreshImageView(projectile, "enemyProjectile");
+        });
 
-        ImageView bonus = new ImageView();
-        bonus.setImage(cache.get("bonus").getImage());
-        bonus.setFitWidth(bonus.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        bonus.setFitHeight(bonus.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        bonus.setX(bonus.getFitWidth() / 2 + background.getStrokeWidth());
-        bonus.setY(bonus.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(bonus, 20, 10);
-        list.add(bonus);
+        refreshImageView(stageRef.player(), "playerShip");
 
         list.forEach((component) -> panel.getChildren().add(component));
+    }
+
+    /**
+     * Create a new ImageView with position and angle read by the entity passed at the method and adds the ImageView to the ImageView list.
+     * @param entity
+     * @param type The key corresponding to the image in the cache.
+     */
+    private void refreshImageView(final MovingEntity entity, final String type) {
+        final ImageView component = new ImageView();
+        component.setImage(cache.get(type).getImage());
+        component.setFitWidth(component.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
+        component.setFitHeight(component.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
+        component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
+        component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
+        component.setRotate(entity.getRotation());
+        UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
+        list.add(component);
     }
 
 }

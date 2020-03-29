@@ -8,7 +8,7 @@
 
 <Pane fx:id="panel" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ArenaUIController">
    <children>
-      <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
+      <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" strokeWidth="5.0" width="3840.0" />
    </children>
 
 </Pane>
