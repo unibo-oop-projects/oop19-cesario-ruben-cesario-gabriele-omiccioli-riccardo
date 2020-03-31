@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+import controller.stagehandler.collisionhandler.CollisionHandler;
 import controller.stagehandler.collisionhandler.CollisionHandlerImpl;
 import controller.stagehandler.opponentbehaviour.OpponentHandler;
 import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
@@ -42,7 +43,7 @@ public class StageHandlerImpl {
 
     private final PlayerHandler playerHandler;
     private final OpponentHandler opponentHandler;
-    /*TODO: extrapolate interface */ private final CollisionHandlerImpl collisionHandler;
+    private final CollisionHandler collisionHandler;
 
     private final Stage stage = new StageImpl();
     private final Set<EnemyShip> despawnedEnemyList = new HashSet<>();

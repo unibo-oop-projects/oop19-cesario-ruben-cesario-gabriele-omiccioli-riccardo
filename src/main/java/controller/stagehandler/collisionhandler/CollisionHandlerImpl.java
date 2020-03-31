@@ -7,6 +7,7 @@ import java.util.Set;
 
 import controller.stagehandler.collisionhandler.collider.BasicSpaceShipCollider;
 import controller.stagehandler.collisionhandler.collider.Collider;
+import controller.stagehandler.collisionhandler.collider.StandardProjectileCollider;
 import model.entity.CollidableEntity;
 import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
@@ -18,9 +19,9 @@ import utilities.exception.IllegalInitializationException;
 import utilities.math.Vector2DImpl;
 
 /**
- * Controls how collisions occur and what are their consequences.
+ * A basic implementation of CollisionHandler.
  */
-public class CollisionHandlerImpl {
+public class CollisionHandlerImpl implements CollisionHandler {
 
     private static final Map<EntityID, Collider> COLLIDER_TABLE = new EnumMap<>(EntityID.class);
 
@@ -37,18 +38,17 @@ public class CollisionHandlerImpl {
     }
 
     /**
-     * Returns true if the two specified entities are colliding.
-     * @param e1 : the first specified collidable entity.
-     * @param e2 : the second specified collidable entity.
-     * @return true if the two specified entities are colliding, false otherwise.
+     * {@inheritDoc}
      */
+    @Override
     public boolean areColliding(final CollidableEntity e1, final CollidableEntity e2) {
         return !e1.equals(e2) && e1.getPosition().distance(e2.getPosition()) < minDistance(e1, e2);
     }
 
     /**
-     * Check all the collisions that may have occurred within the stage.
+     * {@inheritDoc}
      */
+    @Override
     public void checkCollisions() {
         checkCollision(this.stage.player());
         for (final EnemyShip enemy : this.stage.enemies()) {
@@ -66,6 +66,7 @@ public class CollisionHandlerImpl {
      * Check all the collisions that may have occurred within the stage with the specified entity.
      * @param entity : the specified entity.
      */
+    //TODO: optimize collision detection (eliminating duplicates)
     private void checkCollision(final CollidableEntity entity) {
         if (areColliding(entity, this.stage.player())) {
             COLLIDER_TABLE.get(entity.getID()).collideWithPlayer(entity, this.stage.player());
@@ -114,7 +115,8 @@ public class CollisionHandlerImpl {
     //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
     private static void initializeData() {
         COLLIDER_TABLE.putAll(Map.ofEntries(
-                    Map.entry(EntityID.SPACESHIP_BASIC, new BasicSpaceShipCollider())
+                    Map.entry(EntityID.SPACESHIP_BASIC, new BasicSpaceShipCollider()),
+                    Map.entry(EntityID.PROJECTILE_STANDARD, new StandardProjectileCollider())
         ));
         if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
             throw new IllegalInitializationException("CollisionHandlerImpl.initializeData: the collider table doesn't have a key for each possible spaceship.");
