@@ -91,7 +91,7 @@ public class StageHandlerImpl {
      * @return true if the game has ended; false otherwise.
      */
     public boolean isGameOver() {
-        return this.stage.player().isDestroyed();
+        return this.stage.player().isnt();
     }
 
     /* TODO: think about handling scores | let the player handles its score?
@@ -132,15 +132,15 @@ public class StageHandlerImpl {
      */
     private void analyzeStageChanges() {
         for (final EnemyShip enemy : this.stage.enemies()) {
-            if (enemy.isDestroyed()) {
+            if (enemy.isnt()) {
                 this.despawnedEnemyList.add(enemy);
                 //TODO: this.stage.player().getScore().addScore(enemy.getScorePoints())
             }
-            /*TODO: implement a way to determine if a projectile is destroyed...
-            if (projectile.isDestroyed() || !isEntityInStage(projectile)) {
+        }
+        for (final Projectile projectile : this.stage.projectiles()) {
+            if (projectile.isnt() || !isEntityInStage(projectile)) {
                 this.despawnedProjectileList.add(projectile);
             }
-            */
         }
     }
 

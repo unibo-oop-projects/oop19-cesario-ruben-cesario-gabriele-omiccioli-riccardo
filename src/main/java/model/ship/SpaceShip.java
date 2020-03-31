@@ -1,5 +1,6 @@
 package model.ship;
 
+import model.entity.ConditionalEntity;
 import model.entity.MovingEntity;
 
 /**
@@ -8,7 +9,7 @@ import model.entity.MovingEntity;
  *  destroyed. Also, its movement is affected by its shape, referred as
  *  drag, which will reduce the speed of this ship over time.
  */
-public interface SpaceShip extends MovingEntity {
+public interface SpaceShip extends MovingEntity, ConditionalEntity {
 
     /**
      * Slows down this ship according to its drag and possibly other ship
@@ -30,11 +31,5 @@ public interface SpaceShip extends MovingEntity {
     default void repairSelf(int healthHealed) {
         receiveDamage(-healthHealed);
     }
-
-    /**
-     * Tells if this ship is destroyed (and therefore to be despawned).
-     * @return true: if the ship is destroyed | false: if the ship is still intact
-     */
-    boolean isDestroyed();
 
 }

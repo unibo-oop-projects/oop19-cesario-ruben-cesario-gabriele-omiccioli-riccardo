@@ -68,6 +68,15 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
 
     /**
      * {@inheritDoc}
+     * A BasicSpaceShip is destroyed when its health is zero or below. 
+     */
+    @Override
+    public boolean is() {
+        return this.health <= 0;
+    }
+
+    /**
+     * {@inheritDoc}
      * For a BasicSpaceShip, reduces its speed to a certain percentage of itself
      * depending on its drag. The higher the drag, the lower the percentage.
      */
@@ -83,15 +92,6 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
     @Override
     public void receiveDamage(final int damage) {
         this.health -= damage;
-    }
-
-    /**
-     * {@inheritDoc}
-     * A BasicSpaceShip is destroyed when its health is zero or below. 
-     */
-    @Override
-    public boolean isDestroyed() {
-        return this.health <= 0;
     }
 
     /**

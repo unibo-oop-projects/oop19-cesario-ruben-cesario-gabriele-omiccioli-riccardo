@@ -1,6 +1,8 @@
 package model.weapon;
 
 import java.util.Collection;
+
+import model.entity.ConditionalEntity;
 import model.entity.MovingEntity;
 import utilities.math.Point2D;
 
@@ -34,11 +36,18 @@ public interface Weapon {
      *  Models a shot projectile, capable of dealing damage to an
      *  entity colliding with it.
      */
-    interface Projectile extends MovingEntity {
+    interface Projectile extends MovingEntity, ConditionalEntity {
+
+        /**
+         * Alerts this projectile that it has hit something.
+         */
+        void hit();
+
         /**
          * Returns the damage this projectile will inflict on impact.
          * @return the damage this projectile will inflict on impact.
          */
         int getDamage();
+
     }
 }

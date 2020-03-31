@@ -28,7 +28,8 @@ public class Time {
     /**
      * Makes the time elapse, effectively increasing the turn counter by one.
      */
-    static void elapse() {
+    //TODO: should be package-private but PMD won't let it
+    public static void elapse() {
        Time.turnCounter++;
     }
 

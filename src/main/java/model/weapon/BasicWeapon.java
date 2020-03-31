@@ -14,7 +14,6 @@ import utilities.math.Vector2DImpl;
  */
 public class BasicWeapon implements Weapon {
 
-    //TODO: statistics still to be decided | when implementing upgrades, it can't be a static final field
     private static final int DEFAULT_RATE_OF_FIRE = 100;
     private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(20, 10, 10);
     private final int rateOfFire;
@@ -43,23 +42,18 @@ public class BasicWeapon implements Weapon {
         return this.rateOfFire;
     }
 
-    //TODO: till upgrades are implemented, projectileTemplate will probably be a static final field
-    /*SETTERS & GETTERS------------------------------------------------
-    public StandardProjectileTemplate getProjectileTemplate() {
-        return projectileTemplate;
-    }
-    -----------------------------------------------------------------*/
-
     /**
      *  Projectiles shot by a BasicWeapon.
      */
     public class StandardProjectile extends MovingEntityImpl implements Weapon.Projectile {
 
         private final int damage;
+        private boolean hasHit;
 
         public StandardProjectile(final Point2D position, final double radiantAngle, final Vector2D speed, final double radius, final int damage) {
             super(position, radius, radiantAngle, speed);
             this.damage = damage;
+            this.hasHit = false;
         }
 
         /**
@@ -72,11 +66,28 @@ public class BasicWeapon implements Weapon {
 
         /**
          * {@inheritDoc}
+         * A StandardProjectile is destroyed when it collides for the first time.
+         */
+        @Override
+        public boolean is() {
+            return !this.hasHit;
+        }
+
+        /**
+         * {@inheritDoc}
+         */
+        public void hit() {
+            this.hasHit = true;
+        }
+
+        /**
+         * {@inheritDoc}
          */
         @Override
         public int getDamage() {
             return this.damage;
         }
+
     }
 
     /**
@@ -94,7 +105,6 @@ public class BasicWeapon implements Weapon {
             this.damage = damage;
         }
 
-        //TODO: when implementing upgrades, setters will be added
         /*SETTERS & GETTERS------------------------------------------------*/
         /**
          * Returns the initial speed of projectiles of this template.
