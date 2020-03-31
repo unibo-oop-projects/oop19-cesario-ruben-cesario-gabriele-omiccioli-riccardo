@@ -29,12 +29,13 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
      * {@inheritDoc}
      */
     @Override
+    //TODO: make the method take a PlayerScore in input
     public void save(final int score, final int levelBeaten, final String name) {
         System.out.println("Creato file");
         //TODO: SISTEMARE
-        this.playerScore.setTotalScore(score);
-        this.playerScore.setLevelBeaten(levelBeaten);
-        this.playerScore.setPlayerName(name);
+        //this.playerScore.setTotalScore(score);
+        //this.playerScore.setLevelBeaten(levelBeaten);
+        //this.playerScore.setPlayerName(name);
         //TODO: SISTEMARE
         if (oneOfBest(playerScore)) {
             this.leaderboard.add(playerScore);

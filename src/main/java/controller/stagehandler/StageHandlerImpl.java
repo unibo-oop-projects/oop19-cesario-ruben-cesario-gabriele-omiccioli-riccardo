@@ -14,6 +14,7 @@ import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
 import model.ship.EnemyShip;
+import model.ship.PlayerShip.PlayerScore;
 import model.ship.basic.BasicSpaceShipFactory;
 import model.stage.Stage;
 import model.stage.StageImpl;
@@ -95,15 +96,17 @@ public class StageHandlerImpl {
         return this.stage.player().isnt();
     }
 
-    /* TODO: think about handling scores | let the player handles its score?
+    /**
+     * Returns the final score achieved by the player of this game.
+     * @return the final score achieved by the player of this game.
+     */
     public PlayerScore getFinalScore() {
         if (isGameOver()) {
-            return this.stage.player().getScore();
+            return this.stage.player().getPlayerScore();
         } else {
             throw new IllegalStateException("Impossible to request a final score if the game hasn't ended yet.");
         }
     }
-    */
 
     /*TURN EXECUTION UTILITIES--------------------------------------------------------------*/
     /**
@@ -135,7 +138,7 @@ public class StageHandlerImpl {
         for (final EnemyShip enemy : this.stage.enemies()) {
             if (enemy.isnt()) {
                 this.despawnedEnemyList.add(enemy);
-                //TODO: this.stage.player().getScore().addScore(enemy.getScorePoints())
+                /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().addScorePoints(enemy.getScorePoints());
             }
         }
         for (final Projectile projectile : this.stage.projectiles()) {
@@ -156,6 +159,7 @@ public class StageHandlerImpl {
         this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
             this.loadNewLevel();
+            /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().incrementLevelBeaten();
         }
     }
     /*--------------------------------------------------------------------------------------*/

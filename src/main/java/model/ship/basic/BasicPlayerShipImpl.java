@@ -25,8 +25,8 @@ class BasicPlayerShipImpl extends BasicSpaceShipImpl implements BasicPlayerShip 
      * {@inheritDoc}
      */
     @Override
-    public void addToScore(final int scorePoints) {
-        this.playerScore.setTotalScore(this.playerScore.getTotalScore() + scorePoints);
+    public PlayerScore getPlayerScore() {
+        return this.playerScore;
     }
 
     //TODO: change PlayerShip to handle better playerscore (playerscore.levelBeaten) | improve PlayerScore to handle better operations with it (?)

@@ -7,16 +7,11 @@ package model.ship;
 public interface PlayerShip extends SpaceShip {
 
     /**
-     * Adds score points to the player's total score. Other factors may 
-     * apply (es.: difficulty factor...).
-     * @param scorePoints : score points to be added
+     * Returns the PlayerScore of this player, alias his name and his progress
+     * made within the game.
+     * @return the PlayerScore of this player.
      */
-    void addToScore(int scorePoints);
-
-    /*CLASS SETTERS & GETTERS------------------------------------------------
-    public PlayerScore getScore();
-    public void setScore(PlayerScore newScore);
-    -------------------------------------------------------------------------*/
+    PlayerScore getPlayerScore();
 
     /**
      * The model of the player score: bounds each score to a name 
@@ -42,6 +37,21 @@ public interface PlayerShip extends SpaceShip {
             this.levelBeaten = levelBeaten;
         }
 
+        /**
+         * Adds the specified score points to the total score points of this score.
+         * @param scorePoints : the specified score points.
+         */
+        public void addScorePoints(final int scorePoints) {
+            this.totalScore += scorePoints;
+        }
+
+        /**
+         * Increments by one the number of level beaten by the owner of this score.
+         */
+        public void incrementLevelBeaten() {
+            this.levelBeaten++;
+        }
+
         /*SETTERS & GETTERS------------------------------------------------*/
         /**
          * Returns the total score points of this score.
@@ -51,14 +61,6 @@ public interface PlayerShip extends SpaceShip {
             return totalScore;
         }
         /**
-         * Sets the total score points of this score to a new value.
-         * @param newTotalScore : the new value of the total score points of this score.
-         */
-        public void setTotalScore(final int newTotalScore) {
-            this.totalScore = newTotalScore;
-        }
-
-        /**
          * Returns the number of level beaten by the owner of this score.
          * @return the number of level beaten by the owner of this score.
          */
@@ -66,26 +68,11 @@ public interface PlayerShip extends SpaceShip {
             return levelBeaten;
         }
         /**
-         * Sets the number of level beaten by the owner of this score to a new value.
-         * @param levelBeaten : the new value of the number of level beaten by the owner of this score.
-         */
-        public void setLevelBeaten(final int levelBeaten) {
-            this.levelBeaten = levelBeaten;
-        }
-
-        /**
          * Returns the name of the owner of this score.
          * @return the name of the owner of this score.
          */
         public String getPlayerName() {
             return playerName;
-        }
-        /**
-         * Sets the name of the owner of this score to a new value.
-         * @param playerName : the new value of the name of the owner of this score.
-         */
-        public void setPlayerName(final String playerName) {
-            this.playerName = playerName;
         }
         /*------------------------------------------------------------------*/
     }
