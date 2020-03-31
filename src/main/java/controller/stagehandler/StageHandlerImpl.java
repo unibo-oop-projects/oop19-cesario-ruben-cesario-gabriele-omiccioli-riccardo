@@ -21,6 +21,7 @@ import model.stage.StageImpl;
 import model.weapon.Weapon.Projectile;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
+import view.View;
 
 /**
  * Controls the stage and every stage-related event.
@@ -52,7 +53,7 @@ public class StageHandlerImpl {
 
     private int currentLevel;
 
-    public StageHandlerImpl(final String playerName, final EntityID modelID) {
+    public StageHandlerImpl(final View view, final String playerName, final EntityID modelID) {
         //TODO: this.view = new ViewImpl(this.stage);
         FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
@@ -69,15 +70,13 @@ public class StageHandlerImpl {
      * movement. After a collision, an entity may despawn. When all the
      * enemies in the stage have been despawned, it loads a new level.
      */
-    public void startGame() {
-        while (!isGameOver()) {
-            this.startTurn();
-            this.moveEntities();
-            this.collisionHandler.checkCollisions();
-            this.analyzeStageChanges();
-            this.terminateTurn();
-            Time.elapse();
-        }
+    public void nextTurn() {
+        this.startTurn();
+        this.moveEntities();
+        this.collisionHandler.checkCollisions();
+        this.analyzeStageChanges();
+        this.terminateTurn();
+        Time.elapse();
     }
 
     /**

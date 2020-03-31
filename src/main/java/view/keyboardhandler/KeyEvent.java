@@ -1,4 +1,4 @@
-package controller;
+package view.keyboardhandler;
 
 import javafx.scene.input.KeyCode;
 

@@ -1,8 +1,8 @@
 package view;
 
-import controller.KeyEvent;
-import controller.KeyEventImpl;
 import controller.stagehandler.playerhandler.PlayerHandler;
+import view.keyboardhandler.KeyEvent;
+import view.keyboardhandler.KeyEventImpl;
 
 public class View {
 
