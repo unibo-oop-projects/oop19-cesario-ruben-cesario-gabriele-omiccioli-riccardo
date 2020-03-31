@@ -3,7 +3,7 @@ package model.stage;
 import java.util.Collection;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
-import model.weapon.Weapon.Projectile;;
+import model.weapon.Weapon.Projectile;
 
 /**
  *  Models the environment where the game will be resolving.

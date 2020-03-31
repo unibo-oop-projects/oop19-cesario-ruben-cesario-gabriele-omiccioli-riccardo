@@ -53,7 +53,7 @@ public class StageHandlerImpl {
     public StageHandlerImpl(final String playerName, final EntityID modelID) {
         //TODO: this.view = new ViewImpl(this.stage);
         FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
-        /*TODO: this.playerHandler = new PlayerHandlerImpl(this.stage.player());*/ this.playerHandler = new PlayerHandlerImpl();
+        this.playerHandler = new PlayerHandlerImpl(this.stage.player());
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
         this.currentLevel = 0;
@@ -74,6 +74,7 @@ public class StageHandlerImpl {
             this.collisionHandler.checkCollisions();
             this.analyzeStageChanges();
             this.terminateTurn();
+            Time.elapse();
         }
     }
 
@@ -148,8 +149,8 @@ public class StageHandlerImpl {
      */
     private void terminateTurn() {
         this.stage.despawnEnemies(this.despawnedEnemyList);
-        //TODO: update(List) -> update(Collection) : this.opponentHandler.update(this.despawnedEnemyList);
-        //TODO: StandardProjectile in stage -> Projectile : this.stage.despawnProjectiles(this.despawnProjectileList);
+        this.opponentHandler.update(this.despawnedEnemyList);
+        this.stage.despawnProjectiles(this.despawnedProjectileList);
         this.despawnedEnemyList.clear();
         this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
@@ -196,8 +197,7 @@ public class StageHandlerImpl {
     }
 
     /**
-     * Moves an entity, correcting its position if it would move outside the playable
-     * stage.
+     * Moves an entity, correcting its position if it would move outside the playable stage.
      * @param entity : the entity to be moved.
      */
     private void moveWithinStage(final MovingEntity entity) {
@@ -207,9 +207,9 @@ public class StageHandlerImpl {
         }
     }
     /**
-     * Corrects an entity position overriding its coordinates with the lower bound in
-     * case of underflow and with the upper bound in case of overflow.
-     * @param entity
+     * Corrects the position of the specified entity overriding its coordinates with 
+     * the lower bound in case of underflow and with the upper bound in case of overflow.
+     * @param entity : the specified entity.
      */
     private void correctPosition(final Entity entity) {
         final Point2DImpl correctedPosition = new Point2DImpl(entity.getPosition().getX(), entity.getPosition().getY());

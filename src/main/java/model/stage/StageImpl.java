@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
-import model.weapon.Weapon.Projectile;;
+import model.weapon.Weapon.Projectile;
 
 /**
  * @see Stage
