@@ -2,6 +2,9 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Map;
+
+import controller.stagehandler.StageHandlerImpl;
+
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
@@ -90,10 +93,13 @@ public final class ArenaUIController {
         component.setImage(cache.get(type).getImage());
         component.setFitWidth(component.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
         component.setFitHeight(component.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
-        component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
-        component.setRotate(entity.getRotation());
-        UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
+        //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
+        //component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
+        component.setX((ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH) - component.getFitWidth() / 2 + background.getStrokeWidth());
+        component.setY((ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT) 
+                - component.getFitHeight() / 2 + background.getStrokeWidth());
+        component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
+        //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
         list.add(component);
     }
 
