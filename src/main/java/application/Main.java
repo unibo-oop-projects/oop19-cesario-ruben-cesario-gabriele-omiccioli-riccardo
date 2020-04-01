@@ -1,5 +1,7 @@
 package application;
 
+import controller.Controller;
+import controller.MainController;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +26,7 @@ public final class Main extends Application {
 
     private static View view;
 
-    //private static Controller controller;
+    private static Controller controller;
 
     private static Scene scene;
 
@@ -94,7 +96,9 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
-        view = new View();
+        controller = new MainController();
+        view = new View(controller);
+        controller.bindToView(view);
 
         //keyEvent = new KeyEventImpl();
         // Keyboard keyPressed event handler
@@ -143,4 +147,10 @@ public final class Main extends Application {
         return stageRef;
     }
 
+    /**
+     * @return controller
+     */
+    public static Controller getController() {
+        return controller;
+    }
 }

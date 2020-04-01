@@ -1,11 +1,15 @@
 package view;
 
 import java.io.IOException;
+
+import application.Main;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import model.entity.EntityID;
 import utilities.ui.UIUtilities;
 
 /**
@@ -63,7 +67,8 @@ public final class MainMenuUIController {
 
     @FXML
     public void startButtonClicked() throws IOException {
-        ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).draw();
+        ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
+        Main.getController().startStageGame(" ", EntityID.SPACESHIP_BASIC); // TODO: player name
     }
 
     @FXML

@@ -1,27 +1,33 @@
 package view;
 
+import controller.Controller;
 import controller.stagehandler.playerhandler.PlayerHandler;
+import model.stage.Stage;
 import view.keyboardhandler.KeyEvent;
 import view.keyboardhandler.KeyEventImpl;
 
 public class View {
 
-    private ArenaUIController controller;
+    private static ArenaUIController arenaController;
+
+    private Controller controller;
 
     private KeyEvent keyEvent;
 
     /**
      * Temporary constructor.
+     * @param controller
      */
-    public View() {
+    public View(final Controller controller) {
         this.keyEvent = new KeyEventImpl();
+        this.controller = controller;
     }
 
     /**
      * @return controller
      */
-    public ArenaUIController getController() {
-        return this.controller;
+    public static ArenaUIController getController() {
+        return arenaController;
     }
 
     /**
@@ -34,8 +40,8 @@ public class View {
     /**
      * @param controller
      */
-    public void setController(final ArenaUIController controller) {
-        this.controller = controller;
+    public static void setArenaController(final ArenaUIController controller) {
+        arenaController = controller;
     }
 
     /**
@@ -43,6 +49,20 @@ public class View {
      */
     public void setPlayerHandler(final PlayerHandler playerHandler) {
         keyEvent = new KeyEventImpl(playerHandler);
+    }
+
+    /**
+     * 
+     */
+    public void refreshArena() {
+        arenaController.refresh();
+    }
+
+    /**
+     * @param stage
+     */
+    public void setStage(final Stage stage) {
+        arenaController.setStage(stage);
     }
 
 }
