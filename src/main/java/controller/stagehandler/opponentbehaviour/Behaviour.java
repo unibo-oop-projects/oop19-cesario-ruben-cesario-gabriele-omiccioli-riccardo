@@ -5,22 +5,22 @@ import model.ship.EnemyShip;
 public interface Behaviour {
 
      /**
-      * Tells the enemy how to act.
+      * Evaluate all enemy's possible actions.
       */
      void evaluateStrategy();
 
      /**
-      * Causes the enemy to shoot at the player.
+      * Evaluate when the enemy must shoot at the player.
       */
      void shoot();
 
      /**
-      * Turns the enemy to the player.
+      * Evaluate when the enemy must turn to the player.
       */
      void turn();
 
      /**
-      * Moves the enemy to follow the player.
+      * Evaluate when the enemy must follow the player.
       */
      void move();
 

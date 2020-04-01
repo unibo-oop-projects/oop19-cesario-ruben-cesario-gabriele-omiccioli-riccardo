@@ -1,5 +1,6 @@
 package controller.stagehandler.opponentbehaviour;
 
+import controller.stagehandler.Time;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
@@ -9,6 +10,8 @@ import utilities.math.Vector2DImpl;
 public class BasicOpponentIAImpl implements Behaviour {
 
    private BasicEnemyShip enemy;
+   private Time turnToFire;
+   private int shots;
    private Vector2D target;
    private PlayerShip player;
    private static final double TRIGGER_DISTANCE = 30.0D;
@@ -16,6 +19,8 @@ public class BasicOpponentIAImpl implements Behaviour {
 
    public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
+       this.turnToFire = new Time();
+       this.shots = 0;
        this.target = new Vector2DImpl();
    }
 
@@ -69,7 +74,12 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void shoot() {
-      this.enemy.getWeapons().forEach(weapon -> weapon.shoot(this.enemy.getSpeed().components(), this.enemy.getRotation()));
+      this.enemy.getWeapons().forEach(weapon -> {
+          if (this.turnToFire.getElapsedTime() > weapon.getRateOfFire() && this.turnToFire.getElapsedTime() / weapon.getRateOfFire() > this.shots) {
+              weapon.shoot(this.enemy.getSpeed().components(), this.enemy.getRotation());
+              this.shots++;
+          }
+      });
     }
 
     /**
