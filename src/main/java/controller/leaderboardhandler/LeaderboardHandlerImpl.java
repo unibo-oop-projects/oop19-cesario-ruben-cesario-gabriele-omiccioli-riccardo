@@ -15,34 +15,21 @@ import model.ship.PlayerShip.PlayerScore;
 
 public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler {
 
-    private static final int SIZE = 10;
     private static final long serialVersionUID = -2523894108677105048L;
-    private List<PlayerScore> leaderboard;
-    private final PlayerScore playerScore; 
-
-    public LeaderboardHandlerImpl() {
-        this.playerScore = new PlayerScore();
-        this.leaderboard = new ArrayList<>();
-    }
+    private static final int SIZE = 10;
 
     /**
      * {@inheritDoc}
      */
     @Override
-    //TODO: make the method take a PlayerScore in input
-    public void save(final int score, final int levelBeaten, final String name) {
-        System.out.println("Creato file");
-        //TODO: SISTEMARE
-        //this.playerScore.setTotalScore(score);
-        //this.playerScore.setLevelBeaten(levelBeaten);
-        //this.playerScore.setPlayerName(name);
-        //TODO: SISTEMARE
-        if (oneOfBest(playerScore)) {
-            this.leaderboard.add(playerScore);
-            sort();
+    public void save(final PlayerScore score) {
+        final List<PlayerScore> leaderboard = getLeaderboard();
+        if (oneOfBest(leaderboard, score)) {
+            leaderboard.add(score);
+            sort(leaderboard);
             try {
-                 ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"));
-                 for (PlayerScore leaderboardScore : this.leaderboard) {
+                 final ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"));
+                 for (final PlayerScore leaderboardScore : leaderboard) {
                      writer.writeObject(leaderboardScore);
                  }
                  writer.close();
@@ -54,28 +41,28 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	
 	/**
 	 * Sort the elements of the leaderboard by score in descending order, eventually removing excess element.
+	 * @param leaderboard
 	 */
-	private void sort() {
-	    System.out.println("Ordinato Lista");
-		Collections.sort(this.leaderboard, new Comparator<PlayerScore>() {
+	private void sort(final List<PlayerScore> leaderboard) {
+		Collections.sort(leaderboard, new Comparator<PlayerScore>() {
 			@Override
 			public int compare(final PlayerScore p1, final PlayerScore p2) {
 				return p2.getTotalScore() - p1.getTotalScore();
 			}
 		});
-		if (this.leaderboard.size() > SIZE) {
-            this.leaderboard.remove(this.leaderboard.size() - 1);
+		if (leaderboard.size() > SIZE) {
+            leaderboard.remove(leaderboard.size() - 1);
         }
 	}
 
 	/**
 	 * Check if the player's score is higher than one of the leaderboard.
+	 * @param leaderboard
 	 * @param score
 	 * @return true if the player's score is higher than one of the leaderboard.
 	 */
-	private boolean oneOfBest(final PlayerScore score) {
-	    System.out.println("Comparato Punteggi");
-		return this.leaderboard.stream()
+	private boolean oneOfBest(final List<PlayerScore> leaderboard, final PlayerScore score) {
+		return leaderboard.stream()
 							   .filter(leaderboardScore -> leaderboardScore.getTotalScore() >= score.getTotalScore())
 							   .count() < SIZE;
 	}
@@ -85,19 +72,20 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	 */
 	@Override
 	public List<PlayerScore> getLeaderboard() {
-	    System.out.println("Letto da file");
+	    final List<PlayerScore> leaderboard = new ArrayList<>();
 	    try {
-	         ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src\\main\\data\\leaderboard.ser"));
-	         //TODO: SI PUO' FARE MEGLIO?
+	         final ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src\\main\\data\\leaderboard.ser"));
              while (reader.read() != -1) {
-                 this.leaderboard.add((PlayerScore) reader.readObject());
+                 leaderboard.add((PlayerScore) reader.readObject());
              }
              reader.close();
 		} catch (ClassNotFoundException e) {
 		    e.printStackTrace();
+		    return Collections.emptyList();
         } catch (IOException i) {
 		    i.printStackTrace();
+		    return Collections.emptyList();
 		}
-		return this.leaderboard;
+		return leaderboard;
 	}
 }

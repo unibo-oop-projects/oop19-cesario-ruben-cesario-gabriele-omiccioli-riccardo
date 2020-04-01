@@ -10,7 +10,7 @@ import utilities.math.Vector2DImpl;
 public class BasicOpponentIAImpl implements Behaviour {
 
    private BasicEnemyShip enemy;
-   private Time turnToFire;
+   private Time turnToFire; //sostituire con mappa <Time,Weapon>
    private int shots;
    private Vector2D target;
    private PlayerShip player;
@@ -75,9 +75,9 @@ public class BasicOpponentIAImpl implements Behaviour {
     @Override
     public void shoot() {
       this.enemy.getWeapons().forEach(weapon -> {
-          if (this.turnToFire.getElapsedTime() > weapon.getRateOfFire() && this.turnToFire.getElapsedTime() / weapon.getRateOfFire() > this.shots) {
+          if (this.turnToFire.getElapsedTime() > weapon.getRateOfFire()) {
               weapon.shoot(this.enemy.getSpeed().components(), this.enemy.getRotation());
-              this.shots++;
+              this.turnToFire = new Time();
           }
       });
     }
