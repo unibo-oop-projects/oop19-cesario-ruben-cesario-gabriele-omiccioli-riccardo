@@ -1,6 +1,5 @@
 package controller;
 
-import controller.leaderboardhandler.LeaderboardHandler;
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import controller.stagehandler.StageHandlerImpl;
 import model.entity.EntityID;
@@ -32,12 +31,11 @@ public class MainController implements Controller {
     public void startStageGame(final String playerName, final EntityID modelID) {
         this.checkInizialization();
         StageHandlerImpl stageHandler = new StageHandlerImpl(this.boundView, playerName, modelID);
-        LeaderboardHandler leaderboardHandler = new LeaderboardHandlerImpl();
         stageHandler = new StageHandlerImpl(this.boundView, playerName, modelID);
         while (!stageHandler.isGameOver()) {
             stageHandler.nextTurn();
         }
-        //TODO: this.leaderboardHandler.save(this.stageHandler.getFinalScore());
+        new LeaderboardHandlerImpl().save(stageHandler.getFinalScore());
     }
 
     /**

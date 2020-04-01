@@ -41,7 +41,7 @@ public class StageHandlerImpl {
 
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
 
-    //TODO: private final View view;
+    private final View view;
 
     private final PlayerHandler playerHandler;
     private final OpponentHandler opponentHandler;
@@ -54,8 +54,9 @@ public class StageHandlerImpl {
     private int currentLevel;
 
     public StageHandlerImpl(final View view, final String playerName, final EntityID modelID) {
-        //TODO: this.view = new ViewImpl(this.stage);
-        FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName);
+        this.view = view;
+        view.setStage(this.stage);
+        this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
@@ -113,7 +114,7 @@ public class StageHandlerImpl {
      * and their strategies and executing the queued player's actions.
      */
     private void startTurn() {
-        //TODO: View.redraw();
+        view.refreshArena();
         this.opponentHandler.invoke();
         this.playerHandler.computeAction();
     }
@@ -175,7 +176,7 @@ public class StageHandlerImpl {
                 enemyPosition = new Point2DImpl(randomGenerator.nextDouble() * STAGE_WIDTH,
                                                 randomGenerator.nextDouble() * STAGE_HEIGHT);
             } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
-            FACTORY.buildEnemyShip(EntityID.SPACESHIP_BASIC, enemyPosition);
+            this.stage.spawnEnemy(FACTORY.buildEnemyShip(EntityID.SPACESHIP_BASIC, enemyPosition));
         }
         this.opponentHandler.reset();
         this.currentLevel++;
