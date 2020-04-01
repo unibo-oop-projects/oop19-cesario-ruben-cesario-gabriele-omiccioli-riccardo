@@ -31,7 +31,6 @@ public class LeaderboardUIController implements Initializable {
     // X and Y positions of the background image in percentage relative to the stage.
     private static final double BACKGROUND_X = 50;
     private static final double BACKGROUND_Y = 50;
-    private final LeaderboardHandlerImpl leaderboardHandler;
     @FXML private Pane panel;
     @FXML private Rectangle background;
     @FXML private ImageView backgroundImage;
@@ -40,9 +39,6 @@ public class LeaderboardUIController implements Initializable {
     @FXML private TableColumn<PlayerScore, Number> playerScore;
     @FXML private TableColumn<PlayerScore, Number> levelBeaten;
 
-    public LeaderboardUIController() {
-        this.leaderboardHandler = new LeaderboardHandlerImpl();
-    }
     /**
      * Initialize a controller after its root element has been completely processed.
      */
@@ -59,19 +55,8 @@ public class LeaderboardUIController implements Initializable {
      * @return an observable list containing all saved scores
      */
     private ObservableList<PlayerScore> getItems() {
-        ObservableList<PlayerScore> items = FXCollections.observableArrayList();
-        //this.leaderboardHandler.getLeaderboard().forEach(e -> items.add(e));
-        //TODO remove
-        items.add(new PlayerScore("Marco", 1500, 3));
-        items.add(new PlayerScore("Luigi", 100, 1));
-        items.add(new PlayerScore("Franco", 13000, 20));
-        items.add(new PlayerScore("Giovanna", 4000, 5));
-        items.add(new PlayerScore("Francesco", 500, 2));
-        items.add(new PlayerScore("Riccardo", 3000, 4));
-        items.add(new PlayerScore("Giovanna", 2500, 4));
-        items.add(new PlayerScore("Ashley", 200, 1));
-        items.add(new PlayerScore("Luna", 10, 1));
-        items.add(new PlayerScore("Perdente", 5, 0));
+        final ObservableList<PlayerScore> items = FXCollections.observableArrayList();
+        new LeaderboardHandlerImpl().getLeaderboard().forEach(e -> items.add(e));
         return items;
     }
 
@@ -83,8 +68,8 @@ public class LeaderboardUIController implements Initializable {
         UIUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor()));
-        StringBuilder textSizeProperty = new StringBuilder();
-        textSizeProperty.append("-fx-font-size: ").append(LEADERBOARD_TABLE_TEXT_SIZE * ScreenUtilities.getCurrentScaleFactor()).append(";");
+        final StringBuilder textSizeProperty = new StringBuilder();
+        textSizeProperty.append("-fx-font-size: ").append(LEADERBOARD_TABLE_TEXT_SIZE * ScreenUtilities.getCurrentScaleFactor()).append(';');
         this.leaderboard.getColumns().forEach(column -> column.setStyle(textSizeProperty.toString()));
         UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
         UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
