@@ -11,7 +11,7 @@ import model.stage.Stage;
 
 public class OpponentHandlerImpl implements OpponentHandler {
 
-    private List<Behaviour> aiList;
+    private final List<Behaviour> aiList;
     //this is a pointer to the stage
     private static Stage stage;
 
@@ -33,7 +33,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
      */
     @Override
     public void reset() {
-        for (EnemyShip enemy : stage.enemies()) {
+        for (final EnemyShip enemy : stage.enemies()) {
             switch (enemy.getID()) {
             case SPACESHIP_BASIC:
                 this.aiList.add(new BasicOpponentIAImpl((BasicEnemyShip) enemy));

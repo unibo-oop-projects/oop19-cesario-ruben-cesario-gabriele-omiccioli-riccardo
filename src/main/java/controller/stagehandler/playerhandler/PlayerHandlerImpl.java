@@ -10,7 +10,7 @@ import model.ship.basic.BasicPlayerShip;
 
 public class PlayerHandlerImpl implements PlayerHandler {
 
-    private Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
+    private final Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
     private BasicPlayerShip player;
 
     public PlayerHandlerImpl(final PlayerShip player) {
