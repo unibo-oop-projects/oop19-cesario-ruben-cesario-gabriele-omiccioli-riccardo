@@ -43,6 +43,11 @@ public final class ArenaUIController {
         return this.stageRef;
     }
 
+    public void initialize() {
+        view.View.setArenaController(this);
+        draw();
+    }
+
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
@@ -54,26 +59,6 @@ public final class ArenaUIController {
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/enemy_projectile.png"));
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("resources/images/objects/bonus.png"));
-
-        final ImageView reference = new ImageView();
-        reference.setImage(cache.get("reference").getImage());
-        reference.setFitWidth(reference.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        reference.setFitHeight(reference.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        reference.setX(reference.getFitWidth() / 2 + background.getStrokeWidth());
-        reference.setY(reference.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(reference, 0, 0);
-        list.add(reference);
-
-        final ImageView playerShip = new ImageView();
-        playerShip.setImage(cache.get("playerShip").getImage());
-        playerShip.setFitWidth(playerShip.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
-        playerShip.setFitHeight(playerShip.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        playerShip.setX(playerShip.getFitWidth() / 2 + background.getStrokeWidth());
-        playerShip.setY(playerShip.getFitHeight() / 2 + background.getStrokeWidth());
-        UIUtilities.reposition(playerShip, 0, 0);
-        list.add(playerShip);
-
-        list.forEach((component) -> panel.getChildren().add(component));
     }
 
     /**
