@@ -62,15 +62,14 @@ public class PlayerHandlerImpl implements PlayerHandler {
     }
 
     /**
-     * Add the score passed to the actual player score.
-     * @param scorePoint
+     * {@inheritDoc}
      */
     public void addScore(final int scorePoint) {
         this.player.getPlayerScore().addScorePoints(scorePoint);
     }
 
     /**
-     *  Increment levels beaten by the player. 
+     * {@inheritDoc}
      */
     public void beatLevel() {
         this.player.getPlayerScore().incrementLevelBeaten();

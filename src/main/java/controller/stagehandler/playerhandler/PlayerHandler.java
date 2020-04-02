@@ -21,6 +21,17 @@ public interface PlayerHandler {
     void computeAction();
 
     /**
+     * Add the score passed to the actual player score.
+     * @param scorePoint
+     */
+    void addScore(int scorePoint);
+
+    /**
+     *  Increment levels beaten by the player. 
+     */
+    void beatLevel();
+
+    /**
      * Identifies all the given input by the user.
      */
     enum PlayerAction {
