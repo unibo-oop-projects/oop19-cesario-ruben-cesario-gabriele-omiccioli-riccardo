@@ -40,7 +40,7 @@ public class MainController implements Controller {
      * {@inheritDoc}
      */
     @Override
-    public synchronized void pauseGame() {
+    public void pauseGame() {
         this.stageAgent.pauseGame();
     }
 
@@ -48,9 +48,9 @@ public class MainController implements Controller {
      * {@inheritDoc}
      */
     @Override
-    public synchronized void resumeGame() {
+    public void resumeGame() {
         this.stageAgent.resumeGame();
-        this.resumeSignal.notify();
+        this.resumeSignal.notifyAll();
     }
 
     /**
@@ -64,7 +64,7 @@ public class MainController implements Controller {
 
     private class StageAgent extends Thread {
 
-        private StageHandlerImpl stageHandler;
+        private final StageHandlerImpl stageHandler;
         private volatile boolean isPaused;
 
         StageAgent(final View view, final String playerName, final EntityID modelID) {

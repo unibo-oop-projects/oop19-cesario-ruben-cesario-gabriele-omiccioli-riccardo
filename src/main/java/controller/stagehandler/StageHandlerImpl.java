@@ -59,6 +59,7 @@ public class StageHandlerImpl {
         this.view.setStage(this.stage);
         this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
+        this.view.setPlayerHandler(this.playerHandler);
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
         this.currentLevel = 0;

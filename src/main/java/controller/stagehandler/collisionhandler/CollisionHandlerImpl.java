@@ -95,7 +95,7 @@ public class CollisionHandlerImpl implements CollisionHandler {
         if (areColliding(e1, e2)) {
             final Vector2DImpl distanceVector = new Vector2DImpl(e1.getPosition(), e2.getPosition());
             final double collisionDistance = minDistance(e1, e2) - e1.getPosition().distance(e2.getPosition());
-            e1.resetPosition(distanceVector.multiplyByScalar(-collisionDistance / distanceVector.module()).components());
+            e1.resetPosition(e1.getPosition().translate(distanceVector.multiplyByScalar(-collisionDistance / distanceVector.module()).components()));
         }
     }
 

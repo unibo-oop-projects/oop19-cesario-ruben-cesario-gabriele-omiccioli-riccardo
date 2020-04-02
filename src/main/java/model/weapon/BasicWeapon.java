@@ -76,6 +76,7 @@ public class BasicWeapon implements Weapon {
         /**
          * {@inheritDoc}
          */
+        @Override
         public void hit() {
             this.hasHit = true;
         }
