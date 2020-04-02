@@ -1,4 +1,4 @@
-package model.stage;
+package model;
 
 import java.util.Collection;
 import model.ship.EnemyShip;

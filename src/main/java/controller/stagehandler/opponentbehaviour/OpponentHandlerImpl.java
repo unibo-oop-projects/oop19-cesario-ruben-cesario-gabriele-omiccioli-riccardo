@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import model.Stage;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
-import model.stage.Stage;
 
 public class OpponentHandlerImpl implements OpponentHandler {
 

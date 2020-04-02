@@ -11,8 +11,8 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import model.Stage;
 import model.entity.MovingEntity;
-import model.stage.Stage;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 

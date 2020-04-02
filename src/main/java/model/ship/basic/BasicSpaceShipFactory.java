@@ -71,14 +71,14 @@ public class BasicSpaceShipFactory {
                 ).stream().map((enemyModel) -> Map.entry(enemyModel.getModelID(), enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getKey(), (entry) -> entry.getValue()))
         );
-        if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
+        if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS))) {
             throw new IllegalInitializationException("BasicSpaceShipFactory.initializeData: the enemy-model table doesn't have a key for each possible BasicSpaceShip ID.");
         }
 
         PLAYERMODEL_TABLE.putAll(
                 Set.<BasicSpaceShipTemplate>of(
 
-                        /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, radius, drag, weapons)*/
+                        /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
                         new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 3, Math.PI / 180, 10, 0.1, List.of(new BasicWeapon()))
 
                         /*---------------------------------------------------------------------------*/
@@ -86,7 +86,7 @@ public class BasicSpaceShipFactory {
                 ).stream().map((playerModel) -> Map.entry(playerModel.getModelID(), playerModel))
                 .collect(Collectors.toMap((entry) -> entry.getKey(), (entry) -> entry.getValue()))
         );
-        if (!PLAYERMODEL_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
+        if (!PLAYERMODEL_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS_BASIC))) {
             throw new IllegalInitializationException("BasicSpaceShipFactory.initializaData: the player-model table doesn't have a key for each possible BasicSpaceShip ID.");
         }
     }

@@ -83,6 +83,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
     @Override
     public void decelerateByDrag() {
         this.decelerate(this.getSpeed().multiplyByScalar(1 - this.getDrag()));
+        this.capSpeed();
     }
 
     /**

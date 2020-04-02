@@ -57,7 +57,7 @@ public class Pair<X, Y> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        //TODO: remove this warning
+        @SuppressWarnings("unchecked")
         final Pair<X, Y> other = (Pair<X, Y>) obj;
         if (first == null) {
             if (other.first != null) {

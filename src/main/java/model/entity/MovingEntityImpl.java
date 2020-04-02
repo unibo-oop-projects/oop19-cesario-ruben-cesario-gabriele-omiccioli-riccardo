@@ -51,7 +51,7 @@ public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity
      */
     @Override
     public void accelerate(final Vector2D acceleration) {
-        speed.add(acceleration);
+        this.speed = speed.add(acceleration);
     }
 
     /*EQUALS & TOSTRING------------------------------------------------*/

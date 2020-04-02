@@ -10,14 +10,14 @@ import controller.stagehandler.opponentbehaviour.OpponentHandler;
 import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import controller.stagehandler.playerhandler.PlayerHandlerImpl;
+import model.Stage;
+import model.StageImpl;
 import model.entity.Entity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip.PlayerScore;
 import model.ship.basic.BasicSpaceShipFactory;
-import model.stage.Stage;
-import model.stage.StageImpl;
 import model.weapon.Weapon.Projectile;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
@@ -55,13 +55,14 @@ public class StageHandlerImpl {
 
     public StageHandlerImpl(final View view, final String playerName, final EntityID modelID) {
         this.view = view;
-        view.setStage(this.stage);
+        this.view.setStage(this.stage);
         this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
         this.currentLevel = 0;
         this.loadNewLevel();
+        this.view.refreshArena();
     }
 
     /**
@@ -114,7 +115,6 @@ public class StageHandlerImpl {
      * and their strategies and executing the queued player's actions.
      */
     private void startTurn() {
-        view.refreshArena();
         this.opponentHandler.invoke();
         this.playerHandler.computeAction();
     }
@@ -123,8 +123,10 @@ public class StageHandlerImpl {
      */
     private void moveEntities() {
         moveWithinStage(this.stage.player());
+        this.stage.player().decelerateByDrag();
         for (final EnemyShip enemy : this.stage.enemies()) {
             moveWithinStage(enemy);
+            enemy.decelerateByDrag();
         }
         for (final Projectile projectile : this.stage.projectiles()) {
             projectile.move();
@@ -161,6 +163,7 @@ public class StageHandlerImpl {
             this.loadNewLevel();
             /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().incrementLevelBeaten();
         }
+        this.view.refreshArena();
     }
     /*--------------------------------------------------------------------------------------*/
 

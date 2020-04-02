@@ -1,5 +1,6 @@
 package model.entity;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -64,14 +65,32 @@ public enum EntityID {
         PROJECTILES;
 
         /** The set of EntityIDs that refer to a spaceship. */
-        public static final Set<EntityID> SPACESHIP_IDS = new HashSet<>();
+        private static final Set<EntityID> SPACESHIP_IDS = new HashSet<>();
         /** The set of EntityIDs that refer to a BasicSpaceShip. */
-        public static final Set<EntityID> SPACESHIP_BASIC_IDS = new HashSet<>();
+        private static final Set<EntityID> SPACESHIP_BASIC_IDS = new HashSet<>();
         /** The set of EntityIDs that refer to a projectile. */
-        public static final Set<EntityID> PROJECTILE_IDS = new HashSet<>();
+        private static final Set<EntityID> PROJECTILE_IDS = new HashSet<>();
 
         static {
             initializeData();
+        }
+
+        /**
+         * Returns an unmodifiable set of the EntityIDs belonging to the specified category.
+         * @param category : the specified category.
+         * @return an unmodifiable set of the EntityIDs belonging to the specified category.
+         */
+        public static Set<EntityID> getEntityIDs(final EntityIDCategory category) {
+            switch (category) {
+            case SPACESHIPS:
+                return Collections.unmodifiableSet(SPACESHIP_IDS);
+            case SPACESHIPS_BASIC:
+                return Collections.unmodifiableSet(SPACESHIP_BASIC_IDS);
+            case PROJECTILES:
+                return Collections.unmodifiableSet(PROJECTILE_IDS);
+            default:
+                throw new NotImplementedException("The category [" + category + "] isn't yet considered in this method.");
+            } 
         }
 
         /**
@@ -81,13 +100,13 @@ public enum EntityID {
             SPACESHIP_BASIC_IDS.addAll(Set.of(
                     SPACESHIP_BASIC
             ));
-            SPACESHIP_BASIC_IDS.addAll(
+            SPACESHIP_IDS.addAll(
                     SPACESHIP_BASIC_IDS
             );
-
             PROJECTILE_IDS.addAll(Set.of(
                     PROJECTILE_STANDARD
             ));
         }
+
     }
 }

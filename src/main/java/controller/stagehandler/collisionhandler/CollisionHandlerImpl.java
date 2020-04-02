@@ -8,12 +8,12 @@ import java.util.Set;
 import controller.stagehandler.collisionhandler.collider.BasicSpaceShipCollider;
 import controller.stagehandler.collisionhandler.collider.Collider;
 import controller.stagehandler.collisionhandler.collider.StandardProjectileCollider;
+import model.Stage;
 import model.entity.CollidableEntity;
 import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.weapon.Weapon.Projectile;
-import model.stage.Stage;
 import utilities.Pair;
 import utilities.exception.IllegalInitializationException;
 import utilities.math.Vector2DImpl;
@@ -118,10 +118,10 @@ public class CollisionHandlerImpl implements CollisionHandler {
                     Map.entry(EntityID.SPACESHIP_BASIC, new BasicSpaceShipCollider()),
                     Map.entry(EntityID.PROJECTILE_STANDARD, new StandardProjectileCollider())
         ));
-        if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.SPACESHIP_BASIC_IDS)) {
+        if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS))) {
             throw new IllegalInitializationException("CollisionHandlerImpl.initializeData: the collider table doesn't have a key for each possible spaceship.");
         }
-        if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.PROJECTILE_IDS)) {
+        if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.PROJECTILES))) {
             throw new IllegalInitializationException("CollisionHandlerImpl.initializeData: the collider table doesn't have a key for each possible projectile.");
         }
     }

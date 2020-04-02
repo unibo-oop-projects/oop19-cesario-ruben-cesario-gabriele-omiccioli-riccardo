@@ -2,7 +2,7 @@ package view;
 
 import controller.Controller;
 import controller.stagehandler.playerhandler.PlayerHandler;
-import model.stage.Stage;
+import model.Stage;
 import view.keyboardhandler.KeyEvent;
 import view.keyboardhandler.KeyEventImpl;
 

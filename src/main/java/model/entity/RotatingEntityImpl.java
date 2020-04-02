@@ -41,7 +41,7 @@ public class RotatingEntityImpl extends CollidableEntityImpl implements Rotating
      */
     @Override
     public void rotateAnticlockwise(final double angle) {
-        this.radiantAngle += angle;
+        this.radiantAngle = (this.radiantAngle + angle) % (2 * Math.PI);
     }
 
     /*EQUALS & TOSTRING------------------------------------------------*/
