@@ -64,7 +64,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicEnemyShipTemplate>of(
 
                         /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
-                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 3, Math.PI / 18, 10, 0.1, List.of(new BasicWeapon()), 100)
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 3, Math.PI / 18, 1, 0.1, List.of(new BasicWeapon()), 100)
 
                         /*------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -79,7 +79,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 3, Math.PI / 180, 10, 0.1, List.of(new BasicWeapon()))
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 100, 10, 3, Math.PI / 180, 1, 0.1, List.of(new BasicWeapon()))
 
                         /*---------------------------------------------------------------------------*/
 

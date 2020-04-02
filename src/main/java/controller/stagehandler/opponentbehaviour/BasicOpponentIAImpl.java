@@ -18,15 +18,14 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Map<Weapon, Time> turnToFire = new HashMap<>(); 
    private Vector2D target;
    private PlayerShip player;
-   private static final double TRIGGER_DISTANCE = 30.0D;
-   private static final double FIELD_OF_VIEW = 10.0D;
+   private static final double TRIGGER_DISTANCE = 18.0D;
+   private static final double FIELD_OF_VIEW = Math.PI / 10;
 
    public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
        this.turnToFire.putAll(this.enemy.getWeapons().stream()
                .map(value -> Map.<Weapon, Time>entry(value, new Time()))
                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
-       this.target = new Vector2DImpl();
    }
 
    /**
@@ -35,7 +34,7 @@ public class BasicOpponentIAImpl implements Behaviour {
    @Override
    public void evaluateStrategy() {
        this.player = OpponentHandlerImpl.getPlayer();
-       this.target = new Vector2DImpl(this.player.getPosition(), this.enemy.getPosition());
+       this.target = new Vector2DImpl(this.enemy.getPosition(), this.player.getPosition());
        if (isNearThePlayer()) {
            if (canSeeThePlayer()) {
                shoot();
@@ -55,7 +54,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void turn() {
-        if (Math.abs(this.target.angleOfThisVector()) < Math.abs(this.enemy.getRotation() + 180)) {
+        if (Math.toRadians(this.target.angleOfThisVector() - enemy.getRotation()) % (Math.PI * 2) > (Math.PI)) {
           enemy.rotateClockwise(enemy.getMaxAngularSpeed());
         } else {
           enemy.rotateAnticlockwise(enemy.getMaxAngularSpeed());
@@ -68,9 +67,9 @@ public class BasicOpponentIAImpl implements Behaviour {
     @Override
     public void move() {
         if (isNearThePlayer()) {
-            this.enemy.decelerate(this.target.multiplyByScalar(enemy.getMaxAcceleration() / this.target.module()));
+            this.enemy.decelerate(this.target.multiplyByScalar(1 / this.target.module()).multiplyByScalar(enemy.getMaxAcceleration()));
         } else {
-            this.enemy.accelerate(this.target.multiplyByScalar(enemy.getMaxAcceleration() / this.target.module()));
+            this.enemy.accelerate(this.target.multiplyByScalar(1 / this.target.module()).multiplyByScalar(enemy.getMaxAcceleration()));
         }
     }
 
@@ -96,11 +95,11 @@ public class BasicOpponentIAImpl implements Behaviour {
     }
 
     private boolean canSeeThePlayer() {
-        return Math.abs(this.enemy.getSpeed().angle(this.target)) == FIELD_OF_VIEW;
+        return (Math.abs(Math.toRadians(this.target.angleOfThisVector()) - enemy.getRotation())) % (Math.PI * 2) <= FIELD_OF_VIEW;
     }
 
     private boolean isNearThePlayer() {
-        return this.enemy.getPosition().distance(this.player.getPosition()) == TRIGGER_DISTANCE;
+        return this.enemy.getPosition().distance(this.player.getPosition()) <= TRIGGER_DISTANCE;
     }
 
 }

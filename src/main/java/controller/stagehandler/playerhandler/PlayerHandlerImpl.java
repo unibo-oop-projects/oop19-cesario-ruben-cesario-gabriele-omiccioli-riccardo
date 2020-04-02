@@ -11,7 +11,7 @@ import model.ship.basic.BasicPlayerShip;
 public class PlayerHandlerImpl implements PlayerHandler {
 
     private final Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);
-    private BasicPlayerShip player;
+    private final BasicPlayerShip player;
 
     public PlayerHandlerImpl(final PlayerShip player) {
         this.player = (BasicPlayerShip) player;
@@ -61,6 +61,20 @@ public class PlayerHandlerImpl implements PlayerHandler {
         });
     }
 
+    /**
+     * Add the score passed to the actual player score.
+     * @param scorePoint
+     */
+    public void addScore(final int scorePoint) {
+        this.player.getPlayerScore().addScorePoints(scorePoint);
+    }
+
+    /**
+     *  Increment levels beaten by the player. 
+     */
+    public void beatLevel() {
+        this.player.getPlayerScore().incrementLevelBeaten();
+    }
 
     private void shoot() {
         this.player.getWeapons().forEach(weapon -> weapon.shoot(this.player.getSpeed().components(), this.player.getRotation()));
@@ -81,4 +95,5 @@ public class PlayerHandlerImpl implements PlayerHandler {
     private void moveUp() {
         this.player.accelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
     }
+
 }
