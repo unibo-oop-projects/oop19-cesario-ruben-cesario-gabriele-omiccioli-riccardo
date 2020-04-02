@@ -22,4 +22,13 @@ public interface Controller {
      */
     void startStageGame(String playerName, EntityID modelID);
 
+    /**
+     * Pauses the game.
+     */
+    void pauseGame();
+
+    /**
+     * Resumes the game.
+     */
+    void resumeGame();
 }

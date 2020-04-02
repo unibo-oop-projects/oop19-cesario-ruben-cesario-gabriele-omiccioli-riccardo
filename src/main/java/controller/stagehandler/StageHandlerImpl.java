@@ -10,6 +10,7 @@ import controller.stagehandler.opponentbehaviour.OpponentHandler;
 import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import controller.stagehandler.playerhandler.PlayerHandlerImpl;
+import javafx.application.Platform;
 import model.Stage;
 import model.StageImpl;
 import model.entity.Entity;
@@ -29,13 +30,13 @@ import view.View;
 public class StageHandlerImpl {
 
     /** The width of the playable stage within the StageHandler. */
-    public static final double STAGE_WIDTH = 16;
+    public static final double STAGE_WIDTH = 160;
     /** The height of the playable stage within the StageHandler. */
-    public static final double STAGE_HEIGHT = 9;
+    public static final double STAGE_HEIGHT = 90;
     /** The center of the playable stage within the StageHandler. */
     public static final Point2DImpl STAGE_CENTER = new Point2DImpl(STAGE_WIDTH / 2, STAGE_HEIGHT / 2);
 
-    private static final int MIN_ENEMYQUANTITY = 3;
+    private static final int MIN_ENEMYQUANTITY = 1;
     private static final int MAX_ENEMYQUANTITY = 6;
     private static final double MIN_SPAWNING_DISTANCE = Math.min(STAGE_WIDTH, STAGE_HEIGHT) / 4;
 
@@ -62,7 +63,7 @@ public class StageHandlerImpl {
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
         this.currentLevel = 0;
         this.loadNewLevel();
-        this.view.refreshArena();
+        Platform.runLater(() -> this.view.refreshArena());
     }
 
     /**
@@ -79,6 +80,9 @@ public class StageHandlerImpl {
         this.analyzeStageChanges();
         this.terminateTurn();
         Time.elapse();
+        /*TODO: DEBUG*/ System.out.println("Player: " + ((model.entity.MovingEntityImpl) this.stage.player()));
+        /*TODO: DEBUG*/ System.out.println("Enemy: " + ((this.stage.enemies())));
+        /*TODO: DEBUG*/ System.out.println();
     }
 
     /**
@@ -163,7 +167,7 @@ public class StageHandlerImpl {
             this.loadNewLevel();
             /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().incrementLevelBeaten();
         }
-        this.view.refreshArena();
+        Platform.runLater(() -> this.view.refreshArena());
     }
     /*--------------------------------------------------------------------------------------*/
 

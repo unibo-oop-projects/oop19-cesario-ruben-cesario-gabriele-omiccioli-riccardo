@@ -47,9 +47,9 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void rotateAnticlockwise(final double angle) {
-        if (angle > this.getMaxAngularSpeed()) {
+        /*TODO: if (angle > this.getMaxAngularSpeed()) {
             throw new IllegalArgumentException("The ship [" + this.getID() + "] cannot rotate this fast.");
-        }
+        }*/
         super.rotateAnticlockwise(angle);
     }
 
@@ -59,9 +59,9 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void accelerate(final Vector2D acceleration) {
-        if (acceleration.module() > this.getMaxAcceleration()) {
+        /*TODO: if (acceleration.module() > this.getMaxAcceleration()) {
             throw new IllegalArgumentException("The ship [" + this.getID() + "] cannot accelerate this fast.");
-        }
+        }*/
         super.accelerate(acceleration);
         this.capSpeed();
     }

@@ -5,6 +5,9 @@ package controller.stagehandler;
  */
 public class Time {
 
+    private static final int MAX_FPS = 1;
+    /** The time between one frame and the next one. */
+    public static final long TIME_FRAME = java.time.Duration.ofSeconds(1 / MAX_FPS).toMillis();
     private static int turnCounter;
     private final int turn;
 

@@ -64,14 +64,14 @@ public class BasicSpaceShipFactory {
                 Set.<BasicEnemyShipTemplate>of(
 
                         /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
-                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 3, Math.PI / 360, 10, 0.1, List.of(new BasicWeapon()), 100)
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 30, 10, 3, Math.PI / 18, 10, 0.1, List.of(new BasicWeapon()), 100)
 
                         /*------------------------------------------------------------------------------------------------------------------------------*/
 
                 ).stream().map((enemyModel) -> Map.entry(enemyModel.getModelID(), enemyModel))
                 .collect(Collectors.toMap((entry) -> entry.getKey(), (entry) -> entry.getValue()))
         );
-        if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS))) {
+        if (!ENEMYMODEL_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS_BASIC))) {
             throw new IllegalInitializationException("BasicSpaceShipFactory.initializeData: the enemy-model table doesn't have a key for each possible BasicSpaceShip ID.");
         }
 
