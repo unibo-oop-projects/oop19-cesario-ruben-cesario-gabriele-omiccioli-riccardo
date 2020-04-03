@@ -110,7 +110,7 @@ public final class Main extends Application {
         // Keyboard keyReleased event handler
         final EventHandler<KeyEvent> keyReleasedHandler = event -> {
             //keyEvent.keyReleased(event.getCode());
-            view.getKeyEvent().keyPressed(event.getCode());
+            view.getKeyEvent().keyReleased(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedHandler);
 
