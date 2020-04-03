@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 import model.ship.PlayerShip;
 import model.ship.basic.BasicPlayerShip;
+import utilities.math.Vector2DImpl;
 
 public class PlayerHandlerImpl implements PlayerHandler {
 
@@ -33,7 +34,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
      */
     @Override
     public void deactivate(final PlayerAction key) {
-        this.keys.replace(key, true);
+        this.keys.replace(key, false);
     }
 
     /**
@@ -42,18 +43,29 @@ public class PlayerHandlerImpl implements PlayerHandler {
     @Override
     public void computeAction() {
         this.keys.forEach((key, isActive) -> {
+            System.out.println("KEY: "+ key + "      isActive: " + isActive);
             if (isActive) {
                 switch (key) {
                 case ACCELERATE:
                     moveUp();
+                    System.out.println("Accelero");
+                    break;
                 case DECELERATE:
                     moveDown();
+                    System.out.println("Decelero");
+                    break;
                 case ROTATE_ANTICLOCKWISE:
                     rotateAnticlockwise();
+                    System.out.println("Giro in antiorario - S");
+                    break;
                 case ROTATE_CLOCKWISE:
                     rotateClockwise();
+                    System.out.println("Giro in orario - d");
+                    break;
                 case SHOOT:
                     shoot();
+                    System.out.println("Sparo");
+                    break;
                 default:
                     break;
                 }
@@ -88,11 +100,13 @@ public class PlayerHandlerImpl implements PlayerHandler {
     }
 
     private void moveDown() {
-        this.player.decelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
+        this.player.decelerate((new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation())));
     }
 
     private void moveUp() {
-        this.player.accelerate(this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getRotation()));
+        System.out.println("Speed: " + this.player.getSpeed());
+        System.out.println("Acceleration: " + this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getSpeed().module()));
+        this.player.accelerate((new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation())));
     }
 
 }

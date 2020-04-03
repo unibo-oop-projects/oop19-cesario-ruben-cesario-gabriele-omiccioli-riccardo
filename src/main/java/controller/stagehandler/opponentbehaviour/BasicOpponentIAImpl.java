@@ -67,9 +67,14 @@ public class BasicOpponentIAImpl implements Behaviour {
     @Override
     public void move() {
         if (isNearThePlayer()) {
-            this.enemy.decelerate(this.target.multiplyByScalar(1 / this.target.module()).multiplyByScalar(enemy.getMaxAcceleration()));
+            this.enemy.decelerate(this.target.multiplyByScalar(enemy.getMaxAcceleration() / this.target.module()));
         } else {
-            this.enemy.accelerate(this.target.multiplyByScalar(1 / this.target.module()).multiplyByScalar(enemy.getMaxAcceleration()));
+            this.enemy.accelerate(this.target.multiplyByScalar(enemy.getMaxAcceleration() / this.target.module()));
+        }
+        if (canSeeThePlayer()) {
+            this.enemy.decelerate(new Vector2DImpl(this.enemy.getMaxAcceleration() / 5, this.enemy.getRotation()));
+        } else {
+            this.enemy.accelerate(new Vector2DImpl(this.enemy.getMaxAcceleration() / 5, this.enemy.getRotation()));
         }
     }
 
