@@ -43,7 +43,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
     @Override
     public void computeAction() {
         this.keys.forEach((key, isActive) -> {
-            System.out.println("KEY: "+ key + "      isActive: " + isActive);
+            System.out.println("KEY: "+ key + "      isActive: " + isActive); //TODO debug
             if (isActive) {
                 switch (key) {
                 case ACCELERATE:
@@ -76,6 +76,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void addScore(final int scorePoint) {
         this.player.getPlayerScore().addScorePoints(scorePoint);
     }
@@ -83,6 +84,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void beatLevel() {
         this.player.getPlayerScore().incrementLevelBeaten();
     }
@@ -100,13 +102,13 @@ public class PlayerHandlerImpl implements PlayerHandler {
     }
 
     private void moveDown() {
-        this.player.decelerate((new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation())));
+        this.player.decelerate(new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation()));
     }
 
     private void moveUp() {
         System.out.println("Speed: " + this.player.getSpeed());
         System.out.println("Acceleration: " + this.player.getSpeed().multiplyByScalar(this.player.getMaxAcceleration() / this.player.getSpeed().module()));
-        this.player.accelerate((new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation())));
+        this.player.accelerate(new Vector2DImpl(this.player.getMaxAcceleration(), this.player.getRotation()));
     }
 
 }
