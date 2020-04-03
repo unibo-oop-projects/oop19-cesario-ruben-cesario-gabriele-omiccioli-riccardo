@@ -13,7 +13,7 @@ import java.util.List;
 
 import model.ship.PlayerShip.PlayerScore;
 
-public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler {
+public final class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler {
 
     private static final long serialVersionUID = -2523894108677105048L;
     private static final int SIZE = 10;
@@ -27,12 +27,10 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
         if (oneOfBest(leaderboard, score)) {
             leaderboard.add(score);
             sort(leaderboard);
-            try {
-                 final ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"));
+            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"))) {
                  for (final PlayerScore leaderboardScore : leaderboard) {
                      writer.writeObject(leaderboardScore);
                  }
-                 writer.close();
               } catch (IOException i) {
                   i.printStackTrace();
               }
@@ -73,12 +71,10 @@ public class LeaderboardHandlerImpl implements Serializable, LeaderboardHandler 
 	@Override
 	public List<PlayerScore> getLeaderboard() {
 	    final List<PlayerScore> leaderboard = new ArrayList<>();
-	    try {
-	         final ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src\\main\\data\\leaderboard.ser"));
+	    try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src\\main\\data\\leaderboard.ser"))) {
              while (reader.read() != -1) {
                  leaderboard.add((PlayerScore) reader.readObject());
              }
-             reader.close();
 		} catch (ClassNotFoundException e) {
 		    e.printStackTrace();
 		    return Collections.emptyList();

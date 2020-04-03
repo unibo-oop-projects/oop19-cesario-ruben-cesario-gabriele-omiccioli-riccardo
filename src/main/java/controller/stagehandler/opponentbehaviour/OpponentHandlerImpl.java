@@ -62,7 +62,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));
     }
 
-    static PlayerShip getPlayer() {
+    protected static PlayerShip getPlayer() {
         return stage.player();
     }
 
