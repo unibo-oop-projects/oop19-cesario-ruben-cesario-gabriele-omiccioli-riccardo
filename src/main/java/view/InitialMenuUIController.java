@@ -53,8 +53,6 @@ public final class InitialMenuUIController {
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
                 + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
-        System.out.println(Math.round(ScreenUtilities.getScreenWidth() * ScreenUtilities.getWindowsScaling() / 100));
-        System.out.println(Math.round(ScreenUtilities.getScreenHeight() * ScreenUtilities.getWindowsScaling() / 100));
     }
 
 }

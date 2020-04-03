@@ -2,9 +2,7 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Map;
-
 import controller.stagehandler.StageHandlerImpl;
-
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
@@ -69,7 +67,7 @@ public final class ArenaUIController {
      */
     public void refresh() {
         list.forEach((component) -> panel.getChildren().remove(component));
-
+        list.clear();
         stageRef.enemies().forEach((enemy) -> {
             refreshImageView(enemy, "enemyShip1");
         });
