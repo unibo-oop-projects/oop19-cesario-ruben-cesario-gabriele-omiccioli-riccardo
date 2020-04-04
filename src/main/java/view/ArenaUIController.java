@@ -25,16 +25,19 @@ public final class ArenaUIController {
     @FXML
     private Rectangle background;
 
-    /* HashMap used to store the different images used in the game.
-     * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance.
+    /* HashMap used to store the different images used in the game
+     * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
      */
     private static Map<String, ImageView> cache = new HashMap<>();
 
-    // The list of ImageViews to be displayed.
+    // The list of ImageViews to be displayed
     private final List<ImageView> list = new ArrayList<>();
 
     // Reference to model.Stage
     private Stage stageRef;
+
+    // Variable used to activate or deactivate the permanence of images on the screen
+    private static Boolean trails = true;
 
     public void setStage(final Stage stage) {
         this.stageRef = stage;
@@ -49,7 +52,9 @@ public final class ArenaUIController {
         draw();
     }
 
-    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
+    /**
+     * This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game.
+     */
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
@@ -67,7 +72,9 @@ public final class ArenaUIController {
      */
     public void refresh() {
         list.forEach((component) -> panel.getChildren().remove(component));
-        list.clear();
+        if (trails) {
+            list.clear();
+        }
         stageRef.enemies().forEach((enemy) -> {
             refreshImageView(enemy, "enemyShip1");
         });
@@ -84,7 +91,7 @@ public final class ArenaUIController {
     /**
      * Create a new ImageView with position and angle read by the entity passed at the method and adds the ImageView to the ImageView list.
      * @param entity
-     * @param type The key corresponding to the image in the cache.
+     * @param type The key corresponding to the image in the cache
      */
     private void refreshImageView(final MovingEntity entity, final String type) {
         final ImageView component = new ImageView();
@@ -99,6 +106,15 @@ public final class ArenaUIController {
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
         //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
         list.add(component);
+    }
+
+    /**
+     * Toggles trails value.
+     * Toggle between persistent display mode and normal display mode.
+     */
+    public static void trails() {
+        trails = !trails;
+        System.out.println("Trails: " + trails);
     }
 
 }

@@ -1,6 +1,8 @@
 package view.keyboardhandler;
 
 import java.io.IOException;
+
+import application.Main;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import controller.stagehandler.playerhandler.PlayerHandler;
@@ -56,6 +58,9 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case END:
             System.exit(0);
+            break;
+        case P:
+            view.ArenaUIController.trails();
             break;
         default:
             break;
