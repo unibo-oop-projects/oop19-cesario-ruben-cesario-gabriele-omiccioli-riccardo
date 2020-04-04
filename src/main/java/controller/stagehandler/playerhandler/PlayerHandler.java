@@ -1,5 +1,9 @@
 package controller.stagehandler.playerhandler;
 
+import java.util.Collection;
+
+import model.weapon.Weapon;
+
 public interface PlayerHandler {
 
     /**
@@ -25,6 +29,12 @@ public interface PlayerHandler {
      * @param scorePoint
      */
     void addScore(int scorePoint);
+
+    /**
+     * Return all projectiles fired by the player.
+     * @return all projectiles fired by the player.
+     */
+    Collection<Weapon.Projectile> getFired();
 
     /**
      *  Increment levels beaten by the player. 

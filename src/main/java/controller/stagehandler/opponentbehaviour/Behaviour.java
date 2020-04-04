@@ -1,6 +1,9 @@
 package controller.stagehandler.opponentbehaviour;
 
+import java.util.Collection;
+
 import model.ship.EnemyShip;
+import model.weapon.Weapon;
 
 public interface Behaviour {
 
@@ -29,4 +32,11 @@ public interface Behaviour {
       * @return the curreny enemy.
       */
      EnemyShip getEnemy();
+
+     /**
+      * Return all projectiles fired by the enemy.
+      * @return all projectiles fired by the enemy.
+      */
+     Collection<Weapon.Projectile> getFired();
+
 }
