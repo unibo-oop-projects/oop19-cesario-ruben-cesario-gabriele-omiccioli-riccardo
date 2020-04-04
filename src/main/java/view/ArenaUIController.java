@@ -6,6 +6,7 @@ import controller.stagehandler.StageHandlerImpl;
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -75,6 +76,7 @@ public final class ArenaUIController {
         if (trails) {
             list.clear();
         }
+
         stageRef.enemies().forEach((enemy) -> {
             refreshImageView(enemy, "enemyShip1");
         });

@@ -9,8 +9,8 @@ public class Vector2DImpl implements Vector2D {
     private double yComponent;
 
     public Vector2DImpl(final double module, final double angle) {
-        this.xComponent = module * Math.sin(Math.toRadians(angle));
-        this.yComponent = module * Math.cos(Math.toRadians(angle));
+        this.xComponent = module * Math.cos(angle);
+        this.yComponent = module * Math.sin(angle);
     }
 
     public Vector2DImpl(final Point2D pointA, final Point2D pointB) {
