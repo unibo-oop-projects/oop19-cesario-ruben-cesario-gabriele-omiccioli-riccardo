@@ -54,8 +54,8 @@ public final class ArenaUIController {
         UIUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/reference.png"));
-        cache.put("playerShip", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/player_spaceship.png"));
-        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/enemy_spaceship_1.png"));
+        cache.put("playerShip", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/player_spaceship_test.png"));
+        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/enemy_spaceship_1_test.png"));
         cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("resources/images/spaceships/enemy_spaceship_2.png"));
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("resources/images/objects/enemy_projectile.png"));

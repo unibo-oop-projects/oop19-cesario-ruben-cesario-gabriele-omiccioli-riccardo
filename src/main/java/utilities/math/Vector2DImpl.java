@@ -170,10 +170,10 @@ public class Vector2DImpl implements Vector2D {
         if (this.xComponent == 0) {
             return this.yComponent > 0 ? 0 
                     : this.yComponent == 0 ? 0 
-                    : Math.toDegrees(Math.PI);
+                    : Math.PI;
         } else if (this.yComponent == 0) {
-            return this.xComponent > 0 ? Math.toDegrees(Math.PI / 2) 
-                    : Math.toDegrees(Math.PI * 3 / 2);
+            return this.xComponent > 0 ? Math.PI / 2 
+                    : Math.PI * 3 / 2;
         }
         // When both components are not 0
         double res = Math.atan(this.yComponent / this.xComponent);
@@ -184,7 +184,15 @@ public class Vector2DImpl implements Vector2D {
         } else if (this.yComponent < 0) { // II quadrant
             res = Math.PI / 2 + res;
         }
-        return Math.toDegrees(res);
+        return res;
+    }
+
+    /**
+     * Override of default toString.
+     */
+    @Override
+    public String toString() {
+        return "[" + this.xComponent + " | " + this.yComponent + "]";
     }
 
 }

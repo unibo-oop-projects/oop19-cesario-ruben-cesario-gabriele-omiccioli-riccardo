@@ -110,4 +110,12 @@ public class Point2DImpl implements Point2D {
         return Math.sqrt(Math.pow(point.getX() - this.x, 2) + Math.pow(point.getY() - this.y, 2));
     }
 
+    /**
+     * Override of default toString.
+     */
+    @Override
+    public String toString() {
+        return "[" + this.x + " | " + this.y + "]";
+    }
+
 }
