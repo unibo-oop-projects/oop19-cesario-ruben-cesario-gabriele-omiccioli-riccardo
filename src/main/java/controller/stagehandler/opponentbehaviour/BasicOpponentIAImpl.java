@@ -46,9 +46,7 @@ public class BasicOpponentIAImpl implements Behaviour {
                turn();
            }
        } else {
-           if (!canSeeThePlayer()) {
-               turn();
-           }
+           turn();
            move();
        } 
    }
@@ -70,13 +68,10 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void move() {
-        if (isNearThePlayer()) {
-            this.enemy.decelerate(this.target.multiplyByScalar(0.25 * enemy.getMaxAcceleration() / this.target.module()));
+        if (!isNearThePlayer()) {
+            this.enemy.accelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
         } else {
-            this.enemy.accelerate(this.target.multiplyByScalar(0.25 * enemy.getMaxAcceleration() / this.target.module()));
-        }
-        if (!canSeeThePlayer()) {
-            this.enemy.accelerate(new Vector2DImpl(this.enemy.getMaxAcceleration() / 5, this.enemy.getRotation()));
+            this.enemy.decelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
         }
     }
 
