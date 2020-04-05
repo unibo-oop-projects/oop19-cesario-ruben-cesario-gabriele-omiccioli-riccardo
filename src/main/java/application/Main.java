@@ -60,7 +60,7 @@ public final class Main extends Application {
         scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight(), Color.BLACK);
 
         // Setting mouse cursor image
-        final Image image = utilities.ui.Loader.loadImage("resources/images/mousePointer.png");
+        final Image image = utilities.ui.Loader.loadImage("images/mousePointer.png");
         scene.setCursor(new ImageCursor(image));
 
         // Setting the style of the stage to UNDECORATED and positioning it in the center of the screen
