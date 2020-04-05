@@ -1,0 +1,14 @@
+.progress-bar {
+	-fx-background-color: #003200;
+	-fx-border-color: #00FF00;
+}
+
+.progress-bar .bar {
+	-fx-background-color: #00FF00;
+	-fx-border-color: #00FF00;
+}
+
+.progress-bar .track {
+	-fx-background-color: linear-gradient(to bottom, #003200, #000000);
+	-fx-border-color: #00FF00;
+}

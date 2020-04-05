@@ -6,12 +6,14 @@ import controller.stagehandler.StageHandlerImpl;
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
-import javafx.scene.image.Image;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.Stage;
 import model.entity.MovingEntity;
+import model.ship.basic.BasicPlayerShip;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -20,11 +22,32 @@ import utilities.ui.UIUtilities;
  */
 public final class ArenaUIController {
 
+    // X and Y positions of the score label in percentage relative to the stage.
+    private static final double SCORE_X = 50;
+    private static final double SCORE_Y = 2;
+
+    // X and Y positions of the speed bar in percentage relative to the stage.
+    private static final double SPEED_X = 10;
+    private static final double SPEED_Y = 97;
+
+    // X and Y positions of the health bar in percentage relative to the stage.
+    private static final double HEALTH_X = 50;
+    private static final double HEALTH_Y = 97;
+
     @FXML
     private Pane panel;
 
     @FXML
     private Rectangle background;
+
+    @FXML
+    private Label score;
+
+    @FXML
+    private ProgressBar speed;
+
+    @FXML
+    private ProgressBar health;
 
     /* HashMap used to store the different images used in the game
      * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
@@ -59,6 +82,10 @@ public final class ArenaUIController {
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
+        UIUtilities.resizeAndReposition(score, SCORE_X, SCORE_Y);
+        UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
+        UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
+
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("images/spaceships/reference.png"));
 
         cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_1_test.png"));
@@ -94,6 +121,13 @@ public final class ArenaUIController {
         refreshImageView(stageRef.player(), "playerShip3");
 
         list.forEach((component) -> panel.getChildren().add(component));
+
+        //System.out.println("Health: " + ((BasicPlayerShip) stageRef.player()).getHealth() + "  |  MaxHealth: " + ((BasicPlayerShip) stageRef.player()).getMaxHealth());
+        //System.out.println("Speed: " + (stageRef.player().getSpeed().module() + "  |  MaxSpeed: " + ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
+        //System.out.println(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
+        //speed.setProgress(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
+        speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
+        health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
     }
 
     /**
