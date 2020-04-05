@@ -5,9 +5,9 @@ package controller.stagehandler;
  */
 public class Time {
 
-    private static final int MAX_FPS = 1;
-    /** The time between one frame and the next one. */
-    public static final long TIME_FRAME = java.time.Duration.ofSeconds(1 / MAX_FPS).toMillis();
+    private static final int MAX_FPS = 60;
+    /** The time between one frame and the next one in milliseconds. */
+    public static final long MS_TIME_FRAME = 1000 / MAX_FPS;
     private static int turnCounter;
     private final int turn;
 
@@ -34,6 +34,14 @@ public class Time {
     //TODO: should be package-private but PMD won't let it
     public static void elapse() {
        Time.turnCounter++;
+    }
+    /**
+     * Returns the current turn.
+     * @return the current turn.
+     */
+    //TODO: should be package-private but PMD won't let it
+    public static int getCurrentTurn() {
+        return turnCounter;
     }
 
 }

@@ -75,20 +75,20 @@ public class MainController implements Controller {
         @Override
         public void run() {
             while (!stageHandler.isGameOver()) {
-                while (!this.isPaused) {
-                    stageHandler.nextTurn();
+                stageHandler.nextTurn();
+                try {
+                    Thread.sleep(Time.MS_TIME_FRAME);
+                } catch (InterruptedException e) {
+                    System.out.println("MainController.StageAgent was interrupted during sleep:" + e.getMessage());
+                    System.exit(1);
+                }
+                while (this.isPaused) {
                     try {
-                        Thread.sleep(Time.TIME_FRAME);
+                        resumeSignal.wait();
                     } catch (InterruptedException e) {
-                        System.out.println("MainController.StageAgent was interrupted during sleep:" + e.getMessage());
+                        System.out.println("MainController.StageAgent was interrupted during wait:" + e.getMessage());
                         System.exit(1);
                     }
-                }
-                try {
-                    resumeSignal.wait();
-                } catch (InterruptedException e) {
-                    System.out.println("MainController.StageAgent was interrupted during wait:" + e.getMessage());
-                    System.exit(1);
                 }
             }
             new LeaderboardHandlerImpl().save(stageHandler.getFinalScore());

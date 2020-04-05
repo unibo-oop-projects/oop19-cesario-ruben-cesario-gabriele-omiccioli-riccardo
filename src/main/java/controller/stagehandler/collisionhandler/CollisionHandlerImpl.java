@@ -13,9 +13,11 @@ import model.entity.CollidableEntity;
 import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
+import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
 import utilities.Pair;
 import utilities.exception.IllegalInitializationException;
+import utilities.exception.NotImplementedException;
 import utilities.math.Vector2DImpl;
 
 /**
@@ -24,6 +26,7 @@ import utilities.math.Vector2DImpl;
 public class CollisionHandlerImpl implements CollisionHandler {
 
     private static final Map<EntityID, Collider> COLLIDER_TABLE = new EnumMap<>(EntityID.class);
+    private static final double COLLISION_TOLLERANCE = 0.01;
 
     private final Stage stage;
     private final Set<Collision> detectedCollisions;
@@ -42,7 +45,7 @@ public class CollisionHandlerImpl implements CollisionHandler {
      */
     @Override
     public boolean areColliding(final CollidableEntity e1, final CollidableEntity e2) {
-        return !e1.equals(e2) && e1.getPosition().distance(e2.getPosition()) < minDistance(e1, e2);
+        return !e1.equals(e2) && e1.getPosition().distance(e2.getPosition()) < minDistance(e1, e2) - COLLISION_TOLLERANCE;
     }
 
     /**
@@ -58,31 +61,49 @@ public class CollisionHandlerImpl implements CollisionHandler {
             checkCollision(projectile);
         }
         for (final Collision collision : this.detectedCollisions) {
+            collide(collision.collidingEntities.getFirst(), collision.collidingEntities.getSecond());
+            collide(collision.collidingEntities.getSecond(), collision.collidingEntities.getFirst());
             reposition(collision.collidingEntities.getFirst(), collision.collidingEntities.getSecond());
         }
+        this.detectedCollisions.clear();
     }
 
     /**
      * Check all the collisions that may have occurred within the stage with the specified entity.
      * @param entity : the specified entity.
      */
-    //TODO: optimize collision detection (eliminating duplicates)
     private void checkCollision(final CollidableEntity entity) {
         if (areColliding(entity, this.stage.player())) {
-            COLLIDER_TABLE.get(entity.getID()).collideWithPlayer(entity, this.stage.player());
             this.detectedCollisions.add(new Collision(entity, this.stage.player()));
         }
         for (final EnemyShip enemy : this.stage.enemies()) {
             if (areColliding(entity, enemy)) {
-                COLLIDER_TABLE.get(entity.getID()).collideWithEnemy(entity, enemy);
                 this.detectedCollisions.add(new Collision(entity, enemy));
             }
         }
         for (final Projectile projectile : this.stage.projectiles()) {
             if (areColliding(entity, projectile)) {
-                COLLIDER_TABLE.get(entity.getID()).collideWithProjectile(entity, projectile);
                 this.detectedCollisions.add(new Collision(entity, projectile));
             }
+        }
+    }
+
+    /**
+     * Makes the first specified entity be affected by the collision with the second specified entity.
+     * @param affectedEntity : the first specified entity. This entity will be affected by the collision.
+     * @param entity : the second specified entity. This entity won't be affected by the collision.
+     */
+    private void collide(final CollidableEntity affectedEntity, final CollidableEntity entity) {
+        if (entity.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
+            /*if (this.stage.isInPlayerFaction(entity)) {
+                COLLIDER_TABLE.get(affectedEntity.getID()).collideWithPlayer(affectedEntity, (PlayerShip) entity);
+            } else {
+                COLLIDER_TABLE.get(affectedEntity.getID()).collideWithEnemy(affectedEntity, (EnemyShip) entity);
+            }*/
+        } else if (entity.getID().belongsTo(EntityIDCategory.PROJECTILES)) {
+            COLLIDER_TABLE.get(affectedEntity.getID()).collideWithProjectile(affectedEntity, (Projectile) entity);
+        } else {
+            throw new NotImplementedException("CollisionHandlerImpl.collide: the ID of specified entity:[" + entity.getID() + "] isn't considered in this method.");
         }
     }
 
@@ -95,7 +116,8 @@ public class CollisionHandlerImpl implements CollisionHandler {
         if (areColliding(e1, e2)) {
             final Vector2DImpl distanceVector = new Vector2DImpl(e1.getPosition(), e2.getPosition());
             final double collisionDistance = minDistance(e1, e2) - e1.getPosition().distance(e2.getPosition());
-            e1.resetPosition(e1.getPosition().translate(distanceVector.multiplyByScalar(-collisionDistance / distanceVector.module()).components()));
+            e1.resetPosition(e1.getPosition().translate(distanceVector.multiplyByScalar(-collisionDistance / (2 * distanceVector.module())).components()));
+            e2.resetPosition(e2.getPosition().translate(distanceVector.multiplyByScalar(collisionDistance / (2 * distanceVector.module())).components()));
         }
     }
 
@@ -137,6 +159,14 @@ public class CollisionHandlerImpl implements CollisionHandler {
             this.collidingEntities = new Pair<>(first, second);
         }
 
+        /**
+         * Returns the entities that have collided in this collision.
+         * @return the entities that have collided in this collision.
+         */
+        public Collision getEquivalentCollision() {
+            return new Collision(collidingEntities.getSecond(), collidingEntities.getFirst());
+        }
+
         /*EQUALS-----------------------------------------------------------*/
         /**
          * {@inheritDoc}
@@ -167,7 +197,7 @@ public class CollisionHandlerImpl implements CollisionHandler {
                 if (other.collidingEntities != null) {
                     return false;
                 }
-            } else if (!collidingEntities.equals(other.collidingEntities)) {
+            } else if (!(collidingEntities.equals(other.collidingEntities) || collidingEntities.equals(other.getEquivalentCollision().collidingEntities))) {
                 return false;
             }
             return true;

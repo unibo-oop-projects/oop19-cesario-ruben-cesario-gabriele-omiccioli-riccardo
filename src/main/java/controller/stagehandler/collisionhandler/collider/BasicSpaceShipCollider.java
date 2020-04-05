@@ -3,6 +3,7 @@ package controller.stagehandler.collisionhandler.collider;
 import model.entity.CollidableEntity;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
+import model.ship.SpaceShip;
 import model.ship.basic.BasicSpaceShip;
 import model.weapon.Weapon.Projectile;
 
@@ -11,7 +12,7 @@ import model.weapon.Weapon.Projectile;
  */
 public class BasicSpaceShipCollider implements Collider {
 
-    private static final int COLLISION_DAMAGE = 10;
+    private static final int COLLISION_DAMAGE = 1;
     private static final double COLLISION_DECELERATION_FACTOR = 0.1;
 
     /**
@@ -22,7 +23,7 @@ public class BasicSpaceShipCollider implements Collider {
      */
     @Override
     public void collideWithPlayer(final CollidableEntity entity, final PlayerShip player) {
-        collideWithSpaceShip((BasicSpaceShip) entity);
+        collideWithSpaceShip((BasicSpaceShip) entity, player);
     }
 
     /**
@@ -33,7 +34,7 @@ public class BasicSpaceShipCollider implements Collider {
      */
     @Override
     public void collideWithEnemy(final CollidableEntity entity, final EnemyShip enemy) {
-        collideWithSpaceShip((BasicSpaceShip) entity);
+        collideWithSpaceShip((BasicSpaceShip) entity, enemy);
     }
 
     /**
@@ -52,18 +53,21 @@ public class BasicSpaceShipCollider implements Collider {
      * spaceship happened.
      * @param spaceship : the specified spaceship.
      */
-    private void collideWithSpaceShip(final BasicSpaceShip spaceship) {
-        spaceship.receiveDamage((int) (COLLISION_DAMAGE * getSpeedPercentage(spaceship)));
+    private void collideWithSpaceShip(final BasicSpaceShip collidingSpaceship, final SpaceShip spaceship) {
+        spaceship.receiveDamage(COLLISION_DAMAGE * getCollisionDamageFactor(collidingSpaceship, spaceship));
+        /*TODO DEBUG */ System.out.println("Health: " + collidingSpaceship.getHealth());
         spaceship.resetSpeed(spaceship.getSpeed().multiplyByScalar(1 - COLLISION_DECELERATION_FACTOR));
     }
 
     /**
-     * Returns how fast the specified spaceship is moving in relation to its maximum speed.
-     * @param spaceShip : the specified spaceship.
-     * @return how fast the specified spaceship is moving in relation to its maximum speed.
+     * Returns how much of the base collision damage will be taken by the affected spaceship during the collision with the
+     * second specified ship. This factor considers the sum of their speed divided by the maximum speed of the affected spaceship.
+     * @param affectedSpaceship : the affected spaceship.
+     * @param spaceship : the second specified spaceship.
+     * @return the collision damage factor of the collision between the two spaceships.
      */
-    private double getSpeedPercentage(final BasicSpaceShip spaceShip) {
-        return spaceShip.getSpeed().module() / spaceShip.getMaxSpeed();
+    private double getCollisionDamageFactor(final BasicSpaceShip affectedSpaceship, final SpaceShip spaceship) {
+        return (affectedSpaceship.getSpeed().module() + spaceship.getSpeed().module()) / affectedSpaceship.getMaxSpeed();
     }
 
 }

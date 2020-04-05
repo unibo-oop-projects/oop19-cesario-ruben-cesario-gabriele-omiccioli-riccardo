@@ -13,7 +13,7 @@ import controller.stagehandler.playerhandler.PlayerHandlerImpl;
 import javafx.application.Platform;
 import model.Stage;
 import model.StageImpl;
-import model.entity.Entity;
+import model.entity.CollidableEntity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
 import model.ship.EnemyShip;
@@ -37,7 +37,7 @@ public class StageHandlerImpl {
     public static final Point2DImpl STAGE_CENTER = new Point2DImpl(STAGE_WIDTH / 2, STAGE_HEIGHT / 2);
 
     private static final int MIN_ENEMYQUANTITY = 1;
-    private static final int MAX_ENEMYQUANTITY = 6;
+    private static final int MAX_ENEMYQUANTITY = MIN_ENEMYQUANTITY + 5;
     private static final double MIN_SPAWNING_DISTANCE = Math.min(STAGE_WIDTH, STAGE_HEIGHT) / 4;
 
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
@@ -80,10 +80,12 @@ public class StageHandlerImpl {
         this.collisionHandler.checkCollisions();
         this.analyzeStageChanges();
         this.terminateTurn();
+        /*TODO: DEBUG */ System.out.println("TURN: " + Time.getCurrentTurn());
+        /*TODO: DEBUG System.out.println("Player: " + ((model.ship.basic.BasicSpaceShip) this.stage.player()).getHealth());
+        /*TODO: DEBUG System.out.println("Player: " + this.stage.player());
+        /*TODO: DEBUG System.out.println("Enemy: " + this.stage.enemies());
+        /*TODO: DEBUG System.out.println();*/
         Time.elapse();
-        /*TODO: DEBUG*/ System.out.println("Player: " + ((model.entity.MovingEntityImpl) this.stage.player()));
-        /*TODO: DEBUG*/ System.out.println("Enemy: " + ((this.stage.enemies())));
-        /*TODO: DEBUG*/ System.out.println();
     }
 
     /**
@@ -122,6 +124,9 @@ public class StageHandlerImpl {
     private void startTurn() {
         this.opponentHandler.invoke();
         this.playerHandler.computeAction();
+        this.stage.spawnProjectiles(this.playerHandler.getFired());
+        //TODO spawnare i proiettili sparati dai nemici
+        /*TODO DEBUG System.out.println(stage.projectiles()); */
     }
     /**
      * Moves the player, each enemy and each projectile.
@@ -145,7 +150,7 @@ public class StageHandlerImpl {
         for (final EnemyShip enemy : this.stage.enemies()) {
             if (enemy.isnt()) {
                 this.despawnedEnemyList.add(enemy);
-                /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().addScorePoints(enemy.getScorePoints());
+                this.playerHandler.addScore(enemy.getScorePoints());
             }
         }
         for (final Projectile projectile : this.stage.projectiles()) {
@@ -166,7 +171,7 @@ public class StageHandlerImpl {
         this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
             this.loadNewLevel();
-            /*TODO: delegates to playerhandler?*/this.stage.player().getPlayerScore().incrementLevelBeaten();
+            this.playerHandler.beatLevel();
         }
         Platform.runLater(() -> this.view.refreshArena());
     }
@@ -204,9 +209,9 @@ public class StageHandlerImpl {
      * @param entity : the specified entity.
      * @return true if the specified entity is within the playable stage; false otherwise.
      */
-    private boolean isEntityInStage(final Entity entity) {
-        return entity.getPosition().getX() >= 0 && entity.getPosition().getX() <= STAGE_WIDTH
-            && entity.getPosition().getY() >= 0 && entity.getPosition().getY() <= STAGE_HEIGHT;
+    private boolean isEntityInStage(final CollidableEntity entity) {
+        return entity.getPosition().getX() >= entity.getRadialHitbox() && entity.getPosition().getX() <= STAGE_WIDTH - entity.getRadialHitbox()
+            && entity.getPosition().getY() >= entity.getRadialHitbox() && entity.getPosition().getY() <= STAGE_HEIGHT - entity.getRadialHitbox();
     }
 
     /**
@@ -224,17 +229,18 @@ public class StageHandlerImpl {
      * the lower bound in case of underflow and with the upper bound in case of overflow.
      * @param entity : the specified entity.
      */
-    private void correctPosition(final Entity entity) {
+    private void correctPosition(final CollidableEntity entity) {
         final Point2DImpl correctedPosition = new Point2DImpl(entity.getPosition().getX(), entity.getPosition().getY());
-        if (entity.getPosition().getX() < 0) {
-            correctedPosition.setX(0);
-        } else if (entity.getPosition().getX() > STAGE_WIDTH) {
-            correctedPosition.setX(STAGE_WIDTH);
+        final double entityRadius = entity.getRadialHitbox();
+        if (entity.getPosition().getX() < entityRadius) {
+            correctedPosition.setX(entityRadius);
+        } else if (entity.getPosition().getX() > STAGE_WIDTH - entityRadius) {
+            correctedPosition.setX(STAGE_WIDTH - entityRadius);
         }
-        if (entity.getPosition().getY() < 0) {
-            correctedPosition.setY(0);
-        } else if (entity.getPosition().getY() > STAGE_HEIGHT) {
-            correctedPosition.setY(STAGE_HEIGHT);
+        if (entity.getPosition().getY() < entityRadius) {
+            correctedPosition.setY(entityRadius);
+        } else if (entity.getPosition().getY() > STAGE_HEIGHT - entityRadius) {
+            correctedPosition.setY(STAGE_HEIGHT - entityRadius);
         }
         entity.resetPosition(correctedPosition);
     }

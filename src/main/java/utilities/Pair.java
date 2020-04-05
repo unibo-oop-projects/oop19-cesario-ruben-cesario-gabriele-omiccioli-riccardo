@@ -31,6 +31,14 @@ public class Pair<X, Y> {
         return this.second;
     }
 
+    /**
+     * Returns the inverted pair of this pair.
+     * @return the inverted pair of this pair.
+     */
+    public Pair<Y, X> getInverted() {
+        return new Pair<Y, X>(this.getSecond(), this.getFirst());
+    }
+
     /*EQUALS-----------------------------------------------------------*/
     /**
      * {@inheritDoc}

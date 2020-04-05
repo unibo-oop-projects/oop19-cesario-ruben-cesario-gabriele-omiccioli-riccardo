@@ -22,13 +22,13 @@ public interface SpaceShip extends MovingEntity, ConditionalEntity {
      * possibly other ship properties.
      * @param damage : damage taken by this ship
      */
-    void receiveDamage(int damage);
+    void receiveDamage(double damage);
     /**
      * Increases the health of this ship according to the healing received
      * and possibly other ship properties.
      * @param healthHealed : the amount of health to be restored
      */
-    default void repairSelf(int healthHealed) {
+    default void repairSelf(double healthHealed) {
         receiveDamage(-healthHealed);
     }
 

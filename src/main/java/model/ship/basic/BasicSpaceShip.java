@@ -26,7 +26,7 @@ public interface BasicSpaceShip extends SpaceShip {
      * Returns the amount of health remained to this ship.
      * @return the amount of health remained to this ship.
      */
-    int getHealth();
+    double getHealth();
 
     /**
      * Returns the maximum amount of speed reachable by this ship.

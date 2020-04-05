@@ -19,9 +19,9 @@ import utilities.math.Vector2DImpl;
 class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
 
     private static final BasicSpaceShipTemplate DEFAULT_MODEL = new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 0, 0, 0, 0, 0, 0D, Collections.emptyList());
-
+    private static final double MOVEMENT_TOLLERANCE = 0.001;
     private final BasicSpaceShipTemplate shipModel;
-    private int health;
+    private double health;
 
     BasicSpaceShipImpl(final Point2D position, final double radiantAngle, final Vector2D speed) {
         this(position, radiantAngle, speed, DEFAULT_MODEL);
@@ -30,6 +30,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
                           final BasicSpaceShipTemplate model) {
         super(position, model.radius, radiantAngle, speed);
         this.shipModel = model;
+        this.health = this.shipModel.maxHealth;
     }
 
     /**
@@ -47,8 +48,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void rotateAnticlockwise(final double angle) {
-        /*TODO: give some tollerance for double comparison */
-        if (angle > this.getMaxAngularSpeed() /**/ + 1) {
+        if (angle > this.getMaxAngularSpeed() + MOVEMENT_TOLLERANCE) {
             throw new IllegalArgumentException("The ship [" + this.getID() + "] cannot rotate this fast.");
         }
         super.rotateAnticlockwise(angle);
@@ -60,8 +60,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void accelerate(final Vector2D acceleration) {
-        /*TODO: give some tollerance for double comparison */
-        if (acceleration.module() > this.getMaxAcceleration() /**/ + 1) {
+        if (acceleration.module() > this.getMaxAcceleration() + MOVEMENT_TOLLERANCE) {
             throw new IllegalArgumentException("The ship [" + this.getID() + "] cannot accelerate this fast.");
         }
         super.accelerate(acceleration);
@@ -74,7 +73,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public boolean is() {
-        return this.health <= 0;
+        return this.health > 0;
     }
 
     /**
@@ -84,7 +83,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      */
     @Override
     public void decelerateByDrag() {
-        this.decelerate(this.getSpeed().multiplyByScalar(1 - this.getDrag()));
+        this.resetSpeed(this.getSpeed().multiplyByScalar(1 - this.getDrag()));
         this.capSpeed();
     }
 
@@ -93,7 +92,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      * For a BasicSpaceShip, reduces its health by the amount of damage received.
      */
     @Override
-    public void receiveDamage(final int damage) {
+    public void receiveDamage(final double damage) {
         this.health -= damage;
     }
 
@@ -117,7 +116,7 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
      * {@inheritDoc}
      */
     @Override
-    public int getHealth() {
+    public double getHealth() {
         return health;
     }
 
