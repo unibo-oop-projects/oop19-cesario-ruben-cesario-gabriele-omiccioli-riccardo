@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -99,7 +100,9 @@ public class PlayerHandlerImpl implements PlayerHandler {
      */
     @Override
     public Collection<Weapon.Projectile> getFired() {
-        return this.fired;
+        Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
+        this.fired.clear();
+        return fired;
     }
 
     /**
@@ -107,13 +110,12 @@ public class PlayerHandlerImpl implements PlayerHandler {
      * turns than those associated with a weapon's rate of fire have passed.
      */
     private void shoot() {
-        this.fired.clear();
-        this.turnToFire.forEach((weapon, time) -> {
-            if (time.getElapsedTime() > weapon.getRateOfFire()) {
-                this.fired.addAll(this.player.getWeapons().get(this.player.getWeapons().indexOf(weapon)).shoot(this.player.getSpeed().components(), this.player.getRotation()));
-                time = new Time();
+        for (Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
+            if (weapon.getValue().getElapsedTime() > weapon.getKey().getRateOfFire()) {
+                this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed().components()), this.player.getRotation()));
+                weapon.setValue(new Time());
             }
-        });
+        }
     }
 
     /**

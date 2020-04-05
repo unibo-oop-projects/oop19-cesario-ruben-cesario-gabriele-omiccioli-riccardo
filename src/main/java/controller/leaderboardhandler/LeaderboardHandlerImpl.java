@@ -27,7 +27,7 @@ public final class LeaderboardHandlerImpl implements Serializable, LeaderboardHa
         if (oneOfBest(leaderboard, score)) {
             leaderboard.add(score);
             sort(leaderboard);
-            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src\\main\\data\\leaderboard.ser"))) {
+            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream("src/main/data/leaderboard.ser"))) {
                  for (final PlayerScore leaderboardScore : leaderboard) {
                      writer.writeObject(leaderboardScore);
                  }
@@ -71,7 +71,7 @@ public final class LeaderboardHandlerImpl implements Serializable, LeaderboardHa
 	@Override
 	public List<PlayerScore> getLeaderboard() {
 	    final List<PlayerScore> leaderboard = new ArrayList<>();
-	    try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src\\main\\data\\leaderboard.ser"))) {
+	    try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream("src/main/data/leaderboard.ser"))) {
              while (reader.read() != -1) {
                  leaderboard.add((PlayerScore) reader.readObject());
              }
