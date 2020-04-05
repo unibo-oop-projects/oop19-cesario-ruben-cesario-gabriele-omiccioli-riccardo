@@ -33,7 +33,8 @@ public final class Loader {
      * @return the Image specified in the path.
      */
     public static Image loadImage(final String path) {
-        return new Image(new File(path).toURI().toString());
+        //return new Image(new File(path).toURI().toString());
+        return new Image(ClassLoader.getSystemResource(path).toString());
     }
 
     /**

@@ -6,6 +6,7 @@ import controller.stagehandler.StageHandlerImpl;
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -58,19 +59,19 @@ public final class ArenaUIController {
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
-        cache.put("reference", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/reference.png"));
+        cache.put("reference", utilities.ui.Loader.loadResizeImageView("images/spaceships/reference.png"));
 
-        cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/player_spaceship_1_test.png"));
-        cache.put("playerShip2", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/player_spaceship_2_test.png"));
-        cache.put("playerShip3", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/player_spaceship_3_test.png"));
+        cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_1_test.png"));
+        cache.put("playerShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_2_test.png"));
+        cache.put("playerShip3", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_3_test.png"));
 
-        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/enemy_spaceship_1_test.png"));
-        cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/spaceships/enemy_spaceship_2_test.png"));
+        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_1_test.png"));
+        cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_2_test.png"));
 
-        cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/objects/player_projectile.png"));
-        cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/objects/enemy_projectile.png"));
+        cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/player_projectile.png"));
+        cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_projectile.png"));
 
-        cache.put("bonus", utilities.ui.Loader.loadResizeImageView("src/main/resources/images/objects/bonus.png"));
+        cache.put("bonus", utilities.ui.Loader.loadResizeImageView("images/objects/bonus.png"));
     }
 
     /**
