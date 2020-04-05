@@ -11,22 +11,22 @@
       <Rectangle id="background" fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
       <ImageView id="quitMenu" fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="432.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/menuBackground.png" />
+            <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
       <ImageView fx:id="quitText" fitHeight="98.0" fitWidth="1662.0" layoutX="1089.0" layoutY="707.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/texts/quitText.png" />
+            <Image url="@../images/texts/quitText.png" />
          </image>
       </ImageView>
       <ImageView id="yesButton" fx:id="yesButton" fitHeight="200.0" fitWidth="300.0" layoutX="1386.0" layoutY="1031.0" onMouseClicked="#yesButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/yesButton.png" />
+            <Image url="@../images/buttons/yesButton.png" />
          </image>
       </ImageView>
       <ImageView id="noButton" fx:id="noButton" fitHeight="200.0" fitWidth="300.0" layoutX="2154.0" layoutY="1031.0" onMouseClicked="#noButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/noButton.png" />
+            <Image url="@../images/buttons/noButton.png" />
          </image>
       </ImageView>
    </children>

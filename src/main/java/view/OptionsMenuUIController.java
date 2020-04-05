@@ -105,15 +105,15 @@ public final class OptionsMenuUIController {
 
         String path = null;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
-            path = "resources/images/texts/3840x2160Text.png";
+            path = "src/main/resources/images/texts/3840x2160Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getQHDHeight()) {
-            path = "resources/images/texts/2560x1440Text.png";
+            path = "src/main/resources/images/texts/2560x1440Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getFHDHeight()) {
-            path = "resources/images/texts/1920x1080Text.png";
+            path = "src/main/resources/images/texts/1920x1080Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDPHeight()) {
-            path = "resources/images/texts/1600x900Text.png";
+            path = "src/main/resources/images/texts/1600x900Text.png";
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDHeight()) {
-            path = "resources/images/texts/1280x720Text.png";
+            path = "src/main/resources/images/texts/1280x720Text.png";
         } else {
             System.out.println("Resolution text image not found");
             System.exit(-1);
@@ -125,9 +125,9 @@ public final class OptionsMenuUIController {
         UIUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
 
         if (Main.getStage().isFullScreen()) {
-            path = "resources/images/texts/fullscreenText.png";
+            path = "src/main/resources/images/texts/fullscreenText.png";
         } else {
-            path = "resources/images/texts/windowedText.png";
+            path = "src/main/resources/images/texts/windowedText.png";
         }
         Loader.changeImageView(path, modeText);
         UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);

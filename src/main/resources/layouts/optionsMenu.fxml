@@ -11,37 +11,37 @@
       <Rectangle id="background" fx:id="background" height="2160.0" pickOnBounds="true" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="540.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/menuBackground.png" />
+            <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
       <ImageView fx:id="resLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resLButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
+            <Image url="@../images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
       <ImageView fx:id="resText" fitHeight="97.0" fitWidth="647.0" layoutX="1597.0" layoutY="816.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/texts/3840x2160Text.png" />
+            <Image url="@../images/texts/3840x2160Text.png" />
          </image>
       </ImageView>
       <ImageView fx:id="resRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resRButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
+            <Image url="@../images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
       <ImageView fx:id="modeLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/leftArrowButton.png" />
+            <Image url="@../images/buttons/leftArrowButton.png" />
          </image>
       </ImageView>
       <ImageView fx:id="modeText" fitHeight="97.0" fitWidth="537.0" layoutX="1652.0" layoutY="1248.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/texts/windowedText.png" />
+            <Image url="@../images/texts/windowedText.png" />
          </image>
       </ImageView>
       <ImageView fx:id="modeRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/rightArrowButton.png" />
+            <Image url="@../images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
    </children>

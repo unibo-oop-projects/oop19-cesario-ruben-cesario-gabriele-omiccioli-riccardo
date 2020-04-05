@@ -12,12 +12,12 @@
       <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1700.0" fitWidth="2300.0" layoutX="770.0" layoutY="230.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/initialMenuBackground.png" />
+            <Image url="@../images/initialMenuBackground.png" />
          </image>
       </ImageView>
       <ImageView fx:id="okButton" fitHeight="200.0" fitWidth="300.0" layoutX="1770.0" layoutY="1628.0" onMouseClicked="#okButtonClicked" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/buttons/okButton.png" />
+            <Image url="@../images/buttons/okButton.png" />
          </image>
       </ImageView>
       <Label fx:id="label" layoutX="945.0" layoutY="1304.0" prefHeight="200.0" prefWidth="1950.0" text="Resolution detected: XXXXxXXXX    Windows scaling detected: XXX%    The game will start in: XXXXxXXXX Note that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly" textAlignment="CENTER" wrapText="true">

@@ -13,7 +13,7 @@
       <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="3840.0" />
       <ImageView id="background" fx:id="backgroundImage" fitHeight="2160.0" fitWidth="3840.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../resources/images/mainMenuBackground.png" />
+            <Image url="@../images/mainMenuBackground.png" />
          </image>
       </ImageView>
       <TableView fx:id="leaderboard" blendMode="GREEN" layoutX="920.0" layoutY="832.0" prefHeight="1000.0" prefWidth="2000.0" stylesheets="@../css/leaderboard.css">
