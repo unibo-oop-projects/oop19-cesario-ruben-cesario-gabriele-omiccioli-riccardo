@@ -110,7 +110,7 @@ public final class ArenaUIController {
 
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("images/objects/bonus.png"));
 
-        cache.put("thruster", utilities.ui.Loader.loadResizeImageView("images/objects/thruster.png"));
+        cache.put("playerThruster", utilities.ui.Loader.loadResizeImageView("images/objects/player_thruster.png"));
         cache.put("enemyThruster", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_thruster.png"));
     }
 
@@ -135,7 +135,7 @@ public final class ArenaUIController {
         });
 
         refreshImageView(stageRef.player(), "playerShip3");
-        entityCenteredImageView(stageRef.player(), "thruster", THR_OFFSET, 180, stageRef.player().getSpeed().module());
+        entityCenteredImageView(stageRef.player(), "playerThruster", THR_OFFSET, 180, stageRef.player().getSpeed().module());
 
         list.forEach((component) -> panel.getChildren().add(component));
         graphics.forEach((component) -> panel.getChildren().add(component));
@@ -159,7 +159,7 @@ public final class ArenaUIController {
         //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
         //component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH - component.getFitWidth() / 2 + background.getStrokeWidth());
-        component.setY(ScreenUtilities.getCurrentHeight() * StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY() / StageHandlerImpl.STAGE_HEIGHT 
+        component.setY(ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT 
                 - component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
         //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
