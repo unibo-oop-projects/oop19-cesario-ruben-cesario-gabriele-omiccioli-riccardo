@@ -11,6 +11,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import model.Stage;
 import model.entity.MovingEntity;
 import model.ship.basic.BasicPlayerShip;
@@ -82,6 +83,7 @@ public final class ArenaUIController {
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
+        Font.loadFont(ClassLoader.getSystemResource("fonts/roboclonesemistraight.ttf").toString(), 0);
         UIUtilities.resizeAndReposition(score, SCORE_X, SCORE_Y);
         UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
         UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
