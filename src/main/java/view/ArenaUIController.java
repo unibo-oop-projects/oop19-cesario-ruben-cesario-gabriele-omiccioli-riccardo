@@ -15,6 +15,8 @@ import javafx.scene.text.Font;
 import model.Stage;
 import model.entity.MovingEntity;
 import model.ship.basic.BasicPlayerShip;
+import utilities.math.Point2D;
+import utilities.math.Point2DImpl;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -34,6 +36,9 @@ public final class ArenaUIController {
     // X and Y positions of the health bar in percentage relative to the stage.
     private static final double HEALTH_X = 50;
     private static final double HEALTH_Y = 97;
+
+    // Offset of the thrusters relative to the ImageView of the entities.
+    private static final double THR_OFFSET = 25;
 
     @FXML
     private Pane panel;
@@ -55,8 +60,11 @@ public final class ArenaUIController {
      */
     private static Map<String, ImageView> cache = new HashMap<>();
 
-    // The list of ImageViews to be displayed
+    // The list of entities ImageViews to be displayed
     private final List<ImageView> list = new ArrayList<>();
+
+    // ImageViews list of graphics to be displayed
+    private final List<ImageView> graphics = new ArrayList<>();
 
     // Reference to model.Stage
     private Stage stageRef;
@@ -90,17 +98,20 @@ public final class ArenaUIController {
 
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("images/spaceships/reference.png"));
 
-        cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_1_test.png"));
-        cache.put("playerShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_2_test.png"));
-        cache.put("playerShip3", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_3_test.png"));
+        cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_1.png"));
+        cache.put("playerShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_2.png"));
+        cache.put("playerShip3", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_3.png"));
 
-        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_1_test.png"));
-        cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_2_test.png"));
+        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_1.png"));
+        cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_2.png"));
 
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_projectile.png"));
 
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("images/objects/bonus.png"));
+
+        cache.put("thruster", utilities.ui.Loader.loadResizeImageView("images/objects/thruster.png"));
+        cache.put("enemyThruster", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_thruster.png"));
     }
 
     /**
@@ -108,12 +119,15 @@ public final class ArenaUIController {
      */
     public void refresh() {
         list.forEach((component) -> panel.getChildren().remove(component));
+        graphics.forEach((component) -> panel.getChildren().remove(component));
         if (trails) {
             list.clear();
+            graphics.clear();
         }
 
         stageRef.enemies().forEach((enemy) -> {
             refreshImageView(enemy, "enemyShip1");
+            entityCenteredImageView(enemy, "enemyThruster", THR_OFFSET, 180, enemy.getSpeed().module());
         });
 
         stageRef.projectiles().forEach((projectile) -> {
@@ -121,16 +135,13 @@ public final class ArenaUIController {
         });
 
         refreshImageView(stageRef.player(), "playerShip3");
+        entityCenteredImageView(stageRef.player(), "thruster", THR_OFFSET, 180, stageRef.player().getSpeed().module());
 
         list.forEach((component) -> panel.getChildren().add(component));
+        graphics.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
 
-        //System.out.println("Health: " + ((BasicPlayerShip) stageRef.player()).getHealth() + "  |  MaxHealth: " + ((BasicPlayerShip) stageRef.player()).getMaxHealth());
-        //System.out.println("Speed: " + (stageRef.player().getSpeed().module() + "  |  MaxSpeed: " + ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
-        //System.out.println(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
-        System.out.println(((BasicPlayerShip) stageRef.player()).getDrag());
-        //speed.setProgress(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
         speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
     }
@@ -147,12 +158,29 @@ public final class ArenaUIController {
         component.setFitHeight(component.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
         //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
         //component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
-        component.setX((ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH) - component.getFitWidth() / 2 + background.getStrokeWidth());
-        component.setY((ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT) 
+        component.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH - component.getFitWidth() / 2 + background.getStrokeWidth());
+        component.setY(ScreenUtilities.getCurrentHeight() * StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY() / StageHandlerImpl.STAGE_HEIGHT 
                 - component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
         //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
         list.add(component);
+    }
+
+    private Point2D getEntityArenaPosition(final MovingEntity entity) {
+        Point2D position = new Point2DImpl();
+        position.setX((ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH));
+        position.setY((ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT));
+        return position;
+    }
+
+    private void entityCenteredImageView(final MovingEntity entity, final String type, final double offset, final double angle, final double opacity) {
+        final ImageView component = new ImageView();
+        component.setImage(cache.get(type).getImage());
+        component.setX(getEntityArenaPosition(entity).getX() -  offset * Math.sin(entity.getRotation() + Math.toRadians(angle - 90)) - component.getImage().getWidth() / 2);
+        component.setY(getEntityArenaPosition(entity).getY() -  offset * Math.cos(entity.getRotation() + Math.toRadians(angle - 90)) - component.getImage().getHeight() / 2);
+        component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
+        component.setOpacity(opacity);
+        graphics.add(component);
     }
 
     /**
