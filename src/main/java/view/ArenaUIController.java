@@ -6,6 +6,7 @@ import controller.stagehandler.StageHandlerImpl;
 import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
@@ -14,6 +15,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import model.Stage;
 import model.entity.MovingEntity;
+import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
@@ -38,7 +40,10 @@ public final class ArenaUIController {
     private static final double HEALTH_Y = 97;
 
     // Offset of the thrusters relative to the ImageView of the entities.
-    private static final double THR_OFFSET = 25;
+    private static final double THRUSTERS_OFFSET = 25;
+
+    // Offset of the crosshair relative to the ImageView of the player.
+    private static final double CROSSHAIR_OFFSET = 100;
 
     @FXML
     private Pane panel;
@@ -66,11 +71,16 @@ public final class ArenaUIController {
     // ImageViews list of graphics to be displayed
     private final List<ImageView> graphics = new ArrayList<>();
 
+    private final List<Node> nodes = new ArrayList<>();
+
     // Reference to model.Stage
     private Stage stageRef;
 
     // Variable used to activate or deactivate the permanence of images on the screen
     private static Boolean trails = true;
+
+    // Variable used to activate or deactivate easter eggs
+    private static Boolean easterEggs = false;
 
     public void setStage(final Stage stage) {
         this.stageRef = stage;
@@ -104,11 +114,14 @@ public final class ArenaUIController {
 
         cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_1.png"));
         cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_2.png"));
+        cache.put("easterEggShip", utilities.ui.Loader.loadResizeImageView("images/spaceships/easter_egg_ship.png"));
 
         cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/player_projectile.png"));
         cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_projectile.png"));
 
         cache.put("bonus", utilities.ui.Loader.loadResizeImageView("images/objects/bonus.png"));
+
+        cache.put("crosshair", utilities.ui.Loader.loadResizeImageView("images/objects/crosshair.png"));
 
         cache.put("playerThruster", utilities.ui.Loader.loadResizeImageView("images/objects/player_thruster.png"));
         cache.put("enemyThruster", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_thruster.png"));
@@ -120,14 +133,21 @@ public final class ArenaUIController {
     public void refresh() {
         list.forEach((component) -> panel.getChildren().remove(component));
         graphics.forEach((component) -> panel.getChildren().remove(component));
+        nodes.forEach((component) -> panel.getChildren().remove(component));
         if (trails) {
             list.clear();
             graphics.clear();
+            nodes.clear();
         }
 
         stageRef.enemies().forEach((enemy) -> {
-            refreshImageView(enemy, "enemyShip1");
-            entityCenteredImageView(enemy, "enemyThruster", THR_OFFSET, 180, enemy.getSpeed().module());
+            if (easterEggs) {
+                refreshImageView(enemy, "easterEggShip");
+            } else {
+                refreshImageView(enemy, "enemyShip1");
+            }
+            entityCenteredImageView(enemy, "enemyThruster", THRUSTERS_OFFSET, 180, enemy.getSpeed().module());
+            entityCenteredProgressBar(enemy, 40, 180, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
         stageRef.projectiles().forEach((projectile) -> {
@@ -135,10 +155,12 @@ public final class ArenaUIController {
         });
 
         refreshImageView(stageRef.player(), "playerShip3");
-        entityCenteredImageView(stageRef.player(), "playerThruster", THR_OFFSET, 180, stageRef.player().getSpeed().module());
+        entityCenteredImageView(stageRef.player(), "playerThruster", THRUSTERS_OFFSET, 180, stageRef.player().getSpeed().module());
+        entityCenteredImageView(stageRef.player(), "crosshair", CROSSHAIR_OFFSET, 0, 1);
 
         list.forEach((component) -> panel.getChildren().add(component));
         graphics.forEach((component) -> panel.getChildren().add(component));
+        nodes.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
 
@@ -180,7 +202,20 @@ public final class ArenaUIController {
         component.setY(getEntityArenaPosition(entity).getY() -  offset * Math.cos(entity.getRotation() + Math.toRadians(angle - 90)) - component.getImage().getHeight() / 2);
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
         component.setOpacity(opacity);
+        component.setScaleX(ScreenUtilities.getCurrentScaleFactor());
+        component.setScaleY(ScreenUtilities.getCurrentScaleFactor());
         graphics.add(component);
+    }
+
+    private void entityCenteredProgressBar(final MovingEntity entity, final double offset, final double angle, final double value) {
+        final ProgressBar component = new ProgressBar();
+        component.getStyleClass().add("enemy-progress-bar");
+        component.setPrefWidth(100 * ScreenUtilities.getCurrentScaleFactor());
+        component.setPrefHeight(10 * ScreenUtilities.getCurrentScaleFactor());
+        component.setLayoutX(getEntityArenaPosition(entity).getX() - component.getPrefWidth() / 2);
+        component.setLayoutY(getEntityArenaPosition(entity).getY() - component.getPrefHeight() / 2 + offset);
+        component.setProgress(value);
+        nodes.add(component);
     }
 
     /**
@@ -189,7 +224,13 @@ public final class ArenaUIController {
      */
     public static void trails() {
         trails = !trails;
-        System.out.println("Trails: " + trails);
+    }
+
+    /**
+     * Toggles easter eggs.
+     */
+    public static void easterEggs() {
+        easterEggs = !easterEggs;
     }
 
 }

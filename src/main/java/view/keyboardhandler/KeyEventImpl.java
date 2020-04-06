@@ -62,6 +62,9 @@ public class KeyEventImpl implements KeyEvent {
         case P:
             view.ArenaUIController.trails();
             break;
+        case MINUS:
+            view.ArenaUIController.easterEggs();
+            break;
         default:
             break;
         }
