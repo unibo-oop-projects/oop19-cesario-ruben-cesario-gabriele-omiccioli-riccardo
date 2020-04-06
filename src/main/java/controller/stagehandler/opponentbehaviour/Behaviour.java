@@ -37,6 +37,6 @@ public interface Behaviour {
       * Return all projectiles fired by the enemy.
       * @return all projectiles fired by the enemy.
       */
-     Collection<Weapon.Projectile> getFired();
+     Collection<Weapon.Projectile> getFiredProjectiles();
 
 }

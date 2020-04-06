@@ -3,6 +3,7 @@ package controller.stagehandler.opponentbehaviour;
 import java.util.Collection;
 
 import model.ship.EnemyShip;
+import model.weapon.Weapon;
 
 public interface OpponentHandler {
 
@@ -21,5 +22,11 @@ public interface OpponentHandler {
     * @param deadEnemies
     */
    void update(Collection<EnemyShip> deadEnemies);
+
+   /**
+    * Return all the projectiles fired by all enemies in the screen.
+    * @return all the projectiles fired by all enemies in the screen.
+    */
+   Collection<Weapon.Projectile> getProjectiles();
 
 }

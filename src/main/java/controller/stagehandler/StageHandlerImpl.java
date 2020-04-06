@@ -124,7 +124,7 @@ public class StageHandlerImpl {
     private void startTurn() {
         this.opponentHandler.invoke();
         this.playerHandler.computeAction();
-        this.stage.spawnProjectiles(this.playerHandler.getFired());
+        this.stage.spawnProjectiles(this.playerHandler.getFiredProjectiles());
         //TODO spawnare i proiettili sparati dai nemici
         /*TODO DEBUG System.out.println(stage.projectiles()); */
     }

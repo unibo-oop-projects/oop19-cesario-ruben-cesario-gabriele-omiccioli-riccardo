@@ -99,7 +99,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
      * {@inheritDoc}
      */
     @Override
-    public Collection<Weapon.Projectile> getFired() {
+    public Collection<Weapon.Projectile> getFiredProjectiles() {
         Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
         this.fired.clear();
         return fired;

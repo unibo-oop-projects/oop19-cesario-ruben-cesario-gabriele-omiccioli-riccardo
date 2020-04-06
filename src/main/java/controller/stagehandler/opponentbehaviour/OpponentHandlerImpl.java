@@ -8,6 +8,7 @@ import model.Stage;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
+import model.weapon.Weapon.Projectile;
 
 public class OpponentHandlerImpl implements OpponentHandler {
 
@@ -62,8 +63,17 @@ public class OpponentHandlerImpl implements OpponentHandler {
         this.aiList.removeIf(ai -> deadEnemies.contains(ai.getEnemy()));
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Collection<Projectile> getProjectiles() {
+        Collection<Projectile> projectiles = new ArrayList<>();
+        this.aiList.forEach(ia -> projectiles.addAll(ia.getFiredProjectiles()));
+        return projectiles;
+    }
+
     protected static PlayerShip getPlayer() {
         return stage.player();
     }
-
 }

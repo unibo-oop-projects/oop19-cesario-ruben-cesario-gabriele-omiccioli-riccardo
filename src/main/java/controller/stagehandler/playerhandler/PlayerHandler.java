@@ -34,7 +34,7 @@ public interface PlayerHandler {
      * Return all projectiles fired by the player.
      * @return all projectiles fired by the player.
      */
-    Collection<Weapon.Projectile> getFired();
+    Collection<Weapon.Projectile> getFiredProjectiles();
 
     /**
      *  Increment levels beaten by the player. 
