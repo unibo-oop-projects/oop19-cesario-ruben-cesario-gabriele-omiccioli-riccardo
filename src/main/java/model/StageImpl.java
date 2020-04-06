@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collection;
+
+import model.entity.Entity;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
@@ -78,5 +80,21 @@ public class StageImpl implements Stage {
     public void spawnPlayer(final PlayerShip player) {
         this.playerShip = player;
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isInPlayerFaction(final Entity entity) {
+        return this.playerShip.equals(entity);
+    };
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isInEnemyFaction(final Entity entity)  {
+        return this.enemyShips.contains(entity);
+    };
 
 }

@@ -122,9 +122,12 @@ public final class ArenaUIController {
 
         list.forEach((component) -> panel.getChildren().add(component));
 
+        score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
+
         //System.out.println("Health: " + ((BasicPlayerShip) stageRef.player()).getHealth() + "  |  MaxHealth: " + ((BasicPlayerShip) stageRef.player()).getMaxHealth());
         //System.out.println("Speed: " + (stageRef.player().getSpeed().module() + "  |  MaxSpeed: " + ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
         //System.out.println(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
+        System.out.println(((BasicPlayerShip) stageRef.player()).getDrag());
         //speed.setProgress(stageRef.player().getSpeed().module() / ((BasicPlayerShip) stageRef.player()).getMaxSpeed());
         speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());

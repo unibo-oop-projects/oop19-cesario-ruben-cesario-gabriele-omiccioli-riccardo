@@ -1,6 +1,8 @@
 package model;
 
 import java.util.Collection;
+
+import model.entity.Entity;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
@@ -91,7 +93,7 @@ public interface Stage {
 
     /**
      * Returns the player currently playing this stage.
-     * @return the player currently playing this stage.
+     * @return the player currently playing this stage
      */
     PlayerShip player();
 
@@ -100,5 +102,19 @@ public interface Stage {
      * @param player : player who will take control of the player ship.
      */
     void spawnPlayer(PlayerShip player);
+
+    /**
+     * Checks if the entity belongs to the player faction.
+     * @param entity
+     * @return True if the entity belongs to the player's faction, false otherwise
+     */
+    boolean isInPlayerFaction(Entity entity);
+
+    /**
+     * Checks if the entity belongs to the enemies faction.
+     * @param entity
+     * @return True if the entity belongs to the enemies faction, false otherwise
+     */
+    boolean isInEnemyFaction(Entity entity);
 
 }
