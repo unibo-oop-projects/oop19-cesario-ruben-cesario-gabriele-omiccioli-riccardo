@@ -22,9 +22,10 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Collection<Weapon.Projectile> fired;
    private Vector2D target;
    private PlayerShip player;
-   private static final double TRIGGER_DISTANCE = 45.0D;
+   private static final double TRIGGER_DISTANCE = 20.0D;
    private static final double TRIGGER_DISTANCE_TOLERANCE = 3.0D;
-   private static final double FIELD_OF_VIEW = Math.PI / 10;
+   private static final double FIELD_OF_VIEW = Math.PI / 12;
+   private static final double FIELD_OF_VIEW_TOLERANCE = Math.PI / 30;
 
    public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
@@ -41,6 +42,8 @@ public class BasicOpponentIAImpl implements Behaviour {
    public void evaluateStrategy() {
        this.player = OpponentHandlerImpl.getPlayer();
        this.target = new Vector2DImpl(this.enemy.getPosition(), this.player.getPosition());
+       System.out.println("VEDO IL PLAYER?\t" + (((Math.abs(((this.target.angleOfThisVector()) - (this.enemy.getRotation()))) - FIELD_OF_VIEW) <= FIELD_OF_VIEW_TOLERANCE) ? "VERO" : "FALSO"));
+       System.out.println("SONO VICINO AL PLAYER?\t" + ((this.enemy.getPosition().distance(this.player.getPosition()) <= TRIGGER_DISTANCE) ? "VERO" : "FALSO"));
        if (isNearThePlayer()) {
            if (canSeeThePlayer()) {
                shoot();
@@ -60,7 +63,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void turn() {
-        if (this.target.angleOfThisVector() - enemy.getRotation() % (Math.PI * 2) > (Math.PI)) {
+        if ((this.target.angleOfThisVector() - enemy.getRotation()) % (Math.PI * 2) > (Math.PI)) {
           enemy.rotateClockwise(enemy.getMaxAngularSpeed());
         } else {
           enemy.rotateAnticlockwise(enemy.getMaxAngularSpeed());
@@ -72,15 +75,26 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void move() {
-        if (Math.abs(this.enemy.getPosition().distance(this.player.getPosition()) - TRIGGER_DISTANCE) > TRIGGER_DISTANCE_TOLERANCE) {
+        System.out.println("DISTANZA DAL PLAYER: " + (Math.abs(this.enemy.getPosition().distance(this.player.getPosition()) - TRIGGER_DISTANCE)));
+        if (enemy.getSpeed().equals(new Vector2DImpl())) {
+            System.out.println("ACCELERO DA FERMO");
+            this.enemy.accelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
+        } else if (Math.abs(this.enemy.getPosition().distance(this.player.getPosition()) - TRIGGER_DISTANCE) > TRIGGER_DISTANCE_TOLERANCE) {
+            System.out.println("CONTROLLO I 3 CASI DI MOVIMENTO:");
             if (!isNearThePlayer() && canSeeThePlayer()) {
                 this.enemy.accelerate(this.target.multiplyByScalar(this.enemy.getMaxAcceleration() / this.target.module()));
+                System.out.println("ACCELERO VERSO IL PLAYER: SONO LONTANO MA LO VEDO");
             } else if (isNearThePlayer() && canSeeThePlayer()) {
+                System.out.println("DECELERO DAL PLAYER: SONO VICINO E LO VEDO");
                 this.enemy.decelerate(this.target.multiplyByScalar(this.enemy.getMaxAcceleration() / this.target.module()));
             } else if (isNearThePlayer() && !canSeeThePlayer()) {
+                System.out.println("DECELERO DAL PLAYER: SONO VICINO MA NON LO VEDO");
                 this.enemy.decelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
             }
+        } else {
+            System.out.println("NESSUN MOVIMENTO AVVENUTO");
         }
+        System.out.println("---------------------------------------------------------------------------------------------------");
     }
 
 
@@ -116,7 +130,13 @@ public class BasicOpponentIAImpl implements Behaviour {
     }
 
     private boolean canSeeThePlayer() {
-        return (Math.abs(this.target.angleOfThisVector() - enemy.getRotation())) % (Math.PI * 2) <= FIELD_OF_VIEW;
+        System.out.println("ENTRO NELLA CONDIZIONE CAN_SEE_THE_PLAYER");
+        System.out.println("TARGET ANGLE: " + this.target.angleOfThisVector() + "\tENEMY SPEED: " + this.enemy.getSpeed() + "\t ENEMY ROTATION: " + enemy.getRotation());
+        System.out.println("ANGOLO (angle): \t\t" + (this.target.angleOfThisVector() - this.enemy.getRotation()) + "\tFIELD_OF_VIEW: " + FIELD_OF_VIEW);
+        System.out.println("ANGOLO Math.abs(angle): \t" + Math.abs((this.target.angleOfThisVector() - this.enemy.getRotation())) + "\tFIELD_OF_VIEW: " + FIELD_OF_VIEW);
+        System.out.println("ANGOLO Math.abs(angle) % 2PI:   " + Math.abs((this.target.angleOfThisVector() - this.enemy.getRotation())) % (Math.PI * 2) + "\tFIELD_OF_VIEW: " + FIELD_OF_VIEW);
+        System.out.println("ANGOLO Math.abs(MAth.abs(angle) % 2PI:   " + ((Math.abs(this.target.angleOfThisVector()) - Math.abs(this.enemy.getRotation()))) % (Math.PI * 2) + "\tFIELD_OF_VIEW: " + FIELD_OF_VIEW);
+        return (Math.abs(((this.target.angleOfThisVector()) - (this.enemy.getRotation()))) - FIELD_OF_VIEW) <= FIELD_OF_VIEW_TOLERANCE;
     }
 
     private boolean isNearThePlayer() {

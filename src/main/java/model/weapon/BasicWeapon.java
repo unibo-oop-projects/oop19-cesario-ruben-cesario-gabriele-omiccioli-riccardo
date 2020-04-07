@@ -14,7 +14,7 @@ import utilities.math.Vector2DImpl;
  */
 public class BasicWeapon implements Weapon {
 
-    private static final int DEFAULT_RATE_OF_FIRE = 100;
+    private static final int DEFAULT_RATE_OF_FIRE = 10;
     private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(3, 0.4, 30);
     private final int rateOfFire;
 
