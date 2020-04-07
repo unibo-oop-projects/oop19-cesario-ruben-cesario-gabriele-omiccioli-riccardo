@@ -8,7 +8,7 @@
 
 <Pane fx:id="panel" stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.QuitMenuUIController">
    <children>
-      <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
+      <Rectangle fx:id="background" height="2160.0" smooth="false" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="432.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/menuBackground.png" />

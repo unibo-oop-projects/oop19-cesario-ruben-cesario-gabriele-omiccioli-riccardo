@@ -25,7 +25,7 @@ public final class InitialMenuUIController {
 
     // X and Y positions of the backgorundImage in percentage relative to the stage.
     private static final double LABEL_X = 50;
-    private static final double LABEL_Y = 65;
+    private static final double LABEL_Y = 70;
 
     @FXML
     private Rectangle background;
@@ -63,8 +63,7 @@ public final class InitialMenuUIController {
         label.setWrapText(true);
         label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
                 + "    Scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
-                + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
-                + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
+                + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight());
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
     }
 

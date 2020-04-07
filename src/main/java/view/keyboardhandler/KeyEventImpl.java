@@ -5,6 +5,7 @@ import java.io.IOException;
 import application.Main;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
+import view.Sound;
 import view.View;
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
@@ -77,6 +78,12 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case CONTROL:
             View.easterEgg();
+            break;
+        case COMMA:
+            Sound.decreaseVolume();
+            break;
+        case PERIOD:
+            Sound.increaseVolume();
             break;
         default:
             break;

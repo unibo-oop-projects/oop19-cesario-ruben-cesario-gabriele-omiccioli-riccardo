@@ -10,6 +10,9 @@ public final class Sound {
     // Initial volume value of 0.1 = 10% max volume
     private static final double INITIAL_VOLUME = 0.1;
 
+    // Step of the volume to be increased or decreased
+    private static final double VOLUME_STEP = 0.1;
+
     // Variable used for volume control
     private static double volume = INITIAL_VOLUME;
 
@@ -37,14 +40,6 @@ public final class Sound {
 
         SOUND_CACHE.put("mouseOver", new Media(ClassLoader.getSystemResource("sounds/mouse_over.wav").toString()));
         SOUND_CACHE.put("mouseClick", new Media(ClassLoader.getSystemResource("sounds/mouse_click.wav").toString()));
-    }
-
-    /**
-     * Sets the volume of the media player (0 min, 1 max).
-     * @param value
-     */
-    public static void setVolume(final double value) {
-        volume = value;
     }
 
     /**
@@ -77,6 +72,54 @@ public final class Sound {
             }
         }
         playMusic(key);
+    }
+
+    /**
+     * Sets the volume of the media player (0 min, 1 max).
+     * @param value
+     */
+    public static void setVolume(final double value) {
+        if (value >= 0 && value <= 1) {
+            volume = value;
+            refreshVolume();
+        }
+    }
+
+    /**
+     * Returns the volume of the media player (0 min, 1 max).
+     * @return volume
+     */
+    public static double getVolume() {
+        return volume;
+    }
+
+    /**
+     * Decrease volume by VOLUME_STEP.
+     */
+    public static void decreaseVolume() {
+        if (volume - VOLUME_STEP >= 0) {
+            volume = volume - VOLUME_STEP;
+            refreshVolume();
+        }
+    }
+
+    /**
+     * Increase volume by VOLUME_STEP.
+     */
+    public static void increaseVolume() {
+        if (volume + VOLUME_STEP <= 1) {
+            volume = volume + VOLUME_STEP;
+            refreshVolume();
+        }
+    }
+
+    /**
+     * Refresh the volume of the players.
+     */
+    private static void refreshVolume() {
+        if (musicPlayer != null) {
+            musicPlayer.setVolume(volume);
+        }
     }
 
 }

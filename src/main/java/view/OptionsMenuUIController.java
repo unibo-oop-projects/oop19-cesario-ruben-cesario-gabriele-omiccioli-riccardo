@@ -2,6 +2,7 @@ package view;
 
 import application.Main;
 import javafx.fxml.FXML;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -69,6 +70,12 @@ public final class OptionsMenuUIController {
     private ImageView modeRButton;
 
     @FXML
+    private ProgressBar effectsVolume;
+
+    @FXML
+    private ProgressBar musicVolume;
+
+    @FXML
     public void resLButtonClicked() {
         Main.getStage().setFullScreen(false);
         ScreenUtilities.setPreviousResolution();
@@ -96,6 +103,7 @@ public final class OptionsMenuUIController {
             Main.getStage().setFullScreen(true);
             this.draw();
         }
+        musicVolume.setProgress(Sound.getVolume());
     }
 
     @FXML
@@ -145,6 +153,9 @@ public final class OptionsMenuUIController {
 
         UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
         UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
+
+        UIUtilities.resizeAndReposition(effectsVolume, 50, 70);
+        UIUtilities.resizeAndReposition(musicVolume, 50, 80);
     }
 
 }

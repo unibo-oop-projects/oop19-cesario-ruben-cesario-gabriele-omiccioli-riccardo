@@ -44,6 +44,8 @@
             <Image url="@../images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
+      <ProgressBar fx:id="effectsVolume" layoutX="1671.0" layoutY="1427.0" prefWidth="500.0" progress="0.0" />
+      <ProgressBar fx:id="musicVolume" layoutX="1677.0" layoutY="1511.0" prefWidth="500.0" progress="0.0" />
    </children>
 
 </Pane>
