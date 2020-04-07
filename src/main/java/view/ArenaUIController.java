@@ -11,8 +11,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import model.Stage;
@@ -81,9 +79,6 @@ public final class ArenaUIController {
     // Variable used to activate or deactivate the permanence of images on the screen
     private static Boolean trails = true;
 
-    // Variable used to activate or deactivate easter eggs
-    private static Boolean easterEggs = false;
-
     public void setStage(final Stage stage) {
         this.stageRef = stage;
     }
@@ -143,7 +138,7 @@ public final class ArenaUIController {
         }
 
         stageRef.enemies().forEach((enemy) -> {
-            if (easterEggs) {
+            if (View.isEasterEgg()) {
                 refreshImageView(enemy, "easterEggShip");
             } else {
                 refreshImageView(enemy, "enemyShip1");
@@ -226,13 +221,6 @@ public final class ArenaUIController {
      */
     public static void trails() {
         trails = !trails;
-    }
-
-    /**
-     * Toggles easter eggs.
-     */
-    public static void easterEggs() {
-        easterEggs = !easterEggs;
     }
 
 }

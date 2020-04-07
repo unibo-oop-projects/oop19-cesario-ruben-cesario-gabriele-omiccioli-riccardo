@@ -154,6 +154,10 @@ public final class Main extends Application {
         return controller;
     }
 
+    /**
+     * 
+     * @return view
+     */
     public static View getView() {
         return view;
     }

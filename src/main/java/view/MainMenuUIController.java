@@ -60,7 +60,7 @@ public final class MainMenuUIController {
     public void startButtonClicked() throws IOException {
         ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
         Main.getController().startStageGame(" ", EntityID.SPACESHIP_BASIC); // TODO: player name
-        Main.getView().getSound().changeMusic("arenaMusic1");
+        Sound.changeMusic("arenaMusic1");
     }
 
     @FXML
@@ -80,7 +80,7 @@ public final class MainMenuUIController {
 
     @FXML
     public void buttonMouseEntered() {
-        Main.getView().getSound().play("mouseOver");
+        Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
@@ -97,7 +97,7 @@ public final class MainMenuUIController {
         UIUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);
         UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
         UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
-        Main.getView().getSound().changeMusic("menuMusic");
+        Sound.changeMusic("menuMusic");
     }
 
 }

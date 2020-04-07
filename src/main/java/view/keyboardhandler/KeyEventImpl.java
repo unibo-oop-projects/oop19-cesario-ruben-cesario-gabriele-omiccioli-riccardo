@@ -5,6 +5,8 @@ import java.io.IOException;
 import application.Main;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
+import view.View;
+import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 
 /**
@@ -13,6 +15,8 @@ import controller.stagehandler.playerhandler.PlayerHandler;
 public class KeyEventImpl implements KeyEvent {
 
     private PlayerHandler handler;
+
+    private static Boolean pause = false;
 
     public KeyEventImpl(final PlayerHandler handler) {
         this.handler = handler;
@@ -48,7 +52,7 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case SPACE:
             handler.activate(PlayerHandler.PlayerAction.SHOOT);
-            Main.getView().getSound().play("shoot1");
+            View.receiveEvent(ControllerEvent.SHOOT);
             break;
         case ESCAPE:
             try {
@@ -61,10 +65,18 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
+            // TODO: Check thread wait
+            if (pause) {
+                Main.getController().resumeGame();
+            } else {
+                Main.getController().pauseGame();
+            }
+            break;
+        case T:
             view.ArenaUIController.trails();
             break;
-        case MINUS:
-            view.ArenaUIController.easterEggs();
+        case CONTROL:
+            View.easterEgg();
             break;
         default:
             break;
