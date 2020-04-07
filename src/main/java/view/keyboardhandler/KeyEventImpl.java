@@ -1,6 +1,8 @@
 package view.keyboardhandler;
 
 import java.io.IOException;
+
+import application.Main;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import controller.stagehandler.playerhandler.PlayerHandler;
@@ -46,6 +48,7 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case SPACE:
             handler.activate(PlayerHandler.PlayerAction.SHOOT);
+            Main.getView().getSound().play("shoot1");
             break;
         case ESCAPE:
             try {

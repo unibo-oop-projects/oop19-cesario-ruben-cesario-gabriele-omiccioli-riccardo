@@ -160,9 +160,9 @@ public final class ArenaUIController {
         entityCenteredImageView(stageRef.player(), "playerThruster", THRUSTERS_OFFSET, 180, stageRef.player().getSpeed().module());
         entityCenteredImageView(stageRef.player(), "crosshair", CROSSHAIR_OFFSET, 0, 1);
 
-        list.forEach((component) -> panel.getChildren().add(component));
-        graphics.forEach((component) -> panel.getChildren().add(component));
         nodes.forEach((component) -> panel.getChildren().add(component));
+        graphics.forEach((component) -> panel.getChildren().add(component));
+        list.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
 

@@ -42,7 +42,6 @@ public final class InitialMenuUIController {
     @FXML
     public void okButtonClicked() throws IOException {
         ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
-        Main.getView().getSound().play("menuMusic");
     }
 
     @FXML
