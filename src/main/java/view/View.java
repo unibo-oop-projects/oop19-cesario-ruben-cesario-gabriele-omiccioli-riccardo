@@ -1,6 +1,7 @@
 package view;
 
 import controller.Controller;
+import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
 import view.keyboardhandler.KeyEvent;
@@ -14,7 +15,8 @@ public class View {
 
     private KeyEvent keyEvent;
 
-    private Sound sound = new Sound();
+    // Variable used to activate or deactivate easter eggs
+    private static Boolean easterEggs = false;
 
     /**
      * Temporary constructor.
@@ -68,10 +70,35 @@ public class View {
     }
 
     /**
-     * @return sound
+     * 
+     * @param event
      */
-    public Sound getSound() {
-        return this.sound;
+    public static void receiveEvent(final ControllerEvent event) {
+        switch (event) {
+            case SHOOT:
+                if (easterEggs) {
+                    Sound.play("pew");
+                } else {
+                    Sound.play("shoot1");
+                }
+                break;
+            default:
+
+                break;
+        }
     }
 
+    public static void easterEgg() {
+        easterEggs = !easterEggs;
+        if (easterEggs) {
+            Sound.changeMusic("elevatorMusic");
+            Sound.play("yay");
+        } else {
+            Sound.changeMusic("arenaMusic2");
+        }
+    } 
+
+    public static Boolean isEasterEgg() {
+        return easterEggs;
+    }
 }

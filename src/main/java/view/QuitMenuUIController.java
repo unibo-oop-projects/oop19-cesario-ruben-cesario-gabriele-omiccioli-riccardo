@@ -60,7 +60,7 @@ public final class QuitMenuUIController {
 
     @FXML
     public void buttonMouseEntered() {
-        Main.getView().getSound().play("mouseOver");
+        Sound.play("mouseOver");
         Main.setCursorOver();
     }
 

@@ -58,7 +58,9 @@ public final class MainMenuUIController {
 
     @FXML
     public void startButtonClicked() throws IOException {
-        ((SpaceshipSelectionUIController) utilities.ui.Loader.loadFXML("layouts/spaceshipSelection.fxml").getController()).draw();
+        ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
+        Main.getController().startStageGame(" ", EntityID.SPACESHIP_BASIC); // TODO: player name
+        Main.getView().getSound().changeMusic("arenaMusic1");
     }
 
     @FXML
