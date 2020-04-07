@@ -78,17 +78,14 @@ public final class MainMenuUIController {
     }
 
     @FXML
-    public void buttonMouseEntered(final MouseEvent event) throws IOException {
+    public void buttonMouseEntered() {
         Main.getView().getSound().play("mouseOver");
         Main.setCursorOver();
-        //((Node) event.getSource()).setEffect(new DropShadow(20, Color.LIME));
-        //startButton.setEffect(new DropShadow(20, Color.LIME));
     }
 
     @FXML
-    public void buttonMouseExited(final MouseEvent event) throws IOException {
+    public void buttonMouseExited() {
         Main.setCursorPointer();
-        //((Node) event.getSource()).setEffect(new DropShadow(0, Color.BLACK));;
     }
 
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game

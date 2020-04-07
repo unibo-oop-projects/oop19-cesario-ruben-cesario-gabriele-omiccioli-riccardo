@@ -7,15 +7,15 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.InitialMenuUIController">
+<Pane stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.InitialMenuUIController">
    <children>
-      <Rectangle id="background" fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
+      <Rectangle fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1700.0" fitWidth="2300.0" layoutX="770.0" layoutY="230.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/initialMenuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="okButton" fitHeight="200.0" fitWidth="300.0" layoutX="1770.0" layoutY="1628.0" onMouseClicked="#okButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="okButton" fitHeight="200.0" fitWidth="300.0" layoutX="1770.0" layoutY="1628.0" onMouseClicked="#okButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/okButton.png" />
          </image>

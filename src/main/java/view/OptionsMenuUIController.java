@@ -98,6 +98,17 @@ public final class OptionsMenuUIController {
         }
     }
 
+    @FXML
+    public void buttonMouseEntered() {
+        Main.getView().getSound().play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    @FXML
+    public void buttonMouseExited() {
+        Main.setCursorPointer();
+    }
+
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);

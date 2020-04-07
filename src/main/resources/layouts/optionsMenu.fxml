@@ -6,7 +6,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane fx:id="panel" prefHeight="2160.0" prefWidth="3840.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.OptionsMenuUIController">
+<Pane fx:id="panel" prefHeight="2160.0" prefWidth="3840.0" stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.OptionsMenuUIController">
    <children>
       <Rectangle id="background" fx:id="background" height="2160.0" pickOnBounds="true" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1080.0" fitWidth="1920.0" layoutX="960.0" layoutY="540.0" pickOnBounds="true" preserveRatio="true">
@@ -14,7 +14,7 @@
             <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resLButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="resLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="764.0" onMouseClicked="#resLButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/leftArrowButton.png" />
          </image>
@@ -24,12 +24,12 @@
             <Image url="@../images/texts/3840x2160Text.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resRButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="resRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="764.0" onMouseClicked="#resRButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/rightArrowButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="modeLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="modeLButton" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/leftArrowButton.png" />
          </image>
@@ -39,7 +39,7 @@
             <Image url="@../images/texts/windowedText.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="modeRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="modeRButton" fitHeight="200.0" fitWidth="200.0" layoutX="2396.0" layoutY="1196.0" onMouseClicked="#modeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/rightArrowButton.png" />
          </image>

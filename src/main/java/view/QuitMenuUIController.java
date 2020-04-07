@@ -1,6 +1,8 @@
 package view;
 
 import java.io.IOException;
+
+import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -54,6 +56,17 @@ public final class QuitMenuUIController {
     @FXML
     public void yesButtonClicked() {
         System.exit(0);
+    }
+
+    @FXML
+    public void buttonMouseEntered() {
+        Main.getView().getSound().play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    @FXML
+    public void buttonMouseExited() {
+        Main.setCursorPointer();
     }
 
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game

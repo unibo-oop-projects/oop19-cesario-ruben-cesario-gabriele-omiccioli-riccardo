@@ -45,6 +45,17 @@ public final class InitialMenuUIController {
         Main.getView().getSound().play("menuMusic");
     }
 
+    @FXML
+    public void buttonMouseEntered() {
+        Main.getView().getSound().play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    @FXML
+    public void buttonMouseExited() {
+        Main.setCursorPointer();
+    }
+
     public void draw() {
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
@@ -52,7 +63,7 @@ public final class InitialMenuUIController {
 
         label.setWrapText(true);
         label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
-                + "    Windows scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
+                + "    Scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight()
                 + "\nNote that resolutions not in 16/9 ratio and Windows scaling could cause the game to not display properly");
         UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
