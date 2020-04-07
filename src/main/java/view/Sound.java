@@ -14,6 +14,7 @@ public class Sound {
 
     public Sound() {
         soundCache.put("menuMusic", new Media(ClassLoader.getSystemResource("sounds/menu_music.mp3").toString()));
+        soundCache.put("mouseOver", new Media(ClassLoader.getSystemResource("sounds/mouse_over.wav").toString()));
     }
 
     /**
@@ -31,5 +32,12 @@ public class Sound {
         mediaPlayer = new MediaPlayer(soundCache.get(key));
         mediaPlayer.setVolume(INITIAL_VOLUME);
         mediaPlayer.play();
+    }
+
+    /**
+     * 
+     */
+    public void stop() {
+        mediaPlayer.stop();
     }
 }

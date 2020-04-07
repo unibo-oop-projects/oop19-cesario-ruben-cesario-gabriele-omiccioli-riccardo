@@ -8,7 +8,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane fx:id="panel" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainMenuUIController">
+<Pane fx:id="panel" stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainMenuUIController">
 
   <children>
       <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="3840.0" />
@@ -17,33 +17,26 @@
             <Image url="@../images/mainMenuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="startButton" fitHeight="200.0" fitWidth="1000.0" layoutX="1420.0" layoutY="764.0" onMouseClicked="#startButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="startButton" fitHeight="200.0" fitWidth="1000.0" layoutX="1420.0" layoutY="764.0" onMouseClicked="#startButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/startButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="leaderboardButton" fitHeight="200.0" fitWidth="850.0" layoutX="1495.0" layoutY="1088.0" onMouseClicked="#leaderboardButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="leaderboardButton" fitHeight="200.0" fitWidth="850.0" layoutX="1495.0" layoutY="1088.0" onMouseClicked="#leaderboardButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/leaderboardButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="optionsButton" fitHeight="200.0" fitWidth="550.0" layoutX="1645.0" layoutY="1412.0" onMouseClicked="#optionsButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="optionsButton" fitHeight="200.0" fitWidth="550.0" layoutX="1645.0" layoutY="1412.0" onMouseClicked="#optionsButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/optionsButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="quitButton" fitHeight="200.0" fitWidth="350.0" layoutX="1745.0" layoutY="1736.0" onMouseClicked="#quitButtonClicked" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="quitButton" fitHeight="200.0" fitWidth="350.0" layoutX="1745.0" layoutY="1736.0" onMouseClicked="#quitButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/quitButton.png" />
          </image>
       </ImageView>
-      <Label fx:id="label" layoutX="2501.0" layoutY="2089.0" prefHeight="58.0" prefWidth="1295.0" text="Cesario Ruben, Cesario Jahrim Gabriele, Omiccioli Riccardo - OverGit V1.0" textAlignment="CENTER" textFill="#252525">
-         <font>
-            <Font size="40.0" />
-         </font>
-         <effect>
-            <DropShadow height="80.0" radius="40.0" spread="0.8" width="80.0" />
-         </effect></Label>
   </children>
 
 </Pane>

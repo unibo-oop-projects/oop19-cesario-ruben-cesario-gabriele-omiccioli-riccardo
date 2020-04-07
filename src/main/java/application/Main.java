@@ -60,9 +60,8 @@ public final class Main extends Application {
 
         scene = new Scene(root, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight(), Color.BLACK);
 
-        // Setting mouse cursor image
-        final Image image = utilities.ui.Loader.loadImage("images/mousePointer.png");
-        scene.setCursor(new ImageCursor(image));
+        // Setting mouse cursor
+        setCursorPointer();
 
         // Setting the style of the stage to UNDECORATED and positioning it in the center of the screen
         stage.initStyle(StageStyle.UNDECORATED);
@@ -157,5 +156,17 @@ public final class Main extends Application {
 
     public static View getView() {
         return view;
+    }
+
+    public static void setCursorPointer() {
+        scene.setCursor(new ImageCursor(utilities.ui.Loader.loadImage("images/mousePointer.png")));
+    }
+
+    public static void setCursorOver() {
+        scene.setCursor(new ImageCursor(utilities.ui.Loader.loadImage("images/mouseOver.png")));
+    }
+
+    public static void setCursorHide() {
+        scene.setCursor(null);
     }
 }

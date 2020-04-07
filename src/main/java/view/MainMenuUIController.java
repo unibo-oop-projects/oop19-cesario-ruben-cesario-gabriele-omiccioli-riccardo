@@ -1,13 +1,10 @@
 package view;
 
 import java.io.IOException;
-
 import application.Main;
-import controller.MainController;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.entity.EntityID;
@@ -38,10 +35,6 @@ public final class MainMenuUIController {
     private static final double QUIT_BTN_X = 50;
     private static final double QUIT_BTN_Y = 85;
 
-    // X and Y positions of the label in percentage relative to the stage.
-    private static final double LABEL_X = 82;
-    private static final double LABEL_Y = 98;
-
     @FXML
     private Pane panel;
 
@@ -64,9 +57,6 @@ public final class MainMenuUIController {
     private ImageView quitButton;
 
     @FXML
-    private Label label;
-
-    @FXML
     public void startButtonClicked() throws IOException {
         ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
         Main.getController().startStageGame(" ", EntityID.SPACESHIP_BASIC); // TODO: player name
@@ -87,6 +77,20 @@ public final class MainMenuUIController {
         ((QuitMenuUIController) utilities.ui.Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
     }
 
+    @FXML
+    public void buttonMouseEntered(final MouseEvent event) throws IOException {
+        Main.getView().getSound().play("mouseOver");
+        Main.setCursorOver();
+        //((Node) event.getSource()).setEffect(new DropShadow(20, Color.LIME));
+        //startButton.setEffect(new DropShadow(20, Color.LIME));
+    }
+
+    @FXML
+    public void buttonMouseExited(final MouseEvent event) throws IOException {
+        Main.setCursorPointer();
+        //((Node) event.getSource()).setEffect(new DropShadow(0, Color.BLACK));;
+    }
+
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
@@ -95,7 +99,6 @@ public final class MainMenuUIController {
         UIUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);
         UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
         UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
-        UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
     }
 
 }
