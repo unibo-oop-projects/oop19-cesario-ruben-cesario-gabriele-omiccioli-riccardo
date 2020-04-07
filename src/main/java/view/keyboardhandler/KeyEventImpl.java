@@ -1,8 +1,6 @@
 package view.keyboardhandler;
 
 import java.io.IOException;
-
-import application.Main;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import controller.stagehandler.playerhandler.PlayerHandler;

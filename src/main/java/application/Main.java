@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import view.InitialMenuUIController;
+import view.Sound;
 import view.View;
 
 /**
@@ -152,5 +153,9 @@ public final class Main extends Application {
      */
     public static Controller getController() {
         return controller;
+    }
+
+    public static View getView() {
+        return view;
     }
 }

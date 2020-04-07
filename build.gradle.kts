@@ -12,6 +12,10 @@ plugins {
 }
 repositories {
     jcenter() // Contains the whole Maven Central + other stuff
+    /*maven {
+        url = uri("http://mvnrepository.com")
+        artifactUrls("https://mvnrepository.com/artifact/org.openjfx/javafx-media")
+    }*/
 }
 // List of JavaFX modules you need. Comment out things you are not using.
 val javaFXModules = listOf(
@@ -19,7 +23,8 @@ val javaFXModules = listOf(
     "controls",
     "fxml",
     "swing",
-    "graphics"
+    "graphics",
+    "media"
 )
 // All required for OOP
 val supportedPlatforms = listOf("linux", "mac", "win")

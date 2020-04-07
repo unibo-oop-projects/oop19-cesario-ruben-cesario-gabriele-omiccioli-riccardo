@@ -14,6 +14,8 @@ public class View {
 
     private KeyEvent keyEvent;
 
+    private Sound sound = new Sound();
+
     /**
      * Temporary constructor.
      * @param controller
@@ -63,6 +65,13 @@ public class View {
      */
     public void setStage(final Stage stage) {
         arenaController.setStage(stage);
+    }
+
+    /**
+     * @return sound
+     */
+    public Sound getSound() {
+        return this.sound;
     }
 
 }

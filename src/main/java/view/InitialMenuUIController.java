@@ -1,6 +1,8 @@
 package view;
 
 import java.io.IOException;
+
+import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -40,6 +42,7 @@ public final class InitialMenuUIController {
     @FXML
     public void okButtonClicked() throws IOException {
         ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+        Main.getView().getSound().play("menuMusic");
     }
 
     public void draw() {
