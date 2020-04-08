@@ -16,6 +16,9 @@ public final class Sound {
     // Variable used for volume control
     private static double volume = INITIAL_VOLUME;
 
+    // Variable used to activate or deactivate music
+    private static Boolean music = true;
+
     private static final Map<String, Media> SOUND_CACHE = new HashMap<>();;
     private static MediaPlayer musicPlayer;
 
@@ -58,7 +61,11 @@ public final class Sound {
     public static void playMusic(final String key) {
         musicPlayer = new MediaPlayer(SOUND_CACHE.get(key));
         musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        musicPlayer.setVolume(volume);
+        if (music) {
+            musicPlayer.setVolume(volume);
+        } else {
+            musicPlayer.setVolume(0);
+        }
         musicPlayer.play();
     }
 
@@ -66,12 +73,19 @@ public final class Sound {
      * @param key
      */
     public static void changeMusic(final String key) {
+        // If the musicPlayer exists
         if (musicPlayer != null) {
+            // If the musicPlayer is playing
             if (musicPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
-                musicPlayer.stop();
+                // If the music to be started is not the one currently being played
+                if (musicPlayer.getMedia() != SOUND_CACHE.get(key)) {
+                    musicPlayer.stop();
+                    playMusic(key);
+                }
             }
+        } else {
+            playMusic(key);
         }
-        playMusic(key);
     }
 
     /**
@@ -81,7 +95,7 @@ public final class Sound {
     public static void setVolume(final double value) {
         if (value >= 0 && value <= 1) {
             volume = value;
-            refreshVolume();
+            refreshMusicVolume();
         }
     }
 
@@ -99,7 +113,7 @@ public final class Sound {
     public static void decreaseVolume() {
         if (volume - VOLUME_STEP >= 0) {
             volume = volume - VOLUME_STEP;
-            refreshVolume();
+            refreshMusicVolume();
         }
     }
 
@@ -109,16 +123,39 @@ public final class Sound {
     public static void increaseVolume() {
         if (volume + VOLUME_STEP <= 1) {
             volume = volume + VOLUME_STEP;
-            refreshVolume();
+            refreshMusicVolume();
         }
     }
 
     /**
      * Refresh the volume of the players.
      */
-    private static void refreshVolume() {
+    private static void refreshMusicVolume() {
         if (musicPlayer != null) {
+            if (music) {
+                musicPlayer.setVolume(volume);
+            }
+        }
+    }
+
+    /**
+     * Returns the value of the music variable, used to decide if music should be playing.
+     * @return music
+     */
+    public static Boolean isMusicActive() {
+        return music;
+    }
+
+    /**
+     * Sets the value of music variable, used to decide if music should be playing.
+     * @param value
+     */
+    public static void setMusicActive(final Boolean value) {
+        music = value;
+        if (music) {
             musicPlayer.setVolume(volume);
+        } else {
+            musicPlayer.setVolume(0);
         }
     }
 

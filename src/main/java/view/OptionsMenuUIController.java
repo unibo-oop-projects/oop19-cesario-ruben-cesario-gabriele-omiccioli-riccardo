@@ -21,27 +21,51 @@ public final class OptionsMenuUIController {
 
     // X and Y positions of the resText image in percentage relative to the stage.
     private static final double RES_TEXT_X = 50;
-    private static final double RES_TEXT_Y = 40;
+    private static final double RES_TEXT_Y = 35;
 
     // X and Y positions of the resLButton image in percentage relative to the stage.
-    private static final double RES_L_BTN_X = 35;
-    private static final double RES_L_BTN_Y = 40;
+    private static final double RES_L_BTN_X = 37;
+    private static final double RES_L_BTN_Y = 35;
 
     // X and Y positions of the resRButton image in percentage relative to the stage.
-    private static final double RES_R_BTN_X = 65;
-    private static final double RES_R_BTN_Y = 40;
+    private static final double RES_R_BTN_X = 63;
+    private static final double RES_R_BTN_Y = 35;
 
     // X and Y positions of the modeText image in percentage relative to the stage.
     private static final double MODE_TEXT_X = 50;
-    private static final double MODE_TEXT_Y = 60;
+    private static final double MODE_TEXT_Y = 45;
 
     // X and Y positions of the modeLButton image in percentage relative to the stage.
-    private static final double MODE_L_BTN_X = 35;
-    private static final double MODE_L_BTN_Y = 60;
+    private static final double MODE_L_BTN_X = 37;
+    private static final double MODE_L_BTN_Y = 45;
 
     // X and Y positions of the modeRButton image in percentage relative to the stage.
-    private static final double MODE_R_BTN_X = 65;
-    private static final double MODE_R_BTN_Y = 60;
+    private static final double MODE_R_BTN_X = 63;
+    private static final double MODE_R_BTN_Y = 45;
+
+    // X and Y positions of the audioVolText image in percentage relative to the stage.
+    private static final double VOL_TEXT_X = 40;
+    private static final double VOL_TEXT_Y = 55;
+
+    // X and Y positions of the audioVolume progress bar in percentage relative to the stage.
+    private static final double VOL_X = 60;
+    private static final double VOL_Y = 55;
+
+    // X and Y positions of the decVolButton image in percentage relative to the stage.
+    private static final double VOL_D_BTN_X = 50;
+    private static final double VOL_D_BTN_Y = 55;
+
+    // X and Y positions of the incVolButton image in percentage relative to the stage.
+    private static final double VOL_I_BTN_X = 70;
+    private static final double VOL_I_BTN_Y = 55;
+
+    // X and Y positions of the musicText image in percentage relative to the stage.
+    private static final double MUSIC_TEXT_X = 40;
+    private static final double MUSIC_TEXT_Y = 65;
+
+    // X and Y positions of the musicButton image in percentage relative to the stage.
+    private static final double MUSIC_BTN_X = 50;
+    private static final double MUSIC_BTN_Y = 65;
 
     @FXML
     private Pane panel;
@@ -70,10 +94,22 @@ public final class OptionsMenuUIController {
     private ImageView modeRButton;
 
     @FXML
-    private ProgressBar effectsVolume;
+    private ImageView audioVolText;
 
     @FXML
-    private ProgressBar musicVolume;
+    private ProgressBar audioVolume;
+
+    @FXML
+    private ImageView decVolButton;
+
+    @FXML
+    private ImageView incVolButton;
+
+    @FXML
+    private ImageView musicText;
+
+    @FXML
+    private ImageView musicButton;
 
     @FXML
     public void resLButtonClicked() {
@@ -103,7 +139,32 @@ public final class OptionsMenuUIController {
             Main.getStage().setFullScreen(true);
             this.draw();
         }
-        musicVolume.setProgress(Sound.getVolume());
+    }
+
+    @FXML
+    public void decVolClicked() {
+        Sound.decreaseVolume();
+        audioVolume.setProgress(Sound.getVolume());
+    }
+
+    @FXML
+    public void incVolClicked() {
+        Sound.increaseVolume();
+        audioVolume.setProgress(Sound.getVolume());
+    }
+
+    @FXML
+    public void musicButtonClicked() {
+        System.out.println("Music button clicked");
+        if (Sound.isMusicActive()) {
+            //musicButton.getStyleClass().add("radio-button-inactive");
+            musicButton.setStyle("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");
+            Sound.setMusicActive(false);
+        } else {
+            //musicButton.getStyleClass().add("radio-button-active");
+            musicButton.setStyle("-fx-effect: innershadow(gaussian, #00FF00, 50, 0, 0, 0);");
+            Sound.setMusicActive(true);
+        }
     }
 
     @FXML
@@ -154,8 +215,22 @@ public final class OptionsMenuUIController {
         UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
         UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
 
-        UIUtilities.resizeAndReposition(effectsVolume, 50, 70);
-        UIUtilities.resizeAndReposition(musicVolume, 50, 80);
+        UIUtilities.resizeAndReposition(audioVolText, VOL_TEXT_X, VOL_TEXT_Y);
+        UIUtilities.resizeAndReposition(audioVolume, VOL_X, VOL_Y);
+        audioVolume.setProgress(Sound.getVolume());
+        UIUtilities.resizeAndReposition(decVolButton, VOL_D_BTN_X, VOL_D_BTN_Y);
+        UIUtilities.resizeAndReposition(incVolButton, VOL_I_BTN_X, VOL_I_BTN_Y);
+
+        UIUtilities.resizeAndReposition(musicText, MUSIC_TEXT_X, MUSIC_TEXT_Y);
+        UIUtilities.resizeAndReposition(musicButton, MUSIC_BTN_X, MUSIC_BTN_Y);
+        if (Sound.isMusicActive()) {
+            //musicButton.getStyleClass().add("radio-button-inactive");
+            musicButton.setStyle("-fx-effect: innershadow(gaussian, #00FF00, 50, 0, 0, 0);");
+        } else {
+            //musicButton.getStyleClass().add("radio-button-active");
+            musicButton.setStyle("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");
+        }
+
     }
 
 }

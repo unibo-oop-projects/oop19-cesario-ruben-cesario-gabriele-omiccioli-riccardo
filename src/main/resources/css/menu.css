@@ -8,3 +8,27 @@
 
 .button:pressed {
 }
+
+.radio-button-active {
+	    -fx-effect: innershadow(gaussian, #00FF00, 50, 0, 0, 0);
+}
+
+.radio-button-inactive {
+	    -fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);
+}
+
+.progress-bar {
+	-fx-background-color: #003200;
+	-fx-border-color: #00FF00;
+}
+
+.progress-bar .bar {
+	-fx-background-color: #00FF00;
+	-fx-border-color: #00FF00;
+	-fx-effect: dropshadow(gaussian, #00FF00, 20, 0, 0, 0);
+}
+
+.progress-bar .track {
+	-fx-background-color: linear-gradient(to bottom, #003200, #000000);
+	-fx-border-color: #00FF00;
+}
