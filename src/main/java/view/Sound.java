@@ -39,6 +39,15 @@ public final class Sound {
         SOUND_CACHE.put("shoot2", new Media(ClassLoader.getSystemResource("sounds/shoot_2.wav").toString()));
         SOUND_CACHE.put("pew", new Media(ClassLoader.getSystemResource("sounds/pew.wav").toString()));
 
+        SOUND_CACHE.put("collision1", new Media(ClassLoader.getSystemResource("sounds/collision_1.wav").toString()));
+        SOUND_CACHE.put("punch", new Media(ClassLoader.getSystemResource("sounds/punch.wav").toString()));
+
+        SOUND_CACHE.put("explosion1", new Media(ClassLoader.getSystemResource("sounds/explosion_1.wav").toString()));
+        SOUND_CACHE.put("explosion3", new Media(ClassLoader.getSystemResource("sounds/explosion_3.wav").toString()));
+
+        SOUND_CACHE.put("alarmDouble2", new Media(ClassLoader.getSystemResource("sounds/alarm_double_2.wav").toString()));
+        SOUND_CACHE.put("alarmSingle1", new Media(ClassLoader.getSystemResource("sounds/alarm_single_1.wav").toString()));
+
         SOUND_CACHE.put("yay", new Media(ClassLoader.getSystemResource("sounds/yay.wav").toString()));
 
         SOUND_CACHE.put("mouseOver", new Media(ClassLoader.getSystemResource("sounds/mouse_over.wav").toString()));

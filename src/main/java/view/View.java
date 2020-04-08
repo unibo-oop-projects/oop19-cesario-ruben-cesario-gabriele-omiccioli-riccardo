@@ -75,16 +75,34 @@ public class View {
      */
     public static void receiveEvent(final ControllerEvent event) {
         switch (event) {
-            case SHOOT:
-                if (easterEggs) {
-                    Sound.play("pew");
-                } else {
-                    Sound.play("shoot1");
-                }
-                break;
-            default:
-
-                break;
+        case ACCELERATE:
+            break;
+        case SHOOT:
+            if (easterEggs) {
+                Sound.play("pew");
+            } else {
+                Sound.play("shoot1");
+            }
+            break;
+        case COLLISION:
+            if (easterEggs) {
+                Sound.play("punch");
+            } else {
+                Sound.play("collision1");
+            }
+            break;
+        case EXPLOSION:
+            Sound.play("explosion3");
+            break;
+        case NEXT_LEVEL:
+            if (easterEggs) {
+                Sound.play("yay");
+            } else {
+                Sound.play("alarmDouble2");
+            }
+            break;
+        default:
+            break;
         }
     }
 
