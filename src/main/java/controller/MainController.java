@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.concurrent.Semaphore;
+
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import controller.stagehandler.StageHandlerImpl;
 import controller.stagehandler.Time;
@@ -9,9 +11,8 @@ import view.View;
 public class MainController implements Controller {
 
     private View boundView;
-    private boolean isInitialized;
     private StageAgent stageAgent;
-    private final Object resumeSignal = new Object();
+    private boolean isInitialized;
 
     public MainController() {
         this.isInitialized = false;
@@ -40,6 +41,14 @@ public class MainController implements Controller {
      * {@inheritDoc}
      */
     @Override
+    public boolean isPaused() {
+        return this.stageAgent.isPaused;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void pauseGame() {
         this.stageAgent.pauseGame();
     }
@@ -50,7 +59,6 @@ public class MainController implements Controller {
     @Override
     public void resumeGame() {
         this.stageAgent.resumeGame();
-        this.resumeSignal.notifyAll();
     }
 
     /**
@@ -65,10 +73,12 @@ public class MainController implements Controller {
     private class StageAgent extends Thread {
 
         private final StageHandlerImpl stageHandler;
+        private final Semaphore resumeSignal;
         private volatile boolean isPaused;
 
         StageAgent(final View view, final String playerName, final EntityID modelID) {
             this.stageHandler = new StageHandlerImpl(view, playerName, modelID);
+            this.resumeSignal = new Semaphore(0);
             this.isPaused = false;
         }
 
@@ -84,7 +94,7 @@ public class MainController implements Controller {
                 }
                 while (this.isPaused) {
                     try {
-                        resumeSignal.wait();
+                        resumeSignal.acquire();
                     } catch (InterruptedException e) {
                         System.out.println("MainController.StageAgent was interrupted during wait:" + e.getMessage());
                         System.exit(1);
@@ -99,6 +109,7 @@ public class MainController implements Controller {
         }
         private void resumeGame() {
             this.isPaused = false;
+            this.resumeSignal.release();
         }
     }
 

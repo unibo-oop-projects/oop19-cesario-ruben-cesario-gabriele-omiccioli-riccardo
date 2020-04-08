@@ -17,8 +17,6 @@ public class KeyEventImpl implements KeyEvent {
 
     private PlayerHandler handler;
 
-    private static Boolean pause = false;
-
     public KeyEventImpl(final PlayerHandler handler) {
         this.handler = handler;
     }
@@ -66,8 +64,7 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
-            // TODO: Check thread wait
-            if (pause) {
+            if (Main.getController().isPaused()) {
                 Main.getController().resumeGame();
             } else {
                 Main.getController().pauseGame();

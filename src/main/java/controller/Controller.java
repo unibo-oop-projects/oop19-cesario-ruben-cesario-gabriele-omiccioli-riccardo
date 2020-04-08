@@ -23,6 +23,12 @@ public interface Controller {
     void startStageGame(String playerName, EntityID modelID);
 
     /**
+     * Returns true if the game is paused.
+     * @return true if the game is paused, false otherwise.
+     */
+    boolean isPaused();
+
+    /**
      * Pauses the game.
      */
     void pauseGame();
@@ -31,4 +37,5 @@ public interface Controller {
      * Resumes the game.
      */
     void resumeGame();
+
 }
