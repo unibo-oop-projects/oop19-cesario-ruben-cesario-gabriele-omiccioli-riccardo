@@ -81,10 +81,6 @@ public class StageHandlerImpl {
         this.analyzeStageChanges();
         this.terminateTurn();
         /*TODO: DEBUG */ System.out.println("TURN: " + Time.getCurrentTurn());
-        /*TODO: DEBUG System.out.println("Player: " + ((model.ship.basic.BasicSpaceShip) this.stage.player()).getHealth());
-        /*TODO: DEBUG System.out.println("Player: " + this.stage.player());
-        /*TODO: DEBUG System.out.println("Enemy: " + this.stage.enemies());
-        /*TODO: DEBUG System.out.println();*/
         Time.elapse();
     }
 
@@ -125,8 +121,7 @@ public class StageHandlerImpl {
         this.opponentHandler.invoke();
         this.playerHandler.computeAction();
         this.stage.spawnProjectiles(this.playerHandler.getFiredProjectiles());
-        //TODO spawnare i proiettili sparati dai nemici
-        /*TODO DEBUG System.out.println(stage.projectiles()); */
+        this.stage.spawnProjectiles(this.opponentHandler.getProjectiles());
     }
     /**
      * Moves the player, each enemy and each projectile.

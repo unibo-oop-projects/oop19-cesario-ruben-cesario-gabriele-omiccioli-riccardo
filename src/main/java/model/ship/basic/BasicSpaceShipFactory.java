@@ -4,7 +4,9 @@ import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
 import model.ship.basic.BasicEnemyShipImpl.BasicEnemyShipTemplate;
 import model.ship.basic.BasicSpaceShipImpl.BasicSpaceShipTemplate;
-import model.weapon.BasicWeapon;
+import model.weapon.basic.BasicWeapon;
+import model.weapon.basic.BasicWeaponFactory;
+import model.weapon.basic.BasicWeaponFactory.BasicWeaponVariant;
 import utilities.exception.IllegalInitializationException;
 import utilities.math.Point2D;
 import utilities.math.Vector2D;
@@ -23,6 +25,7 @@ public class BasicSpaceShipFactory {
 
     private static final Map<EntityID, BasicEnemyShipTemplate> ENEMYMODEL_TABLE = new EnumMap<>(EntityID.class);
     private static final Map<EntityID, BasicSpaceShipTemplate> PLAYERMODEL_TABLE = new EnumMap<>(EntityID.class);
+    private static final BasicWeaponFactory WEAPON_FACTORY = new BasicWeaponFactory();
 
     private static final Vector2D INITIAL_SPEED = new Vector2DImpl(0, 0);
     private static final double INITIAL_ROTATION = 0;
@@ -64,7 +67,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicEnemyShipTemplate>of(
 
                         /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
-                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 100, 0.5, 0.05, Math.PI / 50, 2, 0.04, List.of(new BasicWeapon()), 100)
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 100, 0.5, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.SLOW_HARD_HITTER)), 100)
 
                         /*------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -79,7 +82,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 2, 0.05, Math.PI / 50, 2, 0.04, List.of(new BasicWeapon()))
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
 
                         /*---------------------------------------------------------------------------*/
 

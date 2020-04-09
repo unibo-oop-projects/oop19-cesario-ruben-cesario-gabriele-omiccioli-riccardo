@@ -1,10 +1,11 @@
-package model.weapon;
+package model.weapon.basic;
 
 import java.util.Collection;
 import java.util.Set;
 
 import model.entity.EntityID;
 import model.entity.MovingEntityImpl;
+import model.weapon.Weapon;
 import utilities.math.Point2D;
 import utilities.math.Vector2D;
 import utilities.math.Vector2DImpl;
@@ -14,14 +15,16 @@ import utilities.math.Vector2DImpl;
  */
 public class BasicWeapon implements Weapon {
 
+    private static final StandardProjectileTemplate DEFAULT_PROJECTILE_TEMPLATE = new StandardProjectileTemplate(3, 0.4, 30);
     private static final int DEFAULT_RATE_OF_FIRE = 10;
-    private static final StandardProjectileTemplate PROJECTILE_TEMPLATE = new StandardProjectileTemplate(3, 0.4, 30);
+    private final StandardProjectileTemplate projectileTemplate;
     private final int rateOfFire;
 
     public BasicWeapon() {
-        this.rateOfFire = DEFAULT_RATE_OF_FIRE;
+        this(DEFAULT_PROJECTILE_TEMPLATE, DEFAULT_RATE_OF_FIRE);
     }
-    public BasicWeapon(final int rateOfFire) {
+    BasicWeapon(final StandardProjectileTemplate projectileTemplate, final int rateOfFire) {
+        this.projectileTemplate = projectileTemplate;
         this.rateOfFire = rateOfFire;
     }
 
@@ -30,8 +33,8 @@ public class BasicWeapon implements Weapon {
      */
     @Override
     public Collection<Projectile> shoot(final Point2D origin, final double direction) {
-        return Set.of(new StandardProjectile(origin, direction, new Vector2DImpl(PROJECTILE_TEMPLATE.speed, direction),
-                                             PROJECTILE_TEMPLATE.radius, PROJECTILE_TEMPLATE.damage));
+        return Set.of(new StandardProjectile(origin, direction, new Vector2DImpl(projectileTemplate.speed, direction),
+                                             projectileTemplate.radius, projectileTemplate.damage));
     }
 
     /**
@@ -45,7 +48,7 @@ public class BasicWeapon implements Weapon {
     /**
      *  Projectiles shot by a BasicWeapon.
      */
-    public class StandardProjectile extends MovingEntityImpl implements Weapon.Projectile {
+    public class StandardProjectile extends MovingEntityImpl implements Projectile {
 
         private final int damage;
         private boolean hasHit;

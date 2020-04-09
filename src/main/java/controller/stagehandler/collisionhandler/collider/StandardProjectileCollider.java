@@ -4,7 +4,7 @@ import model.entity.CollidableEntity;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
-import model.weapon.BasicWeapon.StandardProjectile;
+import model.weapon.basic.BasicWeapon.StandardProjectile;
 
 /**
  * Controls the behaviour of a StandardProjectile on collision.
