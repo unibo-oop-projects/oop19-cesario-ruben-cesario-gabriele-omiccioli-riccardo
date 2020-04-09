@@ -95,11 +95,11 @@ public class CollisionHandlerImpl implements CollisionHandler {
      */
     private void collide(final CollidableEntity affectedEntity, final CollidableEntity entity) {
         if (entity.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
-            /*if (this.stage.isInPlayerFaction(entity)) {
+            if (this.stage.isInPlayerFaction(entity)) {
                 COLLIDER_TABLE.get(affectedEntity.getID()).collideWithPlayer(affectedEntity, (PlayerShip) entity);
             } else {
                 COLLIDER_TABLE.get(affectedEntity.getID()).collideWithEnemy(affectedEntity, (EnemyShip) entity);
-            }*/
+            }
         } else if (entity.getID().belongsTo(EntityIDCategory.PROJECTILES)) {
             COLLIDER_TABLE.get(affectedEntity.getID()).collideWithProjectile(affectedEntity, (Projectile) entity);
         } else {

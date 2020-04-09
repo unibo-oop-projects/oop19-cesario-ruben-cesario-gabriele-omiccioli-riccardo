@@ -105,7 +105,7 @@ public class BasicOpponentIAImpl implements Behaviour {
     public void shoot() {
         for (Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
             if (weapon.getValue().getElapsedTime() > weapon.getKey().getRateOfFire()) {
-                this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed().components()), this.player.getRotation()));
+                this.fired.addAll(weapon.getKey().shoot(this.enemy.getPosition().translate(this.enemy.getSpeed().components()), this.enemy.getRotation()));
                 weapon.setValue(new Time());
             }
         }

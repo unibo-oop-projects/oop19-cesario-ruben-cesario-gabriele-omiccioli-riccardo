@@ -1,5 +1,7 @@
 package model.ship;
 
+import java.io.Serializable;
+
 /**
  *  Models a player ship: a SpaceShip associated with a certain name
  *  and the progress made within the game, represented by PlayerScore.
@@ -17,7 +19,9 @@ public interface PlayerShip extends SpaceShip {
      * The model of the player score: bounds each score to a name 
      * of some significance.
      */
-    class PlayerScore {
+    class PlayerScore implements Serializable {
+
+        private static final long serialVersionUID = 4160579278796847063L;
 
         private static final String DEFAULT_NAME = "OverGit_Bot";
 
