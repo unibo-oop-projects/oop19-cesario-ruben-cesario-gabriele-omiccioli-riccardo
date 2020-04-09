@@ -112,7 +112,8 @@ public class PlayerHandlerImpl implements PlayerHandler {
     private void shoot() {
         for (Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
             if (weapon.getValue().getElapsedTime() > weapon.getKey().getRateOfFire()) {
-                this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed().components()), this.player.getRotation()));
+                this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed()
+                        .add(new Vector2DImpl(this.player.getRadialHitbox(), this.player.getRotation())).components()), this.player.getRotation()));
                 weapon.setValue(new Time());
             }
         }
