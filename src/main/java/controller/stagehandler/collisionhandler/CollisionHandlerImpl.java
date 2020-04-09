@@ -61,9 +61,13 @@ public class CollisionHandlerImpl implements CollisionHandler {
             checkCollision(projectile);
         }
         for (final Collision collision : this.detectedCollisions) {
-            collide(collision.collidingEntities.getFirst(), collision.collidingEntities.getSecond());
-            collide(collision.collidingEntities.getSecond(), collision.collidingEntities.getFirst());
-            reposition(collision.collidingEntities.getFirst(), collision.collidingEntities.getSecond());
+            CollidableEntity e1 = collision.collidingEntities.getFirst();
+            CollidableEntity e2 = collision.collidingEntities.getSecond();
+            collide(e1, e2);
+            collide(e2, e1);
+            if (e1.getID().belongsTo(EntityIDCategory.SPACESHIPS) && e2.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
+                reposition(e1, e2);
+            }
         }
         this.detectedCollisions.clear();
     }
@@ -175,7 +179,7 @@ public class CollisionHandlerImpl implements CollisionHandler {
         public int hashCode() {
             final int prime = 31;
             int result = 1;
-            result = prime * result + ((collidingEntities == null) ? 0 : collidingEntities.hashCode());
+            result = prime * result + ((collidingEntities == null) ? 0 : collidingEntities.hashCode() + collidingEntities.getInverted().hashCode());
             return result;
         }
         /**
