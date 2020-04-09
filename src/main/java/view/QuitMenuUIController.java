@@ -18,6 +18,10 @@ public final class QuitMenuUIController {
     private static final double BACKGROUND_IMG_X = 50;
     private static final double BACKGROUND_IMG_Y = 50;
 
+    // X and Y positions of the backButton image in percentage relative to the stage.
+    private static final double BACK_BTN_X = 4;
+    private static final double BACK_BTN_Y = 7;
+
     // X and Y positions of the quitText in percentage relative to the stage.
     private static final double TEXT_X = 50;
     private static final double TEXT_Y = 35;
@@ -40,6 +44,9 @@ public final class QuitMenuUIController {
     private ImageView backgroundImage;
 
     @FXML
+    private ImageView backButton;
+
+    @FXML
     private ImageView quitText;
 
     @FXML
@@ -47,6 +54,11 @@ public final class QuitMenuUIController {
 
     @FXML
     private ImageView noButton;
+
+    @FXML
+    public void backButtonClicked() throws IOException {
+            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+    }
 
     @FXML
     public void noButtonClicked() throws IOException {
@@ -73,6 +85,7 @@ public final class QuitMenuUIController {
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        UIUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
         UIUtilities.resizeAndReposition(quitText, TEXT_X, TEXT_Y);
         UIUtilities.resizeAndReposition(yesButton, YES_BTN_X, YES_BTN_Y);
         UIUtilities.resizeAndReposition(noButton, NO_BTN_X, NO_BTN_Y);

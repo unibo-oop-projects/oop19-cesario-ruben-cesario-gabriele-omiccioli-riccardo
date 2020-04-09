@@ -15,6 +15,11 @@
             <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
+      <ImageView fx:id="backButton" fitHeight="150.0" fitWidth="150.0" layoutX="79.0" layoutY="76.0" onMouseClicked="#backButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/buttons/backButton.png" />
+         </image>
+      </ImageView>
       <ImageView fx:id="resLButton" fitHeight="150.0" fitWidth="150.0" layoutX="1346.0" layoutY="681.0" onMouseClicked="#resLButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/leftArrowButton.png" />

@@ -1,5 +1,7 @@
 package view;
 
+import java.io.IOException;
+
 import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.control.ProgressBar;
@@ -18,6 +20,10 @@ public final class OptionsMenuUIController {
     // X and Y positions of the backgorundImage in percentage relative to the stage.
     private static final double BACKGROUND_IMG_X = 50;
     private static final double BACKGROUND_IMG_Y = 50;
+
+    // X and Y positions of the backButton image in percentage relative to the stage.
+    private static final double BACK_BTN_X = 4;
+    private static final double BACK_BTN_Y = 7;
 
     // X and Y positions of the resText image in percentage relative to the stage.
     private static final double RES_TEXT_X = 50;
@@ -69,11 +75,15 @@ public final class OptionsMenuUIController {
 
     @FXML
     private Pane panel;
+
     @FXML
     private Rectangle background;
 
     @FXML
     private ImageView backgroundImage;
+
+    @FXML
+    private ImageView backButton;
 
     @FXML
     private ImageView resText;
@@ -110,6 +120,11 @@ public final class OptionsMenuUIController {
 
     @FXML
     private ImageView musicButton;
+
+    @FXML
+    public void backButtonClicked() throws IOException {
+            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+    }
 
     @FXML
     public void resLButtonClicked() {
@@ -182,6 +197,7 @@ public final class OptionsMenuUIController {
     public void draw() {
         UIUtilities.resizeAndReposition(panel, background);
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        UIUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
 
         String path = null;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
@@ -200,7 +216,6 @@ public final class OptionsMenuUIController {
         }
         Loader.changeImageView(path, resText);
         UIUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
-
         UIUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
         UIUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
 
@@ -211,7 +226,6 @@ public final class OptionsMenuUIController {
         }
         Loader.changeImageView(path, modeText);
         UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
-
         UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
         UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
 
@@ -220,7 +234,6 @@ public final class OptionsMenuUIController {
         audioVolume.setProgress(Sound.getVolume());
         UIUtilities.resizeAndReposition(decVolButton, VOL_D_BTN_X, VOL_D_BTN_Y);
         UIUtilities.resizeAndReposition(incVolButton, VOL_I_BTN_X, VOL_I_BTN_Y);
-
         UIUtilities.resizeAndReposition(musicText, MUSIC_TEXT_X, MUSIC_TEXT_Y);
         UIUtilities.resizeAndReposition(musicButton, MUSIC_BTN_X, MUSIC_BTN_Y);
         if (Sound.isMusicActive()) {

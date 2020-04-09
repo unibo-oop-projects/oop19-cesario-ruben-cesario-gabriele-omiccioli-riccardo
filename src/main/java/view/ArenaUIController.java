@@ -29,10 +29,14 @@ public final class ArenaUIController {
 
     // X and Y positions of the score label in percentage relative to the stage.
     private static final double SCORE_X = 50;
-    private static final double SCORE_Y = 2;
+    private static final double SCORE_Y = 1;
+
+    // X and Y positions of the level label in percentage relative to the stage.
+    private static final double LEVEL_X = 82;
+    private static final double LEVEL_Y = 97;
 
     // X and Y positions of the speed bar in percentage relative to the stage.
-    private static final double SPEED_X = 10;
+    private static final double SPEED_X = 12;
     private static final double SPEED_Y = 97;
 
     // X and Y positions of the health bar in percentage relative to the stage.
@@ -53,6 +57,9 @@ public final class ArenaUIController {
 
     @FXML
     private Label score;
+
+    @FXML
+    private Label level;
 
     @FXML
     private ProgressBar speed;
@@ -100,6 +107,7 @@ public final class ArenaUIController {
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
         Font.loadFont(ClassLoader.getSystemResource("fonts/roboclonesemistraight.ttf").toString(), 0);
         UIUtilities.resizeAndReposition(score, SCORE_X, SCORE_Y);
+        UIUtilities.resizeAndReposition(level, LEVEL_X, LEVEL_Y);
         UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
         UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
 
@@ -160,6 +168,7 @@ public final class ArenaUIController {
         list.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
+        level.setText("LEVEL:  " + String.valueOf(stageRef.player().getPlayerScore().getLevelBeaten() + 1));
 
         speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());

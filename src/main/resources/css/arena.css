@@ -1,10 +1,8 @@
-/*@font-face {
+@font-face {
     font-family: Robo_Clone_Semi_Straight;
-    font-name: Robo_Clone_Semi_Straight;
-    font-style: normal;
-    font-weight: 100;
-    src: url("resources/fonts/roboclonesemistraight.ttf");
-}*/
+    /*font-name: Robo_Clone_Semi_Straight;*/
+    src: url("fonts/roboclonesemistraight.ttf");
+}
 
 .label {
     -fx-font-family: 'Robo_Clone_Semi_Straight';

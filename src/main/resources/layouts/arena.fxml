@@ -12,7 +12,12 @@
       <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" strokeWidth="5.0" width="3840.0" />
       <ProgressBar fx:id="health" layoutX="920.0" layoutY="2075.0" prefWidth="2000.0" progress="0.5" />
       <ProgressBar fx:id="speed" layoutX="134.0" layoutY="2075.0" prefWidth="500.0" progress="0.5" />
-      <Label fx:id="score" layoutX="1866.0" layoutY="17.0" text="SCORE" textFill="LIME">
+      <Label fx:id="score" layoutX="1866.0" layoutY="17.0" prefHeight="25.0" text="SCORE" textFill="LIME">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <Label fx:id="level" layoutX="3260.0" layoutY="2063.0" prefHeight="17.0" text="LEVEL" textFill="LIME">
          <font>
             <Font size="36.0" />
          </font>
