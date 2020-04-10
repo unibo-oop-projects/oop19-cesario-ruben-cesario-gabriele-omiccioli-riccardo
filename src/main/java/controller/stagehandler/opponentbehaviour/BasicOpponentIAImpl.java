@@ -91,7 +91,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public void shoot() {
-        for (Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
+        for (final Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
             if (weapon.getValue().getElapsedTime() > weapon.getKey().getRateOfFire()) {
                 this.fired.addAll(weapon.getKey().shoot(this.enemy.getPosition().translate(this.enemy.getSpeed()
                         .add(new Vector2DImpl(this.enemy.getRadialHitbox(), this.enemy.getRotation())).components()), this.enemy.getRotation()));
@@ -113,7 +113,7 @@ public class BasicOpponentIAImpl implements Behaviour {
      */
     @Override
     public Collection<Weapon.Projectile> getFiredProjectiles() {
-        Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
+        final Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
         this.fired.clear();
         return fired;
     }

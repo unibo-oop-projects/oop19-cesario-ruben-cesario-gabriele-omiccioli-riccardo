@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.image.*?>
@@ -15,27 +16,32 @@
             <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="thirdSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1244.0" layoutY="980.0" onMouseClicked="#selectThird" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="back" fitHeight="150.0" fitWidth="150.0" layoutX="79.0" layoutY="76.0" onMouseClicked="#backtoMainMenu" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
-            <Image url="@../images/spaceships/player_spaceship_3.png" />
+            <Image url="@../images/buttons/backButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="secondSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1820.0" layoutY="980.0" onMouseClicked="#selectSecond" preserveRatio="true" styleClass="button">
-         <image>
-            <Image url="@../images/spaceships/player_spaceship_2.png" />
-         </image>
-      </ImageView>
-      <ImageView fx:id="firstSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="2397.0" layoutY="980.0" onMouseClicked="#selectFirst" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="firstSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1242.0" layoutY="944.0" onMouseClicked="#selectThird" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/spaceships/player_spaceship_1.png" />
          </image>
       </ImageView>
-      <TextField fx:id="playerNamePanel" layoutX="1342.0" layoutY="704.0" prefHeight="105.0" prefWidth="1153.0" promptText="Insert here your name">
+      <ImageView fx:id="secondSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1824.0" layoutY="944.0" onMouseClicked="#selectSecond" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/spaceships/player_spaceship_2.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="thirdSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="2416.0" layoutY="944.0" onMouseClicked="#selectFirst" pickOnBounds="true" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/spaceships/player_spaceship_3.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="playerNamePanel" blendMode="LIGHTEN" layoutX="1360.0" layoutY="704.0" opacity="0.89" prefHeight="105.0" prefWidth="1153.0" promptText="Insert your name here" styleClass="radio-button-active">
          <font>
             <Font name="System Bold" size="45.0" />
          </font>
       </TextField>
-      <ImageView fx:id="startGame" fitHeight="200.0" fitWidth="1000.0" layoutX="1419.0" layoutY="1277.0" onMouseClicked="#startGame" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="startGame" fitHeight="200.0" fitWidth="1000.0" layoutX="1427.0" layoutY="1265.0" onMouseClicked="#startGame" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/startButton.png" />
          </image>

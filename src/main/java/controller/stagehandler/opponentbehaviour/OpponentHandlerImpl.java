@@ -68,7 +68,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
      */
     @Override
     public Collection<Projectile> getProjectiles() {
-        Collection<Projectile> projectiles = new ArrayList<>();
+        final Collection<Projectile> projectiles = new ArrayList<>();
         this.aiList.forEach(ia -> projectiles.addAll(ia.getFiredProjectiles()));
         return projectiles;
     }

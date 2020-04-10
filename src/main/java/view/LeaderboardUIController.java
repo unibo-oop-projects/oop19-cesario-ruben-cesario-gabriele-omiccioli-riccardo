@@ -1,5 +1,6 @@
 package view;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -18,6 +19,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
+import utilities.ui.Loader;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -25,23 +27,35 @@ public class LeaderboardUIController implements Initializable {
 
     // X and Y positions of the tableView in percentage relative to the stage.
     private static final double LEADERBOARD_TABLE_X = 50;
-    private static final double LEADERBOARD_TABLE_Y = 35;
+    private static final double LEADERBOARD_TABLE_Y = 38;
     private static final double LEADERBOARD_TABLE_TEXT_SIZE = 80;
     private static final double LEADERBOARD_TABLE_CELL_SIZE = 200;
     private static final double LEADERBOARD_TABLE_OFFSET = 180;
     // X and Y positions of the background image in percentage relative to the stage.
     private static final double BACKGROUND_X = 50;
     private static final double BACKGROUND_Y = 50;
-    @FXML private Pane panel;
-    @FXML private Rectangle background;
-    @FXML private ImageView backgroundImage;
-    @FXML private TableView<PlayerScore> leaderboard;
-    @FXML private TableColumn<PlayerScore, String> playerName;
-    @FXML private TableColumn<PlayerScore, Number> playerScore;
-    @FXML private TableColumn<PlayerScore, Number> levelBeaten;
+    // X and Y positions of the backButton image in percentage relative to the stage.
+    private static final double BACK_X = 4;
+    private static final double BACK_Y = 7;
+    @FXML
+    private Pane panel;
+    @FXML
+    private Rectangle background;
+    @FXML
+    private ImageView back;
+    @FXML
+    private ImageView backgroundImage;
+    @FXML
+    private TableView<PlayerScore> leaderboard;
+    @FXML
+    private TableColumn<PlayerScore, String> playerName;
+    @FXML
+    private TableColumn<PlayerScore, Number> playerScore;
+    @FXML
+    private TableColumn<PlayerScore, Number> levelBeaten;
 
     /**
-     * Initialize a controller after its root element has been completely processed.
+     * Initialize the controller after its root element has been completely processed.
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
@@ -49,6 +63,15 @@ public class LeaderboardUIController implements Initializable {
         this.playerScore.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTotalScore()));
         this.levelBeaten.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getLevelBeaten()));
         this.leaderboard.setItems(getItems());
+    }
+
+    /**
+     * Return to the main menu.
+     * @throws IOException - if an error occurs during loading
+     */
+    @FXML
+    private void backtoMainMenu() throws IOException {
+        ((MainMenuUIController) Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     /**
@@ -62,8 +85,8 @@ public class LeaderboardUIController implements Initializable {
     }
 
     /**
-     * This function resizes and reposition all elements when the
-     * related FXML file is loaded to adapt them to the resolution of the game.
+     * Resizes and reposition all elements after the related FXML
+     * file is loaded to adapt them to the resolution of the game.
      */
     public final void draw() {
         UIUtilities.resizeAndReposition(panel, background);
@@ -78,5 +101,6 @@ public class LeaderboardUIController implements Initializable {
         this.leaderboard.setPlaceholder(new HBox());
         UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
         UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
+        UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
     }
 }

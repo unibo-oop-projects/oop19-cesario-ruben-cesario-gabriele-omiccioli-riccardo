@@ -77,7 +77,7 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
             final Integer saved = reader.readInt();
             for (int i = 0; i < saved; i++) {
                 System.out.println("LEGGO");
-                final PlayerScore score = ((PlayerScore) reader.readObject());
+                final PlayerScore score = (PlayerScore) reader.readObject();
                 System.out.println(score.getTotalScore());
                 leaderboard.add(score);
             }

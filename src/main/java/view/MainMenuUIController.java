@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import model.entity.EntityID;
+import utilities.ui.Loader;
 import utilities.ui.UIUtilities;
 
 /**
@@ -57,26 +57,22 @@ public final class MainMenuUIController {
 
     @FXML
     public void startButtonClicked() throws IOException {
-        //((SpaceshipSelectionUIController) utilities.ui.Loader.loadFXML("layouts/spaceshipSelection.fxml").getController()).draw();
-        // TODO: player name
-        ((ArenaUIController) utilities.ui.Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
-        Main.getController().startStageGame(" ", EntityID.SPACESHIP_BASIC);
-        Sound.changeMusic("arenaMusic1");
+        ((SpaceshipSelectionUIController) Loader.loadFXML("layouts/spaceshipSelection.fxml").getController()).draw();
     }
 
     @FXML
     public void leaderboardButtonClicked() throws IOException {
-        ((LeaderboardUIController) utilities.ui.Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
+        ((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
     }
 
     @FXML
     public void optionsButtonClicked() throws IOException {
-        ((OptionsMenuUIController) utilities.ui.Loader.loadFXML("layouts/optionsMenu.fxml").getController()).draw();
+        ((OptionsMenuUIController) Loader.loadFXML("layouts/optionsMenu.fxml").getController()).draw();
     }
 
     @FXML
     public void quitButtonClicked() throws IOException {
-        ((QuitMenuUIController) utilities.ui.Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
+        ((QuitMenuUIController) Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
     }
 
     @FXML

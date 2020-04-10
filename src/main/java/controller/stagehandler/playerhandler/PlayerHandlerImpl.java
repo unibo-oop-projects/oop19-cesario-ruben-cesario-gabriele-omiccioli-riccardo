@@ -100,7 +100,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
      */
     @Override
     public Collection<Weapon.Projectile> getFiredProjectiles() {
-        Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
+        final Collection<Weapon.Projectile> fired = new ArrayList<>(this.fired);
         this.fired.clear();
         return fired;
     }
@@ -110,7 +110,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
      * turns than those associated with a weapon's rate of fire have passed.
      */
     private void shoot() {
-        for (Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
+        for (final Entry<Weapon, Time> weapon : this.turnToFire.entrySet()) {
             if (weapon.getValue().getElapsedTime() > weapon.getKey().getRateOfFire()) {
                 this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed()
                         .add(new Vector2DImpl(this.player.getRadialHitbox(), this.player.getRotation())).components()), this.player.getRotation()));
