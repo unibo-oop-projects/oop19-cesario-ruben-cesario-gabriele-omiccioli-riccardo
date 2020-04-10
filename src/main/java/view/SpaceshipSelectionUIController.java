@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.regex.Pattern;
@@ -13,8 +14,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Pair;
 import model.entity.EntityID;
 import utilities.ui.Loader;
 import utilities.ui.UIUtilities;
@@ -65,16 +68,16 @@ public final class SpaceshipSelectionUIController implements Initializable {
     private static final String ERROR_REGEX = "Please insert a valid name";
     private static final String ERROR_NOT_SELECTED_SPACESHIP = "You must select your spaceship first";
 
-    private final Map<EntityID, Boolean> keys = new HashMap<>();
+    private final Map<Pair<ImageView, EntityID>, Boolean> keys = new HashMap<>();
 
     /**
      * Initialize the controller after its root element has been completely processed.
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        this.keys.put(EntityID.SPACESHIP_BASIC, false);
-        this.keys.put(EntityID.SPACESHIP_BASIC, false);
-        this.keys.put(EntityID.SPACESHIP_BASIC, false);
+        this.keys.put(new Pair<>(firstSelectionItem, EntityID.SPACESHIP_BASIC), false);
+        this.keys.put(new Pair<>(secondSelectionItem, EntityID.SPACESHIP_BASIC), false);
+        this.keys.put(new Pair<>(thirdSelectionItem, EntityID.SPACESHIP_BASIC), false);
         this.playerNamePanel.setFocusTraversable(false);
     }
 
@@ -88,27 +91,20 @@ public final class SpaceshipSelectionUIController implements Initializable {
     }
 
     /**
-     * Select the first shapeship to use in the game.
+     * Select the spaceship to use in the game.
      */
     @FXML
-    private void selectFirst() {
-        this.keys.replaceAll((entity, selected) -> entity.equals(EntityID.SPACESHIP_BASIC) ? true : false);
-    }
-
-    /**
-     * Select the second shapeship to use in the game.
-     */
-    @FXML
-    private void selectSecond() {
-        this.keys.replaceAll((entity, selected) -> entity.equals(EntityID.SPACESHIP_BASIC) ? true : false);
-    }
-
-    /**
-     * Select the third shapeship to use in the game.
-     */
-    @FXML
-    private void selectThird() {
-        this.keys.replaceAll((entity, selected) -> entity.equals(EntityID.SPACESHIP_BASIC) ? true : false);
+    private void selectShip(final MouseEvent event) {
+        for (Entry<Pair<ImageView, EntityID>, Boolean> ship : this.keys.entrySet()) {
+            if (ship.getKey().getKey().equals((ImageView) event.getTarget())) {
+                ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00FF00, 100, 0, 0, 0);");
+                ship.setValue(true);
+            } else {
+                ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00000, 0, 0, 0, 0);");
+                ship.getKey().getKey().getStyleClass().add("button");
+                ship.setValue(false);
+            }
+        }
     }
 
     /**
@@ -139,7 +135,6 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * @return if the user has typed a valid name
      */
     private boolean checkPlayerName(final String name) {
-        System.out.println("NAME: " + name);
         return USERNAME_REGEX.asMatchPredicate().test(name);
 
     }
@@ -150,7 +145,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * hasn't select any spaceship, Optional.empty() is returned.
      */
     private Optional<EntityID> getSelected() {
-        return this.keys.entrySet().stream().filter(ship -> ship.getValue()).map(ship -> ship.getKey()).findFirst();
+        return this.keys.entrySet().stream().filter(ship -> ship.getValue()).map(ship -> ship.getKey().getValue()).findFirst();
     }
 
     /**

@@ -21,17 +21,17 @@
             <Image url="@../images/buttons/backButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="firstSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1242.0" layoutY="944.0" onMouseClicked="#selectThird" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="firstSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1242.0" layoutY="944.0" onMouseClicked="#selectShip" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/spaceships/player_spaceship_1.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="secondSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1824.0" layoutY="944.0" onMouseClicked="#selectSecond" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="secondSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="1824.0" layoutY="944.0" onMouseClicked="#selectShip" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/spaceships/player_spaceship_2.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="thirdSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="2416.0" layoutY="944.0" onMouseClicked="#selectFirst" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="thirdSelectionItem" fitHeight="200.0" fitWidth="200.0" layoutX="2416.0" layoutY="944.0" onMouseClicked="#selectShip" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/spaceships/player_spaceship_3.png" />
          </image>
