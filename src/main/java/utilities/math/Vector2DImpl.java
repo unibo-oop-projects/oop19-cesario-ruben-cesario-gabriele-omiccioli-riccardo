@@ -177,14 +177,12 @@ public class Vector2DImpl implements Vector2D {
         }
         // When both components are not 0
         double res = Math.atan(this.yComponent / this.xComponent);
-        if (this.xComponent < 0 && this.yComponent < 0) { // III quadrant
-            res = Math.PI + res;
-        } else if (this.xComponent < 0) { // IV quadrant
-            res = 3 / 2 * Math.PI + res;
-        } else if (this.yComponent < 0) { // II quadrant
-            res = Math.PI / 2 + res;
+        if (this.xComponent < 0) {
+            res = res + Math.PI;
+        } else {
+            res = res + Math.PI * 2;
         }
-        return res;
+        return res % (Math.PI * 2);
     }
 
     /**
