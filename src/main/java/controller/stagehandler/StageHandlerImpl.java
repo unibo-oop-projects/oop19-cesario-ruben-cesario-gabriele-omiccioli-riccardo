@@ -184,7 +184,7 @@ public class StageHandlerImpl {
                 enemyPosition = new Point2DImpl(randomGenerator.nextDouble() * STAGE_WIDTH,
                                                 randomGenerator.nextDouble() * STAGE_HEIGHT);
             } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
-            this.stage.spawnEnemy(FACTORY.buildEnemyShip(EntityID.CUTTER, enemyPosition));
+            this.stage.spawnEnemy(FACTORY.buildEnemyShip(EntityID.FIGHTER, enemyPosition));
         }
         this.opponentHandler.reset();
         this.currentLevel++;

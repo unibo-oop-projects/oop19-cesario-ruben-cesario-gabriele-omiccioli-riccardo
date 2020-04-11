@@ -100,7 +100,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00FF00, 100, 0, 0, 0);");
                 ship.setValue(true);
             } else {
-                ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00000, 0, 0, 0, 0);");
+                ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");
                 ship.getKey().getKey().getStyleClass().add("button");
                 ship.setValue(false);
             }

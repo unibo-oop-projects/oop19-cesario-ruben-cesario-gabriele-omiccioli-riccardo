@@ -1,11 +1,13 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import application.Main;
 import controller.stagehandler.StageHandlerImpl;
-import java.util.HashMap;
 import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -16,11 +18,13 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import model.Stage;
+import model.entity.EntityID;
 import model.entity.MovingEntity;
 import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
+import utilities.ui.Loader.ImageID;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -78,10 +82,12 @@ public final class ArenaUIController {
     @FXML
     private ImageView resumeButton;
 
-    /* HashMap used to store the different images used in the game
+    /* 
      * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
      */
-    private static Map<String, ImageView> cache = new HashMap<>();
+    private static final Map<ImageID, ImageView> CACHE = new EnumMap<>(ImageID.class);
+    private static final Map<EntityID, ImageID> PLAYER_IMAGES = new EnumMap<>(EntityID.class);
+    private static final Map<EntityID, ImageID> ENEMY_IMAGES = new EnumMap<>(EntityID.class);
 
     // The list of entities ImageViews to be displayed
     private final List<ImageView> list = new ArrayList<>();
@@ -96,6 +102,10 @@ public final class ArenaUIController {
 
     // Variable used to activate or deactivate the permanence of images on the screen
     private static Boolean trails = true;
+
+    static {
+        initializeData();
+    }
 
     public void setStage(final Stage stage) {
         this.stageRef = stage;
@@ -143,27 +153,6 @@ public final class ArenaUIController {
         pauseBackground.setVisible(false);
         pause.setOpacity(0);
         resumeButton.setOpacity(0);
-
-        cache.put("reference", utilities.ui.Loader.loadResizeImageView("images/spaceships/reference.png"));
-
-        cache.put("playerShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_1.png"));
-        cache.put("playerShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_2.png"));
-        cache.put("playerShip3", utilities.ui.Loader.loadResizeImageView("images/spaceships/player_spaceship_3.png"));
-
-        cache.put("enemyShip1", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_1.png"));
-        cache.put("enemyShip2", utilities.ui.Loader.loadResizeImageView("images/spaceships/enemy_spaceship_2.png"));
-        cache.put("easterEggShip", utilities.ui.Loader.loadResizeImageView("images/spaceships/easter_egg_ship.png"));
-
-        cache.put("playerProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/player_projectile.png"));
-        cache.put("enemyProjectile", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_projectile.png"));
-
-        cache.put("bonus", utilities.ui.Loader.loadResizeImageView("images/objects/bonus.png"));
-
-        cache.put("crosshair", utilities.ui.Loader.loadResizeImageView("images/objects/crosshair.png"));
-
-        cache.put("playerThruster", utilities.ui.Loader.loadResizeImageView("images/objects/player_thruster.png"));
-        cache.put("enemyThruster", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_thruster.png"));
-
         View.reset();
     }
 
@@ -182,21 +171,21 @@ public final class ArenaUIController {
 
         stageRef.enemies().forEach((enemy) -> {
             if (View.isEasterEggs()) {
-                refreshImageView(enemy, "easterEggShip");
+                refreshImageView(enemy, ImageID.SPACESHIP_EASTER_EGG);
             } else {
-                refreshImageView(enemy, "enemyShip1");
+                refreshImageView(enemy, ENEMY_IMAGES.get(enemy.getID()));
             }
-            entityCenteredImageView(enemy, "enemyThruster", THRUSTERS_OFFSET, 180, enemy.getSpeed().module());
+            entityCenteredImageView(enemy, ImageID.OBJECT_ENEMY_THRUSTER, THRUSTERS_OFFSET, 180, enemy.getSpeed().module());
             entityCenteredProgressBar(enemy, 40, 180, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
         stageRef.projectiles().forEach((projectile) -> {
-            refreshImageView(projectile, "enemyProjectile");
+            refreshImageView(projectile, ImageID.PROJECTILE_ENEMY_1);
         });
 
-        refreshImageView(stageRef.player(), "playerShip3");
-        entityCenteredImageView(stageRef.player(), "playerThruster", THRUSTERS_OFFSET, 180, stageRef.player().getSpeed().module());
-        entityCenteredImageView(stageRef.player(), "crosshair", CROSSHAIR_OFFSET, 0, 1);
+        refreshImageView(stageRef.player(), PLAYER_IMAGES.get(stageRef.player().getID()));
+        entityCenteredImageView(stageRef.player(), ImageID.OBJECT_PLAYER_THRUSTER, THRUSTERS_OFFSET, 180, stageRef.player().getSpeed().module());
+        entityCenteredImageView(stageRef.player(), ImageID.OBJECT_CROSSHAIR, CROSSHAIR_OFFSET, 0, 1);
 
         nodes.forEach((component) -> panel.getChildren().add(component));
         graphics.forEach((component) -> panel.getChildren().add(component));
@@ -217,9 +206,9 @@ public final class ArenaUIController {
      * @param entity
      * @param type The key corresponding to the image in the cache
      */
-    private void refreshImageView(final MovingEntity entity, final String type) {
+    private void refreshImageView(final MovingEntity entity, final ImageID imageID) {
         final ImageView component = new ImageView();
-        component.setImage(cache.get(type).getImage());
+        component.setImage(CACHE.get(imageID).getImage());
         component.setFitWidth(component.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
         component.setFitHeight(component.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
         //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
@@ -239,9 +228,9 @@ public final class ArenaUIController {
         return position;
     }
 
-    private void entityCenteredImageView(final MovingEntity entity, final String type, final double offset, final double angle, final double opacity) {
+    private void entityCenteredImageView(final MovingEntity entity, final ImageID imageID, final double offset, final double angle, final double opacity) {
         final ImageView component = new ImageView();
-        component.setImage(cache.get(type).getImage());
+        component.setImage(CACHE.get(imageID).getImage());
         component.setX(getEntityArenaPosition(entity).getX() -  offset * Math.sin(entity.getRotation() + Math.toRadians(angle - 90)) - component.getImage().getWidth() / 2);
         component.setY(getEntityArenaPosition(entity).getY() -  offset * Math.cos(entity.getRotation() + Math.toRadians(angle - 90)) - component.getImage().getHeight() / 2);
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
@@ -283,6 +272,38 @@ public final class ArenaUIController {
         }
 
 
+    }
+
+    private static void initializeData() {
+        CACHE.putAll(
+                Set.<ImageID>of(
+                        ImageID.DEFAULT,
+                        ImageID.SPACESHIP_PLAYER_FIGHTER, 
+                        ImageID.SPACESHIP_PLAYER_JUGGERNAUT,
+                        ImageID.SPACESHIP_PLAYER_CUTTER,
+                        ImageID.SPACESHIP_ENEMY_FIGHTER,
+                        ImageID.SPACESHIP_ENEMY_JUGGERNAUT,
+                        ImageID.SPACESHIP_EASTER_EGG,
+                        ImageID.PROJECTILE_PLAYER_1,
+                        ImageID.PROJECTILE_ENEMY_1,
+                        ImageID.OBJECT_PLAYER_THRUSTER,
+                        ImageID.OBJECT_ENEMY_THRUSTER,
+                        ImageID.OBJECT_BONUS,
+                        ImageID.OBJECT_CROSSHAIR
+                ).stream().map((imageID) -> Map.entry(imageID, utilities.ui.Loader.loadResizeImageView(imageID)))
+                .collect(Collectors.toMap((entry) -> entry.getKey(), (entry) -> entry.getValue()))
+        );
+        PLAYER_IMAGES.putAll(Map.ofEntries(
+                Map.entry(EntityID.SPACESHIP_BASIC, ImageID.SPACESHIP_PLAYER_FIGHTER),
+                Map.entry(EntityID.FIGHTER, ImageID.SPACESHIP_PLAYER_FIGHTER),
+                Map.entry(EntityID.JUGGERNAUT, ImageID.SPACESHIP_PLAYER_JUGGERNAUT),
+                Map.entry(EntityID.CUTTER, ImageID.SPACESHIP_PLAYER_CUTTER)
+        ));
+        ENEMY_IMAGES.putAll(Map.ofEntries(
+                Map.entry(EntityID.SPACESHIP_BASIC, ImageID.SPACESHIP_ENEMY_FIGHTER),
+                Map.entry(EntityID.FIGHTER, ImageID.SPACESHIP_ENEMY_FIGHTER),
+                Map.entry(EntityID.JUGGERNAUT, ImageID.SPACESHIP_ENEMY_JUGGERNAUT)
+        ));
     }
 
 }

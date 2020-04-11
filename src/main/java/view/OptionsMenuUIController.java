@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import utilities.ui.Loader;
+import utilities.ui.Loader.ImageID;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
@@ -199,32 +200,32 @@ public final class OptionsMenuUIController {
         UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
         UIUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
 
-        String path = null;
+        Loader.ImageID imageID = ImageID.DEFAULT;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
-            path = "images/texts/3840x2160Text.png";
+            imageID = ImageID.TEXT_3840X2160;
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getQHDHeight()) {
-            path = "images/texts/2560x1440Text.png";
+            imageID = ImageID.TEXT_2560X1440;
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getFHDHeight()) {
-            path = "images/texts/1920x1080Text.png";
+            imageID = ImageID.TEXT_1920X1080;
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDPHeight()) {
-            path = "images/texts/1600x900Text.png";
+            imageID = ImageID.TEXT_1600X900;
         } else if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.getHDHeight()) {
-            path = "images/texts/1280x720Text.png";
+            imageID = ImageID.TEXT_1280X720;
         } else {
             System.out.println("Resolution text image not found");
             System.exit(-1);
         }
-        Loader.changeImageView(path, resText);
+        Loader.changeImageView(imageID, resText);
         UIUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
         UIUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
         UIUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
 
         if (Main.getStage().isFullScreen()) {
-            path = "images/texts/fullscreenText.png";
+            imageID = ImageID.TEXT_FULLSCREEN;
         } else {
-            path = "images/texts/windowedText.png";
+            imageID = ImageID.TEXT_WINDOWED;
         }
-        Loader.changeImageView(path, modeText);
+        Loader.changeImageView(imageID, modeText);
         UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
         UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
         UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
