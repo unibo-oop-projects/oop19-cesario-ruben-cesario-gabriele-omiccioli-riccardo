@@ -61,6 +61,11 @@ public class BasicSpaceShipFactory {
     /**
      * Initialises the tables that map each EntityID to their model both for enemy ships and for player ships.
      */
+    /*
+     * CONDITIONS FOR PROPER INITIALIZATION OF A SHIP TEMPLATE:
+     * o EffectiveMaxSpeed = min(PotentialMaxSpeed, maxSpeed) -----> maxSpeed < PotentialMaxSpeed = maxAcceleration / drag
+     * o ownedProjectile.speed > ownedProjectile.radius + maxSpeed (careful when assigning weapons or the ship will be able to auto-shoot itself)
+     */
     //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
     private static void initializeData() {
         ENEMYMODEL_TABLE.putAll(
@@ -82,7 +87,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 1.2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
 
                         /*---------------------------------------------------------------------------*/
 
