@@ -75,9 +75,9 @@ public final class SpaceshipSelectionUIController implements Initializable {
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        this.keys.put(new Pair<>(firstSelectionItem, EntityID.SPACESHIP_BASIC), false);
-        this.keys.put(new Pair<>(secondSelectionItem, EntityID.SPACESHIP_BASIC), false);
-        this.keys.put(new Pair<>(thirdSelectionItem, EntityID.SPACESHIP_BASIC), false);
+        this.keys.put(new Pair<>(firstSelectionItem, EntityID.FIGHTER), false);
+        this.keys.put(new Pair<>(secondSelectionItem, EntityID.JUGGERNAUT), false);
+        this.keys.put(new Pair<>(thirdSelectionItem, EntityID.CUTTER), false);
         this.playerNamePanel.setFocusTraversable(false);
     }
 

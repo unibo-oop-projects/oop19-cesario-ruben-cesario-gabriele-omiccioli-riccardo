@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 
 import model.Stage;
+import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
@@ -37,6 +38,9 @@ public class OpponentHandlerImpl implements OpponentHandler {
         for (final EnemyShip enemy : stage.enemies()) {
             switch (enemy.getID()) {
             case SPACESHIP_BASIC:
+            case FIGHTER:
+            case JUGGERNAUT:
+            case CUTTER:
                 this.aiList.add(new BasicOpponentIAImpl((BasicEnemyShip) enemy));
                 break;
             default:

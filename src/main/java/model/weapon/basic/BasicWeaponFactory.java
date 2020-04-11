@@ -35,8 +35,12 @@ public class BasicWeaponFactory {
         BASICWEAPON_TABLE.putAll(Map.ofEntries(
                 /*BasicWeapon(StandardProjectileTemplate(speed, radius, damage), rateOfFire)*/
                 Map.entry(BasicWeaponVariant.DEFAULT_WEAPON, new BasicWeapon()),
-                Map.entry(BasicWeaponVariant.SLOW_HARD_HITTER, new BasicWeapon(new StandardProjectileTemplate(1, 0.4, 60), 80)),
-                Map.entry(BasicWeaponVariant.FAST_SOFT_HITTER, new BasicWeapon(new StandardProjectileTemplate(2.5, 0.4, 15), 6))
+                Map.entry(BasicWeaponVariant.ENEMY_HEAVY_CANNON, new BasicWeapon(new StandardProjectileTemplate(0.8, 0.4, 100), 105)),
+                Map.entry(BasicWeaponVariant.ENEMY_CANNON, new BasicWeapon(new StandardProjectileTemplate(0.9, 0.4, 60), 80)),
+                Map.entry(BasicWeaponVariant.ENEMY_LIGHT_CANNON, new BasicWeapon(new StandardProjectileTemplate(1, 0.4, 20), 40)),
+                Map.entry(BasicWeaponVariant.PLAYER_HEAVY_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.0, 0.4, 50), 40)),
+                Map.entry(BasicWeaponVariant.PLAYER_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.25, 0.4, 30), 30)),
+                Map.entry(BasicWeaponVariant.PLAYER_LIGHT_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.5, 0.4, 10), 10))
         ));
         if (!BASICWEAPON_TABLE.keySet().containsAll(Set.of(BasicWeaponVariant.values()))) {
             throw new IllegalInitializationException("BasicWeaponFactory.initializeData: the basic weapon table doesn't have a key for each possible basic weapon variant.");
@@ -48,9 +52,21 @@ public class BasicWeaponFactory {
         DEFAULT_WEAPON,
 
         /**Refers to a BasicWeapon that shoots slowly but has projectiles with high damage.*/
-        SLOW_HARD_HITTER,
+        ENEMY_HEAVY_CANNON,
 
-        /**Refers to a BasicWeapon that shoots fast but has projectiles with low damage.*/
-        FAST_SOFT_HITTER
+        /**Refers to a balanced BasicWeapon. */
+        ENEMY_CANNON,
+
+        /**Refers to a BasicWeapon that shoots fast but has projectiles with low damage. */
+        ENEMY_LIGHT_CANNON,
+
+        /**Refers to a BasicWeapon that shoots slowly but has projectiles with high damage. Stronger than the enemy version.*/
+        PLAYER_HEAVY_CANNON,
+
+        /**Refers to a balanced BasicWeapon. Stronger than the enemy version.*/
+        PLAYER_CANNON,
+
+        /**Refers to a BasicWeapon that shoots fast but has projectiles with low damage. Stronger than the enemy version.*/
+        PLAYER_LIGHT_CANNON,
     }
 }

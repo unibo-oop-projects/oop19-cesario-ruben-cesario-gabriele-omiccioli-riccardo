@@ -4,7 +4,6 @@ import model.entity.EntityID;
 import model.entity.EntityID.EntityIDCategory;
 import model.ship.basic.BasicEnemyShipImpl.BasicEnemyShipTemplate;
 import model.ship.basic.BasicSpaceShipImpl.BasicSpaceShipTemplate;
-import model.weapon.basic.BasicWeapon;
 import model.weapon.basic.BasicWeaponFactory;
 import model.weapon.basic.BasicWeaponFactory.BasicWeaponVariant;
 import utilities.exception.IllegalInitializationException;
@@ -72,8 +71,10 @@ public class BasicSpaceShipFactory {
                 Set.<BasicEnemyShipTemplate>of(
 
                         /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
-                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 100, 0.5, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.SLOW_HARD_HITTER)), 100)
-
+                        new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 100, 0.5, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.DEFAULT_WEAPON)), 100),
+                        new BasicEnemyShipTemplate(EntityID.FIGHTER, 100, 0.3, 0.02, Math.PI / 60, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.ENEMY_HEAVY_CANNON)), 110),
+                        new BasicEnemyShipTemplate(EntityID.JUGGERNAUT, 200, 0.1, 0.01, Math.PI / 70, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.ENEMY_CANNON)), 80),
+                        new BasicEnemyShipTemplate(EntityID.CUTTER, 50, 0.4, 0.03, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.ENEMY_LIGHT_CANNON)), 150)
                         /*------------------------------------------------------------------------------------------------------------------------------*/
 
                 ).stream().map((enemyModel) -> Map.entry(enemyModel.getModelID(), enemyModel))
@@ -87,8 +88,10 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 1.2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
-
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 1.2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.DEFAULT_WEAPON))),
+                        new BasicSpaceShipTemplate(EntityID.FIGHTER, 700, 0.95, 0.04, Math.PI / 60, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.PLAYER_HEAVY_CANNON))),
+                        new BasicSpaceShipTemplate(EntityID.JUGGERNAUT, 1500, 0.55, 0.03, Math.PI / 70, 2, 0.05, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.PLAYER_CANNON))),
+                        new BasicSpaceShipTemplate(EntityID.CUTTER, 1000, 1.2, 0.05, Math.PI / 50, 2, 0.03, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.PLAYER_LIGHT_CANNON)))
                         /*---------------------------------------------------------------------------*/
 
                 ).stream().map((playerModel) -> Map.entry(playerModel.getModelID(), playerModel))

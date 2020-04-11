@@ -142,6 +142,9 @@ public class CollisionHandlerImpl implements CollisionHandler {
     private static void initializeData() {
         COLLIDER_TABLE.putAll(Map.ofEntries(
                     Map.entry(EntityID.SPACESHIP_BASIC, new BasicSpaceShipCollider()),
+                    Map.entry(EntityID.FIGHTER, new BasicSpaceShipCollider()),
+                    Map.entry(EntityID.JUGGERNAUT, new BasicSpaceShipCollider()),
+                    Map.entry(EntityID.CUTTER, new BasicSpaceShipCollider()),
                     Map.entry(EntityID.PROJECTILE_STANDARD, new StandardProjectileCollider())
         ));
         if (!COLLIDER_TABLE.keySet().containsAll(EntityIDCategory.getEntityIDs(EntityIDCategory.SPACESHIPS))) {

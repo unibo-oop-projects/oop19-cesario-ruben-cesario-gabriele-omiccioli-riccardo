@@ -18,6 +18,15 @@ public enum EntityID {
     /** Identifies an entity belonging to the BasicSpaceShip category. */
     SPACESHIP_BASIC,
 
+    /** Identifies a fragile BasicSpaceShip that hits hard. */
+    FIGHTER,
+
+    /** Identifies a slow but resilient BasicSpaceShip. */
+    JUGGERNAUT,
+
+    /** Identifies a fast BasicSpaceShip. */
+    CUTTER,
+
     /** Identifies an entity belonging to the StandardProjectile category. */
     PROJECTILE_STANDARD;
 
@@ -98,7 +107,10 @@ public enum EntityID {
          */
         private static void initializeData() {
             SPACESHIP_BASIC_IDS.addAll(Set.of(
-                    SPACESHIP_BASIC
+                    SPACESHIP_BASIC,
+                    FIGHTER,
+                    JUGGERNAUT,
+                    CUTTER
             ));
             SPACESHIP_IDS.addAll(
                     SPACESHIP_BASIC_IDS
