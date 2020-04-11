@@ -22,7 +22,7 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Collection<Weapon.Projectile> fired;
    private Vector2D target;
    private PlayerShip player;
-   private static final double TRIGGER_DISTANCE = 45.0D;
+   private static final double TRIGGER_DISTANCE = 40.0D;
    private static final double TRIGGER_DISTANCE_TOLERANCE = 2.0D;
    private static final double FIELD_OF_VIEW = Math.PI / 45;
 
@@ -43,19 +43,15 @@ public class BasicOpponentIAImpl implements Behaviour {
        this.target = new Vector2DImpl(this.enemy.getPosition(), this.player.getPosition());
        if (isNearThePlayer()) {
            if (canSeeThePlayer()) {
-               System.out.println("SPARO");
                shoot();
            } else {
-               System.out.println("MI GIRO");
                turn();
            }
        } else {
            if (!canSeeThePlayer()) {
-               System.out.println("MI GIRO");
                turn();
            }
        } 
-       System.out.println("MI MUOVO");
        move();
    }
 
