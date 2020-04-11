@@ -48,6 +48,10 @@ public class View {
         arenaController = controller;
     }
 
+    public static ArenaUIController getArenaUIController() {
+        return arenaController;
+    }
+
     /**
      * @param playerHandler
      */
@@ -106,7 +110,15 @@ public class View {
         }
     }
 
-    public static void easterEgg() {
+    public static void reset() {
+        easterEggs = false;
+    }
+
+    public static void setEasterEggs(final Boolean value) {
+        easterEggs = value;
+    }
+
+    public static void toggleEasterEggs() {
         easterEggs = !easterEggs;
         if (easterEggs) {
             Sound.changeMusic("elevatorMusic");
@@ -116,7 +128,7 @@ public class View {
         }
     } 
 
-    public static Boolean isEasterEgg() {
+    public static Boolean isEasterEggs() {
         return easterEggs;
     }
 }

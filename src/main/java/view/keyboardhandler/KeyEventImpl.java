@@ -1,8 +1,8 @@
 package view.keyboardhandler;
 
 import java.io.IOException;
-
 import application.Main;
+import javafx.application.Platform;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import view.Sound;
@@ -64,6 +64,7 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
+            Platform.runLater(()->View.getArenaUIController().drawPauseMenu());
             if (Main.getController().isPaused()) {
                 Main.getController().resumeGame();
             } else {
@@ -74,7 +75,7 @@ public class KeyEventImpl implements KeyEvent {
             view.ArenaUIController.trails();
             break;
         case CONTROL:
-            View.easterEgg();
+            View.toggleEasterEggs();
             break;
         case COMMA:
             Sound.decreaseVolume();

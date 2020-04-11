@@ -2,6 +2,8 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Map;
+
+import application.Main;
 import controller.stagehandler.StageHandlerImpl;
 import java.util.HashMap;
 import java.util.List;
@@ -67,6 +69,15 @@ public final class ArenaUIController {
     @FXML
     private ProgressBar health;
 
+    @FXML
+    private ImageView pauseBackground;
+
+    @FXML
+    private Label pause;
+
+    @FXML
+    private ImageView resumeButton;
+
     /* HashMap used to store the different images used in the game
      * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
      */
@@ -99,6 +110,21 @@ public final class ArenaUIController {
         draw();
     }
 
+    @FXML
+    public void resumeButtonClicked() {
+    }
+
+    @FXML
+    public void buttonMouseEntered() {
+        Sound.play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    @FXML
+    public void buttonMouseExited() {
+        Main.setCursorPointer();
+    }
+
     /**
      * This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game.
      */
@@ -110,6 +136,13 @@ public final class ArenaUIController {
         UIUtilities.resizeAndReposition(level, LEVEL_X, LEVEL_Y);
         UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
         UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
+
+        UIUtilities.resizeAndReposition(pauseBackground, 50, 40);
+        UIUtilities.resizeAndReposition(pause, 50, 50);
+        UIUtilities.resizeAndReposition(resumeButton, 50, 60);
+        pauseBackground.setVisible(false);
+        pause.setOpacity(0);
+        resumeButton.setOpacity(0);
 
         cache.put("reference", utilities.ui.Loader.loadResizeImageView("images/spaceships/reference.png"));
 
@@ -130,6 +163,8 @@ public final class ArenaUIController {
 
         cache.put("playerThruster", utilities.ui.Loader.loadResizeImageView("images/objects/player_thruster.png"));
         cache.put("enemyThruster", utilities.ui.Loader.loadResizeImageView("images/objects/enemy_thruster.png"));
+
+        View.reset();
     }
 
     /**
@@ -146,7 +181,7 @@ public final class ArenaUIController {
         }
 
         stageRef.enemies().forEach((enemy) -> {
-            if (View.isEasterEgg()) {
+            if (View.isEasterEggs()) {
                 refreshImageView(enemy, "easterEggShip");
             } else {
                 refreshImageView(enemy, "enemyShip1");
@@ -169,9 +204,12 @@ public final class ArenaUIController {
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
         level.setText("LEVEL:  " + String.valueOf(stageRef.player().getPlayerScore().getLevelBeaten() + 1));
-
-        speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
+        //min(Amax/drag ; Vmax)
+        //speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
+        speed.setProgress(stageRef.player().getSpeed().module()
+                / Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
+        System.out.println("REFRESH");
     }
 
     /**
@@ -230,6 +268,21 @@ public final class ArenaUIController {
      */
     public static void trails() {
         trails = !trails;
+    }
+
+    public void drawPauseMenu() {
+        if (Main.getController().isPaused()) {
+            pause.setOpacity(1);
+            resumeButton.setOpacity(1);
+            pauseBackground.toFront();
+            pauseBackground.setVisible(true);
+        } else {
+            pauseBackground.setVisible(false);
+            pause.setOpacity(0);
+            resumeButton.setOpacity(0);
+        }
+
+
     }
 
 }

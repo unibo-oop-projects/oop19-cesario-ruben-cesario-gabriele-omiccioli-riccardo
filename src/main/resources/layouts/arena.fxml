@@ -22,6 +22,21 @@
             <Font size="36.0" />
          </font>
       </Label>
+      <ImageView fx:id="pauseBackground" fitHeight="1080.0" fitWidth="1920.0" layoutX="970.0" layoutY="550.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/menuBackground.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="pause" layoutX="1867.0" layoutY="687.0" prefHeight="17.0" text="PAUSE" textFill="LIME">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <ImageView fx:id="resumeButton" fitHeight="200.0" fitWidth="350.0" layoutX="1755.0" layoutY="1281.0" onMouseClicked="#resumeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/buttons/quitButton.png" />
+         </image>
+      </ImageView>
    </children>
 
 </Pane>
