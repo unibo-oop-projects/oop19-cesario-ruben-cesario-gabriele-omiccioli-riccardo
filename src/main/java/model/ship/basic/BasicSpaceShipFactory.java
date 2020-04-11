@@ -66,6 +66,7 @@ public class BasicSpaceShipFactory {
         ENEMYMODEL_TABLE.putAll(
                 Set.<BasicEnemyShipTemplate>of(
 
+                        /*EffectiveMaxSpeed = min(maxAcceleration/drag, maxSpeed)*/
                         /*BasicEnemyShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons, scorepointValue)*/
                         new BasicEnemyShipTemplate(EntityID.SPACESHIP_BASIC, 100, 0.5, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.SLOW_HARD_HITTER)), 100)
 
@@ -82,7 +83,7 @@ public class BasicSpaceShipFactory {
                 Set.<BasicSpaceShipTemplate>of(
 
                         /*BasicSpaceShipTemplate(modelID, maxHealth, maxSpeed, maxAcceleration, maxAngularSpeed, radius, drag, weapons)*/
-                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 2, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
+                        new BasicSpaceShipTemplate(EntityID.SPACESHIP_BASIC, 1000, 1.25, 0.05, Math.PI / 50, 2, 0.04, List.of(WEAPON_FACTORY.build(BasicWeaponVariant.FAST_SOFT_HITTER)))
 
                         /*---------------------------------------------------------------------------*/
 

@@ -12,7 +12,7 @@ import model.weapon.Weapon.Projectile;
  */
 public class BasicSpaceShipCollider implements Collider {
 
-    private static final int COLLISION_DAMAGE = 1;
+    private static final double COLLISION_DAMAGE = 0.16;
     private static final double COLLISION_DECELERATION_FACTOR = 0.1;
 
     /**
@@ -55,7 +55,6 @@ public class BasicSpaceShipCollider implements Collider {
      */
     private void collideWithSpaceShip(final BasicSpaceShip collidingSpaceship, final SpaceShip spaceship) {
         spaceship.receiveDamage(COLLISION_DAMAGE * getCollisionDamageFactor(collidingSpaceship, spaceship));
-        /*TODO DEBUG */ System.out.println("Health: " + collidingSpaceship.getHealth());
         spaceship.resetSpeed(spaceship.getSpeed().multiplyByScalar(1 - COLLISION_DECELERATION_FACTOR));
     }
 
@@ -67,7 +66,7 @@ public class BasicSpaceShipCollider implements Collider {
      * @return the collision damage factor of the collision between the two spaceships.
      */
     private double getCollisionDamageFactor(final BasicSpaceShip affectedSpaceship, final SpaceShip spaceship) {
-        return (affectedSpaceship.getSpeed().module() + spaceship.getSpeed().module()) / affectedSpaceship.getMaxSpeed();
+        return (affectedSpaceship.getSpeed().module() + Math.cos(affectedSpaceship.getSpeed().angle(spaceship.getSpeed())) * spaceship.getSpeed().module()) / affectedSpaceship.getMaxSpeed();
     }
 
 }
