@@ -22,9 +22,9 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Collection<Weapon.Projectile> fired;
    private Vector2D target;
    private PlayerShip player;
-   private static final double TRIGGER_DISTANCE = 15.0D;
+   private static final double TRIGGER_DISTANCE = 45.0D;
    private static final double TRIGGER_DISTANCE_TOLERANCE = 2.0D;
-   private static final double FIELD_OF_VIEW = Math.PI / 10;
+   private static final double FIELD_OF_VIEW = Math.PI / 45;
 
    public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
@@ -43,15 +43,19 @@ public class BasicOpponentIAImpl implements Behaviour {
        this.target = new Vector2DImpl(this.enemy.getPosition(), this.player.getPosition());
        if (isNearThePlayer()) {
            if (canSeeThePlayer()) {
+               System.out.println("SPARO");
                shoot();
            } else {
+               System.out.println("MI GIRO");
                turn();
            }
        } else {
            if (!canSeeThePlayer()) {
+               System.out.println("MI GIRO");
                turn();
            }
        } 
+       System.out.println("MI MUOVO");
        move();
    }
 
@@ -82,7 +86,7 @@ public class BasicOpponentIAImpl implements Behaviour {
             } else if (isNearThePlayer() && !canSeeThePlayer()) {
                 this.enemy.decelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
             }
-        } 
+        }
     }
 
 
@@ -123,7 +127,7 @@ public class BasicOpponentIAImpl implements Behaviour {
     }
 
     private boolean isNearThePlayer() {
-        return this.enemy.getPosition().distance(this.player.getPosition()) <= TRIGGER_DISTANCE;
+        return this.enemy.getPosition().distance(this.player.getPosition()) <= (TRIGGER_DISTANCE + TRIGGER_DISTANCE_TOLERANCE);
     }
 
 }
