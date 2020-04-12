@@ -6,34 +6,17 @@ import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import controller.stagehandler.StageHandlerImpl;
 import controller.stagehandler.Time;
 import model.entity.EntityID;
-import view.View;
 
 public class MainController implements Controller {
 
-    private View boundView;
     private StageAgent stageAgent;
-    private boolean isInitialized;
-
-    public MainController() {
-        this.isInitialized = false;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void bindToView(final View view) {
-        this.boundView = view;
-        this.isInitialized = true;
-    }
 
     /**
      * {@inheritDoc}
      */
     @Override
     public void startStageGame(final String playerName, final EntityID modelID) {
-        this.checkInizialization();
-        stageAgent = new StageAgent(this.boundView, playerName, modelID);
+        stageAgent = new StageAgent(playerName, modelID);
         stageAgent.start();
     }
 
@@ -61,14 +44,7 @@ public class MainController implements Controller {
         this.stageAgent.resumeGame();
     }
 
-    /**
-     * @throws IllegalStateException : if the controller hasn't been initialized yet.
-     */
-    private void checkInizialization() {
-        if (!this.isInitialized) {
-            throw new IllegalStateException("The controller hasn't been initialized yet.");
-        }
-    }
+
 
     private class StageAgent extends Thread {
 
@@ -76,8 +52,8 @@ public class MainController implements Controller {
         private final Semaphore resumeSignal;
         private volatile boolean isPaused;
 
-        StageAgent(final View view, final String playerName, final EntityID modelID) {
-            this.stageHandler = new StageHandlerImpl(view, playerName, modelID);
+        StageAgent(final String playerName, final EntityID modelID) {
+            this.stageHandler = new StageHandlerImpl(playerName, modelID);
             this.resumeSignal = new Semaphore(0);
             this.isPaused = false;
         }

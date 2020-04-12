@@ -56,14 +56,11 @@ public class Vector2DImpl implements Vector2D {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Vector2DImpl other = (Vector2DImpl) obj;
+        final Vector2DImpl other = (Vector2DImpl) obj;
         if (Double.doubleToLongBits(xComponent) != Double.doubleToLongBits(other.xComponent)) {
             return false;
         }
-        if (Double.doubleToLongBits(yComponent) != Double.doubleToLongBits(other.yComponent)) {
-            return false;
-        }
-        return true;
+        return Double.doubleToLongBits(yComponent) == Double.doubleToLongBits(other.yComponent);
     }
 
     /**

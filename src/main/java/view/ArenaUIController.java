@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import application.Main;
+import controller.Binder;
 import controller.stagehandler.StageHandlerImpl;
 import java.util.List;
 import javafx.fxml.FXML;
@@ -222,9 +223,9 @@ public final class ArenaUIController {
     }
 
     private Point2D getEntityArenaPosition(final MovingEntity entity) {
-        Point2D position = new Point2DImpl();
-        position.setX((ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH));
-        position.setY((ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT));
+        final Point2D position = new Point2DImpl();
+        position.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH);
+        position.setY(ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT);
         return position;
     }
 
@@ -260,7 +261,7 @@ public final class ArenaUIController {
     }
 
     public void drawPauseMenu() {
-        if (Main.getController().isPaused()) {
+        if (Binder.getController().isPaused()) {
             pause.setOpacity(1);
             resumeButton.setOpacity(1);
             pauseBackground.toFront();

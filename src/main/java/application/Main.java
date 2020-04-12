@@ -1,5 +1,6 @@
 package application;
 
+import controller.Binder;
 import controller.Controller;
 import controller.MainController;
 import javafx.application.Application;
@@ -7,7 +8,6 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.ImageCursor;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -17,17 +17,12 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import view.InitialMenuUIController;
-import view.Sound;
 import view.View;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
  */
 public final class Main extends Application {
-
-    private static View view;
-
-    private static Controller controller;
 
     private static Scene scene;
 
@@ -96,9 +91,9 @@ public final class Main extends Application {
         };
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
-        controller = new MainController();
-        view = new View(controller);
-        controller.bindToView(view);
+        final Controller controller = new MainController();
+        final View view = new View();
+        Binder.bind(view, controller);
 
         //keyEvent = new KeyEventImpl();
         // Keyboard keyPressed event handler
@@ -145,21 +140,6 @@ public final class Main extends Application {
      */
     public static Stage getStage() {
         return stageRef;
-    }
-
-    /**
-     * @return controller
-     */
-    public static Controller getController() {
-        return controller;
-    }
-
-    /**
-     * 
-     * @return view
-     */
-    public static View getView() {
-        return view;
     }
 
     public static void setCursorPointer() {

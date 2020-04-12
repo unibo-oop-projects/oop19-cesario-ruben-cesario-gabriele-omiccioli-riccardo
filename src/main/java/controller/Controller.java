@@ -1,18 +1,11 @@
 package controller;
 
 import model.entity.EntityID;
-import view.View;
 
 /**
  * Manages updates on the Model and the communication between Model and View.
  */
 public interface Controller {
-
-    /**
-     * Bounds this controller to the specified view.
-     * @param view : the specified view.
-     */
-    void bindToView(View view);
 
     /**
      * Starts the game within the stage, with the player using the specified name

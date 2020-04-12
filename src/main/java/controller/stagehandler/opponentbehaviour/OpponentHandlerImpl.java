@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.List;
 
 import model.Stage;
-import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;

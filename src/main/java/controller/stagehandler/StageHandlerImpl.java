@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+import controller.Binder;
 import controller.stagehandler.collisionhandler.CollisionHandler;
 import controller.stagehandler.collisionhandler.CollisionHandlerImpl;
 import controller.stagehandler.opponentbehaviour.OpponentHandler;
@@ -22,7 +23,6 @@ import model.ship.basic.BasicSpaceShipFactory;
 import model.weapon.Weapon.Projectile;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
-import view.View;
 
 /**
  * Controls the stage and every stage-related event.
@@ -42,8 +42,6 @@ public class StageHandlerImpl {
 
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
 
-    private final View view;
-
     private final PlayerHandler playerHandler;
     private final OpponentHandler opponentHandler;
     private final CollisionHandler collisionHandler;
@@ -54,17 +52,16 @@ public class StageHandlerImpl {
 
     private int currentLevel;
 
-    public StageHandlerImpl(final View view, final String playerName, final EntityID modelID) {
-        this.view = view;
-        this.view.setStage(this.stage);
+    public StageHandlerImpl(final String playerName, final EntityID modelID) {
         this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
-        this.view.setPlayerHandler(this.playerHandler);
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
         this.collisionHandler = new CollisionHandlerImpl(this.stage);
         this.currentLevel = 0;
         this.loadNewLevel();
-        Platform.runLater(() -> this.view.refreshArena());
+        Binder.getView().setPlayerHandler(this.playerHandler);
+        Binder.getView().setStage(this.stage);
+        Platform.runLater(() -> Binder.getView().refreshArena());
     }
 
     /**
@@ -168,7 +165,7 @@ public class StageHandlerImpl {
             this.loadNewLevel();
             this.playerHandler.beatLevel();
         }
-        Platform.runLater(() -> this.view.refreshArena());
+        Platform.runLater(() -> Binder.getView().refreshArena());
     }
     /*--------------------------------------------------------------------------------------*/
 

@@ -61,13 +61,14 @@ public class CollisionHandlerImpl implements CollisionHandler {
             checkCollision(projectile);
         }
         for (final Collision collision : this.detectedCollisions) {
-            CollidableEntity e1 = collision.collidingEntities.getFirst();
-            CollidableEntity e2 = collision.collidingEntities.getSecond();
+            final CollidableEntity e1 = collision.collidingEntities.getFirst();
+            final CollidableEntity e2 = collision.collidingEntities.getSecond();
             collide(e1, e2);
             collide(e2, e1);
             if (e1.getID().belongsTo(EntityIDCategory.SPACESHIPS) && e2.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
                 reposition(e1, e2);
             }
+            //TODO: Platform.runLater(Binder.getView().receiveEvent(ControllerEvent.COLLISION));
         }
         this.detectedCollisions.clear();
     }

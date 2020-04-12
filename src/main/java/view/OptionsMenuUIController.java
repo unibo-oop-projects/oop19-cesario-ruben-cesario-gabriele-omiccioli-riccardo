@@ -124,7 +124,7 @@ public final class OptionsMenuUIController {
 
     @FXML
     public void backButtonClicked() throws IOException {
-            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+            ((MainMenuUIController) Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML

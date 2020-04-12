@@ -1,12 +1,12 @@
 package view.keyboardhandler;
 
 import java.io.IOException;
-import application.Main;
 import javafx.application.Platform;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import view.Sound;
 import view.View;
+import controller.Binder;
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 
@@ -51,7 +51,7 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case SPACE:
             handler.activate(PlayerHandler.PlayerAction.SHOOT);
-            View.receiveEvent(ControllerEvent.SHOOT);
+            /*TODO DELETE*/ Binder.getView().receiveEvent(ControllerEvent.SHOOT);
             break;
         case ESCAPE:
             try {
@@ -64,11 +64,11 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
-            Platform.runLater(()->View.getArenaUIController().drawPauseMenu());
-            if (Main.getController().isPaused()) {
-                Main.getController().resumeGame();
+            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu());
+            if (Binder.getController().isPaused()) {
+                Binder.getController().resumeGame();
             } else {
-                Main.getController().pauseGame();
+                Binder.getController().pauseGame();
             }
             break;
         case T:

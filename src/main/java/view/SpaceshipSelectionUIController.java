@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.regex.Pattern;
 
-import application.Main;
+import controller.Binder;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextField;
@@ -95,7 +95,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
      */
     @FXML
     private void selectShip(final MouseEvent event) {
-        for (Entry<Pair<ImageView, EntityID>, Boolean> ship : this.keys.entrySet()) {
+        for (final Entry<Pair<ImageView, EntityID>, Boolean> ship : this.keys.entrySet()) {
             if (ship.getKey().getKey().equals((ImageView) event.getTarget())) {
                 ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00FF00, 100, 0, 0, 0);");
                 ship.setValue(true);
@@ -118,7 +118,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
             final Optional<EntityID> selected = getSelected();
             if (!selected.equals(Optional.empty())) {
                 ((ArenaUIController) Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
-                Main.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
+                Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
                 System.out.println("NAME: " + this.playerNamePanel.getText() + "SHIP: " + selected.get());
             } else {

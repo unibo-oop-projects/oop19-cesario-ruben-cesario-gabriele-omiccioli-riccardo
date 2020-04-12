@@ -1,6 +1,5 @@
 package view;
 
-import controller.Controller;
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
@@ -10,9 +9,6 @@ import view.keyboardhandler.KeyEventImpl;
 public class View {
 
     private static ArenaUIController arenaController;
-
-    private Controller controller;
-
     private KeyEvent keyEvent;
 
     // Variable used to activate or deactivate easter eggs
@@ -20,11 +16,9 @@ public class View {
 
     /**
      * Temporary constructor.
-     * @param controller
      */
-    public View(final Controller controller) {
+    public View() {
         this.keyEvent = new KeyEventImpl();
-        this.controller = controller;
     }
 
     /**
@@ -77,7 +71,7 @@ public class View {
      * 
      * @param event
      */
-    public static void receiveEvent(final ControllerEvent event) {
+    public void receiveEvent(final ControllerEvent event) {
         switch (event) {
         case ACCELERATE:
             break;

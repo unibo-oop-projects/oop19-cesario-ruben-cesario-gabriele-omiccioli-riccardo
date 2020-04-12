@@ -52,14 +52,11 @@ public class Point2DImpl implements Point2D {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Point2DImpl other = (Point2DImpl) obj;
+        final Point2DImpl other = (Point2DImpl) obj;
         if (Double.doubleToLongBits(x) != Double.doubleToLongBits(other.x)) {
             return false;
         }
-        if (Double.doubleToLongBits(y) != Double.doubleToLongBits(other.y)) {
-            return false;
-        }
-        return true;
+        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y);
     }
 
     /**
