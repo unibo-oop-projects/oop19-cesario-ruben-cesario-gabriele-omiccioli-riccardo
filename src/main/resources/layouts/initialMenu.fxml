@@ -20,10 +20,6 @@
             <Image url="@../images/buttons/okButton.png" />
          </image>
       </ImageView>
-      <Label fx:id="label" layoutX="1065.0" layoutY="1483.0" prefHeight="58.0" prefWidth="1710.0" text="Resolution detected: XXXXxXXXX    Scaling detected: XXX%    The game will start in: XXXXxXXXX" textAlignment="CENTER" wrapText="true">
-         <font>
-            <Font size="40.0" />
-         </font>
-      </Label>
+      <Label fx:id="label" alignment="CENTER" layoutX="1020.0" layoutY="1483.0" prefHeight="58.0" prefWidth="1800.0" text="Resolution detected: XXXXxXXXX    Scaling detected: XXX%    The game will start in: XXXXxXXXX" textAlignment="CENTER" wrapText="true" />
    </children>
 </Pane>
