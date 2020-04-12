@@ -1,5 +1,6 @@
 package view;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Map;
@@ -10,6 +11,8 @@ import application.Main;
 import controller.Binder;
 import controller.stagehandler.StageHandlerImpl;
 import java.util.List;
+
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -56,6 +59,22 @@ public final class ArenaUIController {
     // Offset of the crosshair relative to the ImageView of the player.
     private static final double CROSSHAIR_OFFSET = 100;
 
+    // X and Y positions of the pause background image in percentage relative to the stage.
+    private static final double PAUSE_BKG_X = 50;
+    private static final double PAUSE_BKG_Y = 50;
+
+    // X and Y positions of the pauseText image in percentage relative to the stage.
+    private static final double PAUSE_TEXT_X = 50;
+    private static final double PAUSE_TEXT_Y = 40;
+
+    // X and Y positions of the mainMenuButton image in percentage relative to the stage.
+    private static final double MAIN_BTN_X = 40;
+    private static final double MAIN_BTN_Y = 60;
+
+    // X and Y positions of the resumeButton image in percentage relative to the stage.
+    private static final double RESUME_BTN_X = 62;
+    private static final double RESUME_BTN_Y = 60;
+
     @FXML
     private Pane panel;
 
@@ -78,12 +97,15 @@ public final class ArenaUIController {
     private ImageView pauseBackground;
 
     @FXML
-    private Label pause;
+    private ImageView pauseText;
+
+    @FXML
+    private ImageView mainMenuButton;
 
     @FXML
     private ImageView resumeButton;
 
-    /* 
+    /*
      * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
      */
     private static final Map<ImageID, ImageView> CACHE = new EnumMap<>(ImageID.class);
@@ -122,7 +144,18 @@ public final class ArenaUIController {
     }
 
     @FXML
+    public void mainMenuButtonClicked() {
+        try {
+            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
     public void resumeButtonClicked() {
+        drawPauseMenu(false);
+        Binder.getController().resumeGame();
     }
 
     @FXML
@@ -148,12 +181,12 @@ public final class ArenaUIController {
         UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
         UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
 
-        UIUtilities.resizeAndReposition(pauseBackground, 50, 40);
-        UIUtilities.resizeAndReposition(pause, 50, 50);
-        UIUtilities.resizeAndReposition(resumeButton, 50, 60);
-        pauseBackground.setVisible(false);
-        pause.setOpacity(0);
-        resumeButton.setOpacity(0);
+        UIUtilities.resizeAndReposition(pauseBackground, PAUSE_BKG_X, PAUSE_BKG_Y);
+        UIUtilities.resizeAndReposition(pauseText, PAUSE_TEXT_X, PAUSE_TEXT_Y);
+        UIUtilities.resizeAndReposition(mainMenuButton, MAIN_BTN_X, MAIN_BTN_Y);
+        UIUtilities.resizeAndReposition(resumeButton, RESUME_BTN_X, RESUME_BTN_Y);
+        drawPauseMenu(false);
+
         View.reset();
     }
 
@@ -199,7 +232,8 @@ public final class ArenaUIController {
         speed.setProgress(stageRef.player().getSpeed().module()
                 / Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
-        System.out.println("REFRESH");
+
+        pauseMenuToFront();
     }
 
     /**
@@ -215,7 +249,7 @@ public final class ArenaUIController {
         //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
         //component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH - component.getFitWidth() / 2 + background.getStrokeWidth());
-        component.setY(ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT 
+        component.setY(ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT
                 - component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
         //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
@@ -260,26 +294,26 @@ public final class ArenaUIController {
         trails = !trails;
     }
 
-    public void drawPauseMenu() {
-        if (Binder.getController().isPaused()) {
-            pause.setOpacity(1);
-            resumeButton.setOpacity(1);
-            pauseBackground.toFront();
-            pauseBackground.setVisible(true);
-        } else {
-            pauseBackground.setVisible(false);
-            pause.setOpacity(0);
-            resumeButton.setOpacity(0);
-        }
+    public void drawPauseMenu(final Boolean value) {
+        pauseBackground.setVisible(value);
+        pauseText.setVisible(value);
+        mainMenuButton.setVisible(value);
+        resumeButton.setVisible(value);
+        pauseMenuToFront();
+    }
 
-
+    public void pauseMenuToFront() {
+        pauseBackground.toFront();
+        pauseText.toFront();
+        mainMenuButton.toFront();
+        resumeButton.toFront();
     }
 
     private static void initializeData() {
         CACHE.putAll(
                 Set.<ImageID>of(
                         ImageID.DEFAULT,
-                        ImageID.SPACESHIP_PLAYER_FIGHTER, 
+                        ImageID.SPACESHIP_PLAYER_FIGHTER,
                         ImageID.SPACESHIP_PLAYER_JUGGERNAUT,
                         ImageID.SPACESHIP_PLAYER_CUTTER,
                         ImageID.SPACESHIP_ENEMY_FIGHTER,

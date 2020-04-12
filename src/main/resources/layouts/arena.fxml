@@ -14,7 +14,7 @@
       <ProgressBar fx:id="speed" layoutX="134.0" layoutY="2075.0" prefWidth="500.0" progress="0.5" />
       <Label fx:id="score" layoutX="1866.0" layoutY="17.0" prefHeight="25.0" text="SCORE" textFill="LIME">
          <font>
-            <Font size="36.0" />
+            <Font name="Calibri" size="36.0" />
          </font>
       </Label>
       <Label fx:id="level" layoutX="3260.0" layoutY="2063.0" prefHeight="17.0" text="LEVEL" textFill="LIME">
@@ -27,14 +27,19 @@
             <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
-      <Label fx:id="pause" layoutX="1867.0" layoutY="687.0" prefHeight="17.0" text="PAUSE" textFill="LIME">
-         <font>
-            <Font size="36.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="resumeButton" fitHeight="200.0" fitWidth="350.0" layoutX="1755.0" layoutY="1281.0" onMouseClicked="#resumeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="pauseText" fitHeight="97.0" fitWidth="640.0" layoutX="1600.0" layoutY="816.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/buttons/quitButton.png" />
+            <Image url="@../images/texts/pauseText.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="mainMenuButton" fitHeight="200.0" fitWidth="700.0" layoutX="1186.0" layoutY="1196.0" onMouseClicked="#mainMenuButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/buttons/mainMenuButton.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="resumeButton" fitHeight="200.0" fitWidth="525.0" layoutX="2118.0" layoutY="1196.0" onMouseClicked="#resumeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+         <image>
+            <Image url="@../images/buttons/resumeButton.png" />
          </image>
       </ImageView>
    </children>

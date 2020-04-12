@@ -6,7 +6,14 @@
 
 .label {
     -fx-font-family: 'Robo_Clone_Semi_Straight';
-    -fx-font-size: 30pt;
+    -fx-font-size: 40px;
+    -fx-text-fill: #00FF00;
+    -fx-effect: dropshadow(gaussian, #00FF00, 7, 0, 0, 0);
+}
+
+.label-big {
+    -fx-font-family: 'Robo_Clone_Semi_Straight';
+    -fx-font-size: 95px;
     -fx-text-fill: #00FF00;
     -fx-effect: dropshadow(gaussian, #00FF00, 7, 0, 0, 0);
 }

@@ -22,7 +22,7 @@ public class KeyEventImpl implements KeyEvent {
     }
 
     /**
-     * 
+     *
      */
     public KeyEventImpl() {
     }
@@ -64,12 +64,13 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
-            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu());
-            if (Binder.getController().isPaused()) {
-                Binder.getController().resumeGame();
-            } else {
-                Binder.getController().pauseGame();
-            }
+        if (Binder.getController().isPaused()) {
+            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(false));
+            Binder.getController().resumeGame();
+        } else {
+            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(true));
+            Binder.getController().pauseGame();
+        }
             break;
         case T:
             view.ArenaUIController.trails();
