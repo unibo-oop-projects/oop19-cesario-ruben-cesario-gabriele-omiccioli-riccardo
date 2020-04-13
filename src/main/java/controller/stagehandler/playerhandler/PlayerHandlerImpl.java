@@ -9,7 +9,10 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import controller.Binder;
+import controller.ControllerEvent;
 import controller.stagehandler.Time;
+import javafx.application.Platform;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicPlayerShip;
 import model.weapon.Weapon;
@@ -115,6 +118,7 @@ public class PlayerHandlerImpl implements PlayerHandler {
                 this.fired.addAll(weapon.getKey().shoot(this.player.getPosition().translate(this.player.getSpeed()
                         .add(new Vector2DImpl(this.player.getRadialHitbox(), this.player.getRotation())).components()), this.player.getRotation()));
                 weapon.setValue(new Time());
+                Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.SHOOT));
             }
         }
     }

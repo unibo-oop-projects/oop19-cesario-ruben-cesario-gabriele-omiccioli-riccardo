@@ -16,6 +16,18 @@ public interface Controller {
     void startStageGame(String playerName, EntityID modelID);
 
     /**
+     * Returns true if the game has started. More specifically returns true if the
+     * thread which handles the stage is running.
+     * @return true if the game has started, false otherwise.
+     */
+    boolean isGameRunning();
+
+    /**
+     * Ends the current game.
+     */
+    void endGame();
+
+    /**
      * Returns true if the game is paused.
      * @return true if the game is paused, false otherwise.
      */

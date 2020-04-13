@@ -3,19 +3,14 @@ package controller;
 public enum ControllerEvent {
 
         /**
-         * Acceleration event.
-         */
-        ACCELERATE,
-
-        /**
          * Shoot event.
          */
         SHOOT,
 
         /**
-         * Collision event.
+         * Projectile-explosion event.
          */
-        COLLISION,
+        PROJECTILE_EXPLOSION,
 
         /**
          * Explosion event.

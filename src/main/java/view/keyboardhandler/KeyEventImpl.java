@@ -7,7 +7,6 @@ import view.MainMenuUIController;
 import view.Sound;
 import view.View;
 import controller.Binder;
-import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 
 /**
@@ -51,7 +50,6 @@ public class KeyEventImpl implements KeyEvent {
             break;
         case SPACE:
             handler.activate(PlayerHandler.PlayerAction.SHOOT);
-            /*TODO DELETE*/ Binder.getView().receiveEvent(ControllerEvent.SHOOT);
             break;
         case ESCAPE:
             try {

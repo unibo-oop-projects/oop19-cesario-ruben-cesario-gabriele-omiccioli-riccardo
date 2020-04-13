@@ -7,7 +7,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import controller.Binder;
+import controller.ControllerEvent;
 import controller.stagehandler.Time;
+import javafx.application.Platform;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
@@ -96,6 +99,7 @@ public class BasicOpponentIAImpl implements Behaviour {
                 this.fired.addAll(weapon.getKey().shoot(this.enemy.getPosition().translate(this.enemy.getSpeed()
                         .add(new Vector2DImpl(this.enemy.getRadialHitbox(), this.enemy.getRotation())).components()), this.enemy.getRotation()));
                 weapon.setValue(new Time());
+                Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.SHOOT));
             }
         }
     }

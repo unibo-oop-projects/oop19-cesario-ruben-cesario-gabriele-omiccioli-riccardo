@@ -73,8 +73,6 @@ public class View {
      */
     public void receiveEvent(final ControllerEvent event) {
         switch (event) {
-        case ACCELERATE:
-            break;
         case SHOOT:
             if (easterEggs) {
                 Sound.play("pew");
@@ -82,7 +80,7 @@ public class View {
                 Sound.play("shoot1");
             }
             break;
-        case COLLISION:
+        case PROJECTILE_EXPLOSION:
             if (easterEggs) {
                 Sound.play("punch");
             } else {

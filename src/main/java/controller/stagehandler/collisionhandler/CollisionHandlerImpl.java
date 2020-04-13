@@ -68,7 +68,6 @@ public class CollisionHandlerImpl implements CollisionHandler {
             if (e1.getID().belongsTo(EntityIDCategory.SPACESHIPS) && e2.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
                 reposition(e1, e2);
             }
-            //TODO: Platform.runLater(Binder.getView().receiveEvent(ControllerEvent.COLLISION));
         }
         this.detectedCollisions.clear();
     }

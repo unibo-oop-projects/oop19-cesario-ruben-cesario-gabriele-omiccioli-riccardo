@@ -5,6 +5,7 @@ import java.util.Random;
 import java.util.Set;
 
 import controller.Binder;
+import controller.ControllerEvent;
 import controller.stagehandler.collisionhandler.CollisionHandler;
 import controller.stagehandler.collisionhandler.CollisionHandlerImpl;
 import controller.stagehandler.opponentbehaviour.OpponentHandler;
@@ -143,11 +144,13 @@ public class StageHandlerImpl {
             if (enemy.isnt()) {
                 this.despawnedEnemyList.add(enemy);
                 this.playerHandler.addScore(enemy.getScorePoints());
+                Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.EXPLOSION));
             }
         }
         for (final Projectile projectile : this.stage.projectiles()) {
             if (projectile.isnt() || !isEntityInStage(projectile)) {
                 this.despawnedProjectileList.add(projectile);
+                Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.PROJECTILE_EXPLOSION));
             }
         }
     }
@@ -164,6 +167,7 @@ public class StageHandlerImpl {
         if (this.isLevelCompleted()) {
             this.loadNewLevel();
             this.playerHandler.beatLevel();
+            Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.NEXT_LEVEL));
         }
         Platform.runLater(() -> Binder.getView().refreshArena());
     }

@@ -10,14 +10,33 @@ import model.entity.EntityID;
 public class MainController implements Controller {
 
     private StageAgent stageAgent;
+    private boolean isGameRunning;
 
     /**
      * {@inheritDoc}
      */
     @Override
     public void startStageGame(final String playerName, final EntityID modelID) {
+        this.isGameRunning = true;
         stageAgent = new StageAgent(playerName, modelID);
         stageAgent.start();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isGameRunning() {
+        return this.isGameRunning;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void endGame() {
+        this.stageAgent.terminateExecution();
+        this.isGameRunning = false;
     }
 
     /**
@@ -44,23 +63,33 @@ public class MainController implements Controller {
         this.stageAgent.resumeGame();
     }
 
-
-
+    /**
+     * Models a thread that handles the stage.
+     */
     private class StageAgent extends Thread {
 
         private final StageHandlerImpl stageHandler;
         private final Semaphore resumeSignal;
         private volatile boolean isPaused;
+        private volatile boolean isInterrupted;
 
         StageAgent(final String playerName, final EntityID modelID) {
             this.stageHandler = new StageHandlerImpl(playerName, modelID);
             this.resumeSignal = new Semaphore(0);
             this.isPaused = false;
+            this.isInterrupted = false;
         }
 
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public void run() {
             while (!stageHandler.isGameOver()) {
+                if (this.isInterrupted) {
+                    this.interrupt();
+                    return;
+                }
                 stageHandler.nextTurn();
                 try {
                     Thread.sleep(Time.MS_TIME_FRAME);
@@ -78,11 +107,27 @@ public class MainController implements Controller {
                 }
             }
             new LeaderboardHandlerImpl().save(stageHandler.getFinalScore());
+            this.interrupt();
         }
 
+        /**
+         * Terminates the execution of this thread.
+         */
+        private void terminateExecution() {
+            this.isInterrupted = true;
+            if (this.isPaused) {
+                this.resumeGame();
+            }
+        }
+        /**
+         * Pauses the execution of this thread.
+         */
         private void pauseGame() {
             this.isPaused = true;
         }
+        /**
+         * Resumes the execution of this thread.
+         */
         private void resumeGame() {
             this.isPaused = false;
             this.resumeSignal.release();
