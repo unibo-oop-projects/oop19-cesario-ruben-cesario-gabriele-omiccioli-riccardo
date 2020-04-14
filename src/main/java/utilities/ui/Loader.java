@@ -133,8 +133,6 @@ public final class Loader {
                 Map.entry(ImageID.TEXT_WINDOWED, Loader.loadImage("images/texts/windowedText.png")),
                 Map.entry(ImageID.TEXT_QUIT, Loader.loadImage("images/texts/quitText.png")),
 
-                Map.entry(ImageID.WINDOW_QUITMENU, Loader.loadImage("images/quitMenu.png")),
-
                 Map.entry(ImageID.OBJECT_BONUS, Loader.loadImage("images/objects/bonus.png")),
                 Map.entry(ImageID.OBJECT_CROSSHAIR, Loader.loadImage("images/objects/crosshair.png")),
                 Map.entry(ImageID.OBJECT_ENEMY_THRUSTER, Loader.loadImage("images/objects/enemy_thruster.png")),
@@ -148,13 +146,7 @@ public final class Loader {
                 Map.entry(ImageID.SPACESHIP_EASTER_EGG, Loader.loadImage("images/spaceships/easter_egg_ship.png")),
 
                 Map.entry(ImageID.PROJECTILE_ENEMY_1, Loader.loadImage("images/objects/enemy_projectile.png")),
-                Map.entry(ImageID.PROJECTILE_PLAYER_1, Loader.loadImage("images/objects/player_projectile.png")),
-
-                Map.entry(ImageID.TEST_SPACESHIP_ENEMY_1, Loader.loadImage("images/spaceships/enemy_spaceship_1_test.png")),
-                Map.entry(ImageID.TEST_SPACESHIP_ENEMY_2, Loader.loadImage("images/spaceships/enemy_spaceship_1_test.png")),
-                Map.entry(ImageID.TEST_SPACESHIP_PLAYER_1, Loader.loadImage("images/spaceships/player_spaceship_1_test.png")),
-                Map.entry(ImageID.TEST_SPACESHIP_PLAYER_2, Loader.loadImage("images/spaceships/player_spaceship_2_test.png")),
-                Map.entry(ImageID.TEST_SPACESHIP_PLAYER_3, Loader.loadImage("images/spaceships/player_spaceship_3_test.png"))
+                Map.entry(ImageID.PROJECTILE_PLAYER_1, Loader.loadImage("images/objects/player_projectile.png"))
         ));
         if (!IMAGE_TABLE.keySet().containsAll(Set.of(ImageID.values()))) {
             throw new IllegalInitializationException("Loader.initializeData: the image table doesn't have a key for each possible ImageID.");
@@ -163,63 +155,97 @@ public final class Loader {
 
     public enum ImageID {
 
+        /** ID relative to the default image of a spaceship. */
         DEFAULT,
 
+        /** ID relative to the initial menu background image. */
         BACKGROUND_INITIAL_MENU,
+        /** ID relative to the main menu background image. */
         BACKGROUND_MAIN_MENU,
+        /** ID relative to the menu background image. */
         BACKGROUND_MENU,
 
+        /** ID relative to the image of the start button. */
         BUTTON_START,
+        /** ID relative to the image of the leaderboard button. */
         BUTTON_LEADERBOARD,
+        /** ID relative to the image of the options button. */
         BUTTON_OPTIONS,
+        /** ID relative to the image of the quit button. */
         BUTTON_QUIT,
+        /** ID relative to the image of the yes button. */
         BUTTON_YES,
+        /** ID relative to the image of the no button. */
         BUTTON_NO,
+        /** ID relative to the image of the ok button. */
         BUTTON_OK,
+        /** ID relative to the image of the back button. */
         BUTTON_BACK,
+        /** ID relative to the image of the radio button. */
         BUTTON_RADIO,
+        /** ID relative to the image of the plus button. */
         BUTTON_PLUS,
+        /** ID relative to the image of the minus button. */
         BUTTON_MINUS,
+        /** ID relative to the image of the right arrow button. */
         BUTTON_RIGHTARROW,
+        /** ID relative to the image of the left arrow button. */
         BUTTON_LEFTARROW,
 
+        /** ID relative to the image of the default mouse pointer. */
         MOUSE_POINTER,
+        /** ID relative to the image of the over mouse pointer. */
         MOUSE_OVER,
 
+        /** ID relative to the image of the text 1280x720. */
         TEXT_1280X720,
+        /** ID relative to the image of the text 1600x900. */
         TEXT_1600X900,
+        /** ID relative to the image of the text 1920x1080. */
         TEXT_1920X1080,
+        /** ID relative to the image of the text 2560x1440. */
         TEXT_2560X1440,
+        /** ID relative to the image of the text 3840x2160. */
         TEXT_3840X2160,
+        /** ID relative to the image of the text music enabled. */
         TEXT_MUSIC,
+        /** ID relative to the image of the text audio volume. */
         TEXT_AUDIOVOLUME,
+        /** ID relative to the image of the text fullscreen mode. */
         TEXT_FULLSCREEN,
+        /** ID relative to the image of the text windowed mode. */
         TEXT_WINDOWED,
+        /** ID relative to the image of the text in the quit menu. */
         TEXT_QUIT,
 
-        WINDOW_QUITMENU,
-
+        /** ID relative to the bonus image. */
         OBJECT_BONUS,
+        /** ID relative to the crosshair image. */
         OBJECT_CROSSHAIR,
+        /** ID relative to the enemy thruster image. */
         OBJECT_ENEMY_THRUSTER,
+        /** ID relative to the player thruster image. */
         OBJECT_PLAYER_THRUSTER,
 
+        /** ID relative to the enemy projectile image. */
         PROJECTILE_ENEMY_1,
+        /** ID relative to the player projectile image. */
         PROJECTILE_PLAYER_1,
 
+        /** ID relative to the image of an enemy fighter spaceship. */
         SPACESHIP_ENEMY_FIGHTER,
+        /** ID relative to the image of an enemy juggernaut spaceship. */
         SPACESHIP_ENEMY_JUGGERNAUT,
+        /** ID relative to the image of an enemy cutter spaceship. */
         //TODO: SPACESHIP_ENEMY_CUTTER,
+        /** ID relative to the image of a player fighter spaceship. */
         SPACESHIP_PLAYER_FIGHTER,
+        /** ID relative to the image of player juggernaut spaceship. */
         SPACESHIP_PLAYER_JUGGERNAUT,
+        /** ID relative to the image of a player cutter spaceship. */
         SPACESHIP_PLAYER_CUTTER,
+        /** ID relative to the image of an easter egg spaceship. */
         SPACESHIP_EASTER_EGG,
-
-        TEST_SPACESHIP_ENEMY_1,
-        TEST_SPACESHIP_ENEMY_2,
-        TEST_SPACESHIP_PLAYER_1,
-        TEST_SPACESHIP_PLAYER_2,
-        TEST_SPACESHIP_PLAYER_3
 
     }
 

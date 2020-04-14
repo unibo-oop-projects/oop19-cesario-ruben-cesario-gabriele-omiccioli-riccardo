@@ -150,7 +150,4 @@ public final class Main extends Application {
         scene.setCursor(new ImageCursor(utilities.ui.Loader.loadImage("images/mouseOver.png")));
     }
 
-    public static void setCursorHide() {
-        scene.setCursor(null);
-    }
 }

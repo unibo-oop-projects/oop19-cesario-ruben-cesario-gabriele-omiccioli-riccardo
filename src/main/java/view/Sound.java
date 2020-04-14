@@ -9,7 +9,7 @@ import javafx.util.Duration;
 public final class Sound {
 
     // Initial volume value of 0.1 = 10% max volume
-    private static final double INITIAL_VOLUME = 0.1;
+    private static final double INITIAL_VOLUME = 0.5;
 
     // Step of the volume to be increased or decreased
     private static final double VOLUME_STEP = 0.1;
@@ -46,7 +46,6 @@ public final class Sound {
         SOUND_CACHE.put("pew", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/pew.wav").toString())));
 
         SOUND_CACHE.put("collision1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/collision_1.wav").toString())));
-        SOUND_CACHE.put("punch", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/punch.wav").toString())));
 
         SOUND_CACHE.put("explosion1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/explosion_1.wav").toString())));
         SOUND_CACHE.put("explosion3", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/explosion_3.wav").toString())));

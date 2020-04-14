@@ -2,7 +2,6 @@ package view;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
-
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
@@ -13,7 +12,7 @@ public class View {
 
     private final Executor soundManager = Executors.newSingleThreadExecutor();
     private static ArenaUIController arenaController;
-    private KeyEvent keyEvent;
+    private final KeyEvent keyEvent;
 
     // Variable used to activate or deactivate easter eggs
     private static Boolean easterEggs = false;
@@ -85,14 +84,14 @@ public class View {
             }
             break;
         case PROJECTILE_EXPLOSION:
-            if (easterEggs) {
-                soundManager.execute(() -> Sound.play("punch"));
-            } else {
-                soundManager.execute(() -> Sound.play("collision1"));
-            }
+            soundManager.execute(() -> Sound.play("collision1"));
             break;
         case EXPLOSION:
-            soundManager.execute(() -> Sound.play("explosion3"));
+            if (easterEggs) {
+                soundManager.execute(() -> Sound.play("yay"));
+            } else {
+                soundManager.execute(() -> Sound.play("explosion3"));
+            }
             break;
         case NEXT_LEVEL:
             if (easterEggs) {
