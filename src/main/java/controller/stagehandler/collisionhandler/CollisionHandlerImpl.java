@@ -138,7 +138,6 @@ public class CollisionHandlerImpl implements CollisionHandler {
     /**
      * Initialises the table that maps each EntityID to their collider.
      */
-    //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
     private static void initializeData() {
         COLLIDER_TABLE.putAll(Map.ofEntries(
                     Map.entry(EntityID.SPACESHIP_BASIC, new BasicSpaceShipCollider()),
