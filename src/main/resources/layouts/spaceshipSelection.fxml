@@ -36,7 +36,7 @@
             <Image url="@../images/spaceships/player_spaceship_3.png" />
          </image>
       </ImageView>
-      <TextField fx:id="playerNamePanel" blendMode="LIGHTEN" layoutX="1360.0" layoutY="704.0" opacity="0.89" prefHeight="105.0" prefWidth="1153.0" promptText="Insert your name here" styleClass="radio-button-active">
+      <TextField fx:id="playerNamePanel" blendMode="LIGHTEN" layoutX="1360.0" layoutY="704.0" opacity="0.89" prefHeight="105.0" prefWidth="1153.0" promptText="Insert your name here" style="-fx-background-color: #000000; -fx-border-radius: 30 30 30 30; -fx-background-radius: 30 30 30 30; -fx-text-fill: white" styleClass="radio-button-active">
          <font>
             <Font name="System Bold" size="45.0" />
          </font>

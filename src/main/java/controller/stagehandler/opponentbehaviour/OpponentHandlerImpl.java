@@ -10,6 +10,11 @@ import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
 import model.weapon.Weapon.Projectile;
 
+/**
+ * The controller that manages the creation and update of the enemies'
+ * ia and the projectiles fired by them.
+ * @see OpponentHandler
+ */
 public class OpponentHandlerImpl implements OpponentHandler {
 
     private final List<Behaviour> aiList;

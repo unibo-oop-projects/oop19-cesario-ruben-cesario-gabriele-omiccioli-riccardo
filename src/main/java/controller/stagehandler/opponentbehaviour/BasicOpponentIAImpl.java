@@ -18,6 +18,11 @@ import model.weapon.Weapon;
 import utilities.math.Vector2D;
 import utilities.math.Vector2DImpl;
 
+/**
+ * The controller that manages a basic enemy ship movement, turning
+ * and shooting.
+ * @see Behaviour
+ */
 public class BasicOpponentIAImpl implements Behaviour {
 
    private final BasicEnemyShip enemy;
@@ -25,8 +30,12 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Collection<Weapon.Projectile> fired;
    private Vector2D target;
    private PlayerShip player;
+   /** This defines the distance up to which the enemy will not fire. */
    private static final double TRIGGER_DISTANCE = 40.0D;
+   /** This defines a range of distance created to have multiple frame in which a enemy can fire after deceleration,
+    *  to prevent the enemy to stands still in front of the player without shooting after reaching the trigger distance. */
    private static final double TRIGGER_DISTANCE_TOLERANCE = 2.0D;
+   /** This defines the angle in which the enemies can fire. */
    private static final double FIELD_OF_VIEW = Math.PI / 45;
 
    public BasicOpponentIAImpl(final BasicEnemyShip enemy) {

@@ -22,6 +22,10 @@ import model.entity.EntityID;
 import utilities.ui.Loader;
 import utilities.ui.UIUtilities;
 
+/**
+ * Handles the UI of a menu in which the user can digits his name and
+ * selects the spaceship to use in the game.
+ */
 public final class SpaceshipSelectionUIController implements Initializable {
 
     // X and Y positions of selection items in percentage relative to the stage.
@@ -45,6 +49,13 @@ public final class SpaceshipSelectionUIController implements Initializable {
     // X and Y positions of the player name panel in percentage relative to the stage.
     private static final double NAME_PANEL_X = 50;
     private static final double NAME_PANEL_Y = 35;
+    /** This defines the pattern that the name the user digits has to match to be accepted. */
+    private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z0-9_.-]{3,10}");
+    /** This is the error showed to the user if he digits a not valid name and tried to start the game. */
+    private static final String ERROR_REGEX = "Please insert a valid name";
+    /** This defines the error showed to the user if he hasn't selected a spaceship yet and tried to start the game. */
+    private static final String ERROR_NOT_SELECTED_SPACESHIP = "You must select your spaceship first";
+    private final Map<Pair<ImageView, EntityID>, Boolean> keys = new HashMap<>();
     @FXML 
     private Pane panel;
     @FXML 
@@ -63,12 +74,6 @@ public final class SpaceshipSelectionUIController implements Initializable {
     private ImageView startGame;
     @FXML
     private TextField playerNamePanel;
-
-    private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z]{3,10}");
-    private static final String ERROR_REGEX = "Please insert a valid name";
-    private static final String ERROR_NOT_SELECTED_SPACESHIP = "You must select your spaceship first";
-
-    private final Map<Pair<ImageView, EntityID>, Boolean> keys = new HashMap<>();
 
     /**
      * Initialize the controller after its root element has been completely processed.
@@ -121,10 +126,14 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
             } else {
-                this.playerNamePanel.setText(ERROR_NOT_SELECTED_SPACESHIP);
+                this.playerNamePanel.clear();
+                this.panel.requestFocus();
+                this.playerNamePanel.setPromptText(ERROR_NOT_SELECTED_SPACESHIP);
             }
         } else {
-            this.playerNamePanel.setText(ERROR_REGEX);
+        	this.playerNamePanel.clear();
+        	this.panel.requestFocus();
+            this.playerNamePanel.setPromptText(ERROR_REGEX);
         }
     }
 
@@ -134,6 +143,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * @return if the user has typed a valid name
      */
     private boolean checkPlayerName(final String name) {
+    	System.out.println(USERNAME_REGEX.asMatchPredicate().test(name));
         return USERNAME_REGEX.asMatchPredicate().test(name);
 
     }

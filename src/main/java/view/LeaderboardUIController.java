@@ -23,6 +23,10 @@ import utilities.ui.Loader;
 import utilities.ui.ScreenUtilities;
 import utilities.ui.UIUtilities;
 
+/**
+ * Handle the UI of a menu that showing the score obtained by
+ * the leaderboard file.
+ */
 public class LeaderboardUIController implements Initializable {
 
     // X and Y positions of the tableView in percentage relative to the stage.
@@ -99,7 +103,7 @@ public class LeaderboardUIController implements Initializable {
             column.setStyle(textSizeProperty.toString());
         });
         this.leaderboard.setPlaceholder(new HBox());
-        UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
+        UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y + (this.leaderboard.getItems().size() / ScreenUtilities.getCurrentScaleFactor()));
         UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
         UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
     }
