@@ -34,22 +34,32 @@ public class KeyEventImpl implements KeyEvent {
         switch (key) {
         case UP:
         case W:
-            handler.activate(PlayerHandler.PlayerAction.ACCELERATE);
+            if (Binder.getController().isGameRunning()) {
+                handler.activate(PlayerHandler.PlayerAction.ACCELERATE);
+            }
             break;
         case DOWN:
         case S:
-            handler.activate(PlayerHandler.PlayerAction.DECELERATE);
+            if (Binder.getController().isGameRunning()) {
+                handler.activate(PlayerHandler.PlayerAction.DECELERATE);
+            }
             break;
         case LEFT:
         case A:
-            handler.activate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
+            if (Binder.getController().isGameRunning()) {
+                handler.activate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
+            }
             break;
         case RIGHT:
         case D:
-            handler.activate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
+            if (Binder.getController().isGameRunning()) {
+                handler.activate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
+            }
             break;
         case SPACE:
-            handler.activate(PlayerHandler.PlayerAction.SHOOT);
+            if (Binder.getController().isGameRunning()) {
+                handler.activate(PlayerHandler.PlayerAction.SHOOT);
+            }
             break;
         case ESCAPE:
             try {
@@ -62,19 +72,20 @@ public class KeyEventImpl implements KeyEvent {
             System.exit(0);
             break;
         case P:
-        if (Binder.getController().isPaused()) {
-            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(false));
-            Binder.getController().resumeGame();
-        } else {
-            Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(true));
-            Binder.getController().pauseGame();
-        }
-            break;
-        case T:
-            view.ArenaUIController.trails();
+            if (Binder.getController().isGameRunning()) {
+                if (Binder.getController().isPaused()) {
+                    Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(false));
+                    Binder.getController().resumeGame();
+                } else {
+                    Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(true));
+                    Binder.getController().pauseGame();
+                }
+            }
             break;
         case CONTROL:
-            View.toggleEasterEggs();
+            if (Binder.getController().isGameRunning()) {
+                View.toggleEasterEggs();
+            }
             break;
         case COMMA:
             Sound.decreaseVolume();
@@ -95,22 +106,32 @@ public class KeyEventImpl implements KeyEvent {
         switch (key) {
         case UP:
         case W:
-            handler.deactivate(PlayerHandler.PlayerAction.ACCELERATE);
+            if (Binder.getController().isGameRunning()) {
+                handler.deactivate(PlayerHandler.PlayerAction.ACCELERATE);
+            }
             break;
         case DOWN:
         case S:
-            handler.deactivate(PlayerHandler.PlayerAction.DECELERATE);
+            if (Binder.getController().isGameRunning()) {
+                handler.deactivate(PlayerHandler.PlayerAction.DECELERATE);
+            }
             break;
         case LEFT:
         case A:
-            handler.deactivate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
+            if (Binder.getController().isGameRunning()) {
+                handler.deactivate(PlayerHandler.PlayerAction.ROTATE_ANTICLOCKWISE);
+            }
             break;
         case RIGHT:
         case D:
-            handler.deactivate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
+            if (Binder.getController().isGameRunning()) {
+                handler.deactivate(PlayerHandler.PlayerAction.ROTATE_CLOCKWISE);
+            }
             break;
         case SPACE:
-            handler.deactivate(PlayerHandler.PlayerAction.SHOOT);
+            if (Binder.getController().isGameRunning()) {
+                handler.deactivate(PlayerHandler.PlayerAction.SHOOT);
+            }
             break;
         default:
             break;
