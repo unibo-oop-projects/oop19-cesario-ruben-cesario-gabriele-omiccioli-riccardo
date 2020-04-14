@@ -23,11 +23,6 @@ public final class Sound {
     private static final Map<String, MediaPlayer> SOUND_CACHE = new HashMap<>();;
     private static MediaPlayer musicPlayer;
 
-    private static MediaPlayer shootSound = new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot_1.wav").toString()));
-    public static MediaPlayer getShootSound() {
-        return shootSound;
-    }
-
     private Sound() {
     }
 

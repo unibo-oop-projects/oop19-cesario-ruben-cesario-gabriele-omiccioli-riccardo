@@ -56,28 +56,28 @@ public final class QuitMenuUIController {
     private ImageView noButton;
 
     @FXML
-    public void backButtonClicked() throws IOException {
+    private void backButtonClicked() throws IOException {
             ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void noButtonClicked() throws IOException {
+    private void noButtonClicked() throws IOException {
         ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void yesButtonClicked() {
+    private void yesButtonClicked() {
         System.exit(0);
     }
 
     @FXML
-    public void buttonMouseEntered() {
+    private void buttonMouseEntered() {
         Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
     @FXML
-    public void buttonMouseExited() {
+    private void buttonMouseExited() {
         Main.setCursorPointer();
     }
 

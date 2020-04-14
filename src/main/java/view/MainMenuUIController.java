@@ -56,33 +56,33 @@ public final class MainMenuUIController {
     private ImageView quitButton;
 
     @FXML
-    public void startButtonClicked() throws IOException {
+    private void startButtonClicked() throws IOException {
         ((SpaceshipSelectionUIController) Loader.loadFXML("layouts/spaceshipSelection.fxml").getController()).draw();
     }
 
     @FXML
-    public void leaderboardButtonClicked() throws IOException {
+    private void leaderboardButtonClicked() throws IOException {
         ((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
     }
 
     @FXML
-    public void optionsButtonClicked() throws IOException {
+    private void optionsButtonClicked() throws IOException {
         ((OptionsMenuUIController) Loader.loadFXML("layouts/optionsMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void quitButtonClicked() throws IOException {
+    private void quitButtonClicked() throws IOException {
         ((QuitMenuUIController) Loader.loadFXML("layouts/quitMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void buttonMouseEntered() {
+    private void buttonMouseEntered() {
         Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
     @FXML
-    public void buttonMouseExited() {
+    private void buttonMouseExited() {
         Main.setCursorPointer();
     }
 

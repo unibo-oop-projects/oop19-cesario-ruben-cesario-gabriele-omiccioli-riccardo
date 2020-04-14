@@ -123,26 +123,26 @@ public final class OptionsMenuUIController {
     private ImageView musicButton;
 
     @FXML
-    public void backButtonClicked() throws IOException {
+    private void backButtonClicked() throws IOException {
             ((MainMenuUIController) Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void resLButtonClicked() {
+    private void resLButtonClicked() {
         Main.getStage().setFullScreen(false);
         ScreenUtilities.setPreviousResolution();
         this.draw();
     }
 
     @FXML
-    public void resRButtonClicked() {
+    private void resRButtonClicked() {
         Main.getStage().setFullScreen(false);
         ScreenUtilities.setNextResolution();
         this.draw();
     }
 
     @FXML
-    public void modeButtonClicked() {
+    private void modeButtonClicked() {
         if (Main.getStage().isFullScreen()) { 
             Main.getStage().setFullScreen(false);
             this.draw();
@@ -158,19 +158,19 @@ public final class OptionsMenuUIController {
     }
 
     @FXML
-    public void decVolClicked() {
+    private void decVolClicked() {
         Sound.decreaseVolume();
         audioVolume.setProgress(Sound.getVolume());
     }
 
     @FXML
-    public void incVolClicked() {
+    private void incVolClicked() {
         Sound.increaseVolume();
         audioVolume.setProgress(Sound.getVolume());
     }
 
     @FXML
-    public void musicButtonClicked() {
+    private void musicButtonClicked() {
         if (Sound.isMusicActive()) {
             //musicButton.getStyleClass().add("radio-button-inactive");
             musicButton.setStyle("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");
@@ -183,13 +183,13 @@ public final class OptionsMenuUIController {
     }
 
     @FXML
-    public void buttonMouseEntered() {
+    private void buttonMouseEntered() {
         Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
     @FXML
-    public void buttonMouseExited() {
+    private void buttonMouseExited() {
         Main.setCursorPointer();
     }
 

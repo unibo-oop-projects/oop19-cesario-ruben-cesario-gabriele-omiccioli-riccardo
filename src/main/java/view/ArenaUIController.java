@@ -141,7 +141,7 @@ public final class ArenaUIController {
     }
 
     @FXML
-    public void mainMenuButtonClicked() {
+    private void mainMenuButtonClicked() {
         try {
             ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
         } catch (IOException e) {
@@ -151,19 +151,19 @@ public final class ArenaUIController {
     }
 
     @FXML
-    public void resumeButtonClicked() {
+    private void resumeButtonClicked() {
         drawPauseMenu(false);
         Binder.getController().resumeGame();
     }
 
     @FXML
-    public void buttonMouseEntered() {
+    private void buttonMouseEntered() {
         Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
     @FXML
-    public void buttonMouseExited() {
+    private void buttonMouseExited() {
         Main.setCursorPointer();
     }
 
@@ -243,13 +243,10 @@ public final class ArenaUIController {
         component.setImage(CACHE.get(imageID).getImage());
         component.setFitWidth(component.getImage().getWidth() * ScreenUtilities.getCurrentScaleFactor());
         component.setFitHeight(component.getImage().getHeight() * ScreenUtilities.getCurrentScaleFactor());
-        //component.setX(component.getFitWidth() / 2 + background.getStrokeWidth());
-        //component.setY(component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH - component.getFitWidth() / 2 + background.getStrokeWidth());
         component.setY(ScreenUtilities.getCurrentHeight() * (StageHandlerImpl.STAGE_HEIGHT - entity.getPosition().getY()) / StageHandlerImpl.STAGE_HEIGHT
                 - component.getFitHeight() / 2 + background.getStrokeWidth());
         component.setRotate(Math.toDegrees(-entity.getRotation()) + 90);
-        //UIUtilities.reposition(component, entity.getPosition().getX(), entity.getPosition().getY());
         list.add(component);
     }
 
@@ -291,7 +288,7 @@ public final class ArenaUIController {
         pauseMenuToFront();
     }
 
-    public void pauseMenuToFront() {
+    private void pauseMenuToFront() {
         pauseBackground.toFront();
         pauseText.toFront();
         mainMenuButton.toFront();
