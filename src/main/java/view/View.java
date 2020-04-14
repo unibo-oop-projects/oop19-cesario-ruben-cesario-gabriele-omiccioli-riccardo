@@ -53,10 +53,10 @@ public interface View {
     void receiveEvent(ControllerEvent event);
 
     /**
-     * Loads the leaderboard.
+     * Exits the arena.
      * @throws IOException
      */
-    void goToLeaderboard()  throws IOException;
+    void exitArenaWindow();
 
     /**
      * Resets the easter eggs.

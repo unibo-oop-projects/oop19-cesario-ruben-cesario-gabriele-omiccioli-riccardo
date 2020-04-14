@@ -5,6 +5,7 @@ import java.util.concurrent.Semaphore;
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import controller.stagehandler.StageHandlerImpl;
 import controller.stagehandler.Time;
+import javafx.application.Platform;
 import model.entity.EntityID;
 
 public class MainController implements Controller {
@@ -107,6 +108,7 @@ public class MainController implements Controller {
                 }
             }
             new LeaderboardHandlerImpl().save(stageHandler.getFinalScore());
+            Platform.runLater(() -> Binder.getView().exitArenaWindow());
             this.interrupt();
         }
 

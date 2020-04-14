@@ -113,8 +113,12 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
-    public void goToLeaderboard() throws IOException {
-        ((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
+    public void exitArenaWindow() {
+        try {
+			((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
         Binder.getController().endGame();
     }
 
