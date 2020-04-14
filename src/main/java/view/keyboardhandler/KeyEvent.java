@@ -1,5 +1,6 @@
 package view.keyboardhandler;
 
+import controller.stagehandler.playerhandler.PlayerHandler;
 import javafx.scene.input.KeyCode;
 
 /**
@@ -19,4 +20,10 @@ public interface KeyEvent {
      */
     void keyReleased(KeyCode key);
 
+
+    /**
+     * Sets the playerhandler for player-related key events.
+     * @param handler
+     */
+    void setPlayerHandler(PlayerHandler handler);
 }

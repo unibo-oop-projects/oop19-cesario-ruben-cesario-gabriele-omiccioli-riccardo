@@ -78,7 +78,6 @@ public class StageHandlerImpl {
         this.collisionHandler.checkCollisions();
         this.analyzeStageChanges();
         this.terminateTurn();
-        /*TODO: DEBUG */ System.out.println("TURN: " + Time.getCurrentTurn());
         Time.elapse();
     }
 

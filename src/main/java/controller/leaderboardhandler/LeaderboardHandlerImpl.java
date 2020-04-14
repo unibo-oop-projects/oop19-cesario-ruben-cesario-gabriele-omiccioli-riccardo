@@ -29,14 +29,12 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
             try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
                 writer.writeInt(leaderboard.size());
                  for (final PlayerScore leaderboardScore : leaderboard) {
-                     System.out.println("SCRIVO");
                      writer.writeObject(leaderboardScore);
                  }
               } catch (IOException i) {
                   i.printStackTrace();
               }
         }
-        System.out.println("FINITO");
     }
 
     /**
@@ -76,9 +74,7 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE_NAME))) {
             final Integer saved = reader.readInt();
             for (int i = 0; i < saved; i++) {
-                System.out.println("LEGGO");
                 final PlayerScore score = (PlayerScore) reader.readObject();
-                System.out.println(score.getTotalScore());
                 leaderboard.add(score);
             }
         } catch (ClassNotFoundException e) {
@@ -86,7 +82,6 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         } catch (IOException i) {
             return new ArrayList<PlayerScore>();
         } 
-        System.out.println(leaderboard);
         return leaderboard;
     }
 }

@@ -120,7 +120,6 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 ((ArenaUIController) Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
                 Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
-                System.out.println("NAME: " + this.playerNamePanel.getText() + "SHIP: " + selected.get());
             } else {
                 this.playerNamePanel.setText(ERROR_NOT_SELECTED_SPACESHIP);
             }

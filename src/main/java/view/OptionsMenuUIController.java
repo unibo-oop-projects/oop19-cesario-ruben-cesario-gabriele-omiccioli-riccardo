@@ -171,7 +171,6 @@ public final class OptionsMenuUIController {
 
     @FXML
     public void musicButtonClicked() {
-        System.out.println("Music button clicked");
         if (Sound.isMusicActive()) {
             //musicButton.getStyleClass().add("radio-button-inactive");
             musicButton.setStyle("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");

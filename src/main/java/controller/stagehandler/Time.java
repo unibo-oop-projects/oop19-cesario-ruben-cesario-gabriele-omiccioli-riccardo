@@ -31,7 +31,6 @@ public class Time {
     /**
      * Makes the time elapse, effectively increasing the turn counter by one.
      */
-    //TODO: should be package-private but PMD won't let it
     public static void elapse() {
        Time.turnCounter++;
     }
@@ -39,7 +38,6 @@ public class Time {
      * Returns the current turn.
      * @return the current turn.
      */
-    //TODO: should be package-private but PMD won't let it
     public static int getCurrentTurn() {
         return turnCounter;
     }

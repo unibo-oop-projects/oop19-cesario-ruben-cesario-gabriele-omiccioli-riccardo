@@ -1,5 +1,8 @@
 package view;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
@@ -8,6 +11,7 @@ import view.keyboardhandler.KeyEventImpl;
 
 public class View {
 
+    private final Executor soundManager = Executors.newSingleThreadExecutor();
     private static ArenaUIController arenaController;
     private KeyEvent keyEvent;
 
@@ -50,7 +54,7 @@ public class View {
      * @param playerHandler
      */
     public void setPlayerHandler(final PlayerHandler playerHandler) {
-        keyEvent = new KeyEventImpl(playerHandler);
+        keyEvent.setPlayerHandler(playerHandler);
     }
 
     /**
@@ -75,26 +79,26 @@ public class View {
         switch (event) {
         case SHOOT:
             if (easterEggs) {
-                Sound.play("pew");
+                soundManager.execute(() -> Sound.play("pew"));
             } else {
-                Sound.play("shoot1");
+                soundManager.execute(() -> Sound.play("shoot1"));
             }
             break;
         case PROJECTILE_EXPLOSION:
             if (easterEggs) {
-                Sound.play("punch");
+                soundManager.execute(() -> Sound.play("punch"));
             } else {
-                Sound.play("collision1");
+                soundManager.execute(() -> Sound.play("collision1"));
             }
             break;
         case EXPLOSION:
-            Sound.play("explosion3");
+            soundManager.execute(() -> Sound.play("explosion3"));
             break;
         case NEXT_LEVEL:
             if (easterEggs) {
-                Sound.play("yay");
+                soundManager.execute(() -> Sound.play("yay"));
             } else {
-                Sound.play("alarmDouble2");
+                soundManager.execute(() -> Sound.play("alarmDouble2"));
             }
             break;
         default:

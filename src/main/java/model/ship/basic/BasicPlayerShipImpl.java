@@ -29,6 +29,4 @@ class BasicPlayerShipImpl extends BasicSpaceShipImpl implements BasicPlayerShip 
         return this.playerScore;
     }
 
-    //TODO: change PlayerShip to handle better playerscore (playerscore.levelBeaten) | improve PlayerScore to handle better operations with it (?)
-
 }

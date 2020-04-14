@@ -1,7 +1,7 @@
 @font-face {
     font-family: Robo_Clone_Semi_Straight;
     /*font-name: Robo_Clone_Semi_Straight;*/
-    src: url("fonts/roboclonesemistraight.ttf");
+    src: url("../fonts/roboclonesemistraight.ttf");
 }
 
 .label {

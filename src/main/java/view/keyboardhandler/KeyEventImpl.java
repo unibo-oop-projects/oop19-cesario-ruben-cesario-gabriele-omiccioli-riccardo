@@ -16,16 +16,6 @@ public class KeyEventImpl implements KeyEvent {
 
     private PlayerHandler handler;
 
-    public KeyEventImpl(final PlayerHandler handler) {
-        this.handler = handler;
-    }
-
-    /**
-     *
-     */
-    public KeyEventImpl() {
-    }
-
     /**
      * {@inheritDoc}
      */
@@ -137,6 +127,13 @@ public class KeyEventImpl implements KeyEvent {
         default:
             break;
         }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void setPlayerHandler(final PlayerHandler handler) {
+        this.handler = handler;
     }
 
 }
