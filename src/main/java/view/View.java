@@ -1,129 +1,83 @@
 package view;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
+import java.io.IOException;
+
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
 import view.keyboardhandler.KeyEvent;
-import view.keyboardhandler.KeyEventImpl;
 
-public class View {
-
-    private final Executor soundManager = Executors.newSingleThreadExecutor();
-    private static ArenaUIController arenaController;
-    private final KeyEvent keyEvent;
-
-    // Variable used to activate or deactivate easter eggs
-    private static Boolean easterEggs = false;
-
-    /**
-     * Temporary constructor.
-     */
-    public View() {
-        this.keyEvent = new KeyEventImpl();
-    }
+/**
+ * Connects the controller to the graphical interface.
+ */
+public interface View {
 
     /**
      * @return controller
      */
-    public static ArenaUIController getController() {
-        return arenaController;
-    }
+    ArenaUIController getController();
 
     /**
      * @return keyEvent
      */
-    public KeyEvent getKeyEvent() {
-        return this.keyEvent;
-    }
+    KeyEvent getKeyEvent();
 
     /**
      * @param controller
      */
-    public static void setArenaController(final ArenaUIController controller) {
-        arenaController = controller;
-    }
+    void setArenaController(ArenaUIController controller);
 
-    public static ArenaUIController getArenaUIController() {
-        return arenaController;
-    }
+    /**
+     * @return arenaController
+     */
+    ArenaUIController getArenaUIController();
 
     /**
      * @param playerHandler
      */
-    public void setPlayerHandler(final PlayerHandler playerHandler) {
-        keyEvent.setPlayerHandler(playerHandler);
-    }
+    void setPlayerHandler(PlayerHandler playerHandler);
 
     /**
-     * 
+     * Refresh elements in arena.
      */
-    public void refreshArena() {
-        arenaController.refresh();
-    }
+    void refreshArena();
 
     /**
      * @param stage
      */
-    public void setStage(final Stage stage) {
-        arenaController.setStage(stage);
-    }
+    void setStage(Stage stage);
 
     /**
-     * 
      * @param event
      */
-    public void receiveEvent(final ControllerEvent event) {
-        switch (event) {
-        case SHOOT:
-            if (easterEggs) {
-                soundManager.execute(() -> Sound.play("pew"));
-            } else {
-                soundManager.execute(() -> Sound.play("shoot1"));
-            }
-            break;
-        case PROJECTILE_EXPLOSION:
-            soundManager.execute(() -> Sound.play("collision1"));
-            break;
-        case EXPLOSION:
-            if (easterEggs) {
-                soundManager.execute(() -> Sound.play("yay"));
-            } else {
-                soundManager.execute(() -> Sound.play("explosion3"));
-            }
-            break;
-        case NEXT_LEVEL:
-            if (easterEggs) {
-                soundManager.execute(() -> Sound.play("yay"));
-            } else {
-                soundManager.execute(() -> Sound.play("alarmDouble2"));
-            }
-            break;
-        default:
-            break;
-        }
-    }
+    void receiveEvent(ControllerEvent event);
 
-    public static void reset() {
-        easterEggs = false;
-    }
+    /**
+     * Loads the leaderboard.
+     * @throws IOException
+     */
+    void goToLeaderboard()  throws IOException;
 
-    public static void setEasterEggs(final Boolean value) {
-        easterEggs = value;
-    }
+    /**
+     * Resets the easter eggs.
+     */
+    void reset();
 
-    public static void toggleEasterEggs() {
-        easterEggs = !easterEggs;
-        if (easterEggs) {
-            Sound.changeMusic("elevatorMusic");
-            Sound.play("yay");
-        } else {
-            Sound.changeMusic("arenaMusic2");
-        }
-    } 
+    /**
+     * Activate or deactivate easter eggs.
+     * @param value
+     */
+    void setEasterEggs(Boolean value);
 
-    public static Boolean isEasterEggs() {
-        return easterEggs;
-    }
+    /**
+     * Toggle easter eggs.
+     */
+    void toggleEasterEggs();
+
+    /**
+     * Returns if the easter eggs are active.
+     * @return easterEggs
+     */
+    Boolean isEasterEggs();
+
 }

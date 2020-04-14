@@ -5,7 +5,6 @@ import javafx.application.Platform;
 import javafx.scene.input.KeyCode;
 import view.MainMenuUIController;
 import view.Sound;
-import view.View;
 import controller.Binder;
 import controller.stagehandler.playerhandler.PlayerHandler;
 
@@ -65,17 +64,17 @@ public class KeyEventImpl implements KeyEvent {
         case P:
             if (Binder.getController().isGameRunning()) {
                 if (Binder.getController().isPaused()) {
-                    Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(false));
+                    Platform.runLater(() -> Binder.getView().getArenaUIController().drawPauseMenu(false));
                     Binder.getController().resumeGame();
                 } else {
-                    Platform.runLater(() -> View.getArenaUIController().drawPauseMenu(true));
+                    Platform.runLater(() -> Binder.getView().getArenaUIController().drawPauseMenu(true));
                     Binder.getController().pauseGame();
                 }
             }
             break;
         case CONTROL:
             if (Binder.getController().isGameRunning()) {
-                View.toggleEasterEggs();
+                Binder.getView().toggleEasterEggs();
             }
             break;
         case COMMA:

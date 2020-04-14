@@ -136,7 +136,7 @@ public final class ArenaUIController {
     }
 
     public void initialize() {
-        view.View.setArenaController(this);
+        Binder.getView().setArenaController(this);
         draw();
     }
 
@@ -185,7 +185,7 @@ public final class ArenaUIController {
         UIUtilities.resizeAndReposition(resumeButton, RESUME_BTN_X, RESUME_BTN_Y);
         drawPauseMenu(false);
 
-        View.reset();
+        Binder.getView().reset();
     }
 
     /**
@@ -201,7 +201,7 @@ public final class ArenaUIController {
         nodes.clear();
 
         stageRef.enemies().forEach((enemy) -> {
-            if (View.isEasterEggs()) {
+            if (Binder.getView().isEasterEggs()) {
                 refreshImageView(enemy, ImageID.SPACESHIP_EASTER_EGG);
             } else {
                 refreshImageView(enemy, ENEMY_IMAGES.get(enemy.getID()));
@@ -223,7 +223,7 @@ public final class ArenaUIController {
         list.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
-        level.setText("LEVEL:  " + stageRef.player().getPlayerScore().getLevelBeaten() + 1);
+        level.setText("LEVEL:  " + (stageRef.player().getPlayerScore().getLevelBeaten() + 1));
 
         speed.setProgress(stageRef.player().getSpeed().module()
                 / (Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed())

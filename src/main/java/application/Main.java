@@ -18,6 +18,7 @@ import javafx.stage.StageStyle;
 import utilities.ui.ScreenUtilities;
 import view.InitialMenuUIController;
 import view.View;
+import view.ViewImpl;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -92,7 +93,7 @@ public final class Main extends Application {
         stage.addEventFilter(MouseEvent.MOUSE_DRAGGED, mouseDraggedHandler);
 
         final Controller controller = new MainController();
-        final View view = new View();
+        final View view = new ViewImpl();
         Binder.bind(view, controller);
 
         //keyEvent = new KeyEventImpl();
