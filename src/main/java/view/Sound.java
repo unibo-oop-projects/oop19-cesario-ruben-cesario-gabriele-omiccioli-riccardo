@@ -89,13 +89,10 @@ public final class Sound {
     public static void changeMusic(final String key) {
         // If the musicPlayer exists
         if (musicPlayer != null) {
-            // If the musicPlayer is playing
-            if (musicPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
-                // If the music to be started is not the one currently being played
-                if (musicPlayer.getMedia() != SOUND_CACHE.get(key).getMedia()) {
-                    musicPlayer.stop();
-                    playMusic(key);
-                }
+            // If the musicPlayer is playing and the music to be started is not the one currently being played
+            if (musicPlayer.getStatus() == MediaPlayer.Status.PLAYING && musicPlayer.getMedia() != SOUND_CACHE.get(key).getMedia()) {
+                musicPlayer.stop();
+                playMusic(key);
             }
         } else {
             playMusic(key);
@@ -145,10 +142,8 @@ public final class Sound {
      * Refresh the volume of the players.
      */
     private static void refreshMusicVolume() {
-        if (musicPlayer != null) {
-            if (music) {
-                musicPlayer.setVolume(volume);
-            }
+        if (musicPlayer != null && music) {
+            musicPlayer.setVolume(volume);
         }
     }
 

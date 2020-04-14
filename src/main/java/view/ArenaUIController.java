@@ -6,13 +6,10 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import application.Main;
 import controller.Binder;
 import controller.stagehandler.StageHandlerImpl;
 import java.util.List;
-
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -53,12 +50,6 @@ public final class ArenaUIController {
     private static final double HEALTH_X = 50;
     private static final double HEALTH_Y = 97;
 
-    // Offset of the thrusters relative to the ImageView of the entities.
-    private static final double THRUSTERS_OFFSET = 25;
-
-    // Offset of the crosshair relative to the ImageView of the player.
-    private static final double CROSSHAIR_OFFSET = 100;
-
     // X and Y positions of the pause background image in percentage relative to the stage.
     private static final double PAUSE_BKG_X = 50;
     private static final double PAUSE_BKG_Y = 50;
@@ -74,6 +65,15 @@ public final class ArenaUIController {
     // X and Y positions of the resumeButton image in percentage relative to the stage.
     private static final double RESUME_BTN_X = 62;
     private static final double RESUME_BTN_Y = 60;
+
+    // Offset of the thrusters relative to the ImageView of the entities.
+    private static final double THRUSTERS_OFFSET = 25;
+
+    // Offset of the crosshair relative to the ImageView of the player.
+    private static final double CROSSHAIR_OFFSET = 100;
+
+    // Offset of the life bar relative to the ImageView of the enemies.
+    private static final double ENEMY_LIFE_OFFSET = 40;
 
     @FXML
     private Pane panel;
@@ -122,9 +122,6 @@ public final class ArenaUIController {
 
     // Reference to model.Stage
     private Stage stageRef;
-
-    // Variable used to activate or deactivate the permanence of images on the screen
-    private static Boolean trails = true;
 
     static {
         initializeData();
@@ -198,11 +195,10 @@ public final class ArenaUIController {
         list.forEach((component) -> panel.getChildren().remove(component));
         graphics.forEach((component) -> panel.getChildren().remove(component));
         nodes.forEach((component) -> panel.getChildren().remove(component));
-        if (trails) {
-            list.clear();
-            graphics.clear();
-            nodes.clear();
-        }
+
+        list.clear();
+        graphics.clear();
+        nodes.clear();
 
         stageRef.enemies().forEach((enemy) -> {
             if (View.isEasterEggs()) {
@@ -211,7 +207,7 @@ public final class ArenaUIController {
                 refreshImageView(enemy, ENEMY_IMAGES.get(enemy.getID()));
             }
             entityCenteredImageView(enemy, ImageID.OBJECT_ENEMY_THRUSTER, THRUSTERS_OFFSET, 180, enemy.getSpeed().module());
-            entityCenteredProgressBar(enemy, 40, 180, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
+            entityCenteredProgressBar(enemy, ENEMY_LIFE_OFFSET, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
         stageRef.projectiles().forEach((projectile) -> {
@@ -227,11 +223,11 @@ public final class ArenaUIController {
         list.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
-        level.setText("LEVEL:  " + String.valueOf(stageRef.player().getPlayerScore().getLevelBeaten() + 1));
-        //min(Amax/drag ; Vmax)
-        //speed.setProgress(stageRef.player().getSpeed().module() / 1.2);
+        level.setText("LEVEL:  " + stageRef.player().getPlayerScore().getLevelBeaten() + 1);
+
         speed.setProgress(stageRef.player().getSpeed().module()
-                / Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed()));
+                / (Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed())
+                        - (((BasicPlayerShip) stageRef.player()).getDrag())));
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
 
         pauseMenuToFront();
@@ -276,7 +272,7 @@ public final class ArenaUIController {
         graphics.add(component);
     }
 
-    private void entityCenteredProgressBar(final MovingEntity entity, final double offset, final double angle, final double value) {
+    private void entityCenteredProgressBar(final MovingEntity entity, final double offset, final double value) {
         final ProgressBar component = new ProgressBar();
         component.getStyleClass().add("enemy-progress-bar");
         component.setPrefWidth(100 * ScreenUtilities.getCurrentScaleFactor());
@@ -285,14 +281,6 @@ public final class ArenaUIController {
         component.setLayoutY(getEntityArenaPosition(entity).getY() - component.getPrefHeight() / 2 + offset);
         component.setProgress(value);
         nodes.add(component);
-    }
-
-    /**
-     * Toggles trails value.
-     * Toggle between persistent display mode and normal display mode.
-     */
-    public static void trails() {
-        trails = !trails;
     }
 
     public void drawPauseMenu(final Boolean value) {
