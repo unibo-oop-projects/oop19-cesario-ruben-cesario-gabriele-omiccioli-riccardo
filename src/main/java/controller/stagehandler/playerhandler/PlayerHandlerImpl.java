@@ -18,6 +18,10 @@ import model.ship.basic.BasicPlayerShip;
 import model.weapon.Weapon;
 import utilities.math.Vector2DImpl;
 
+/**
+ * The controller that manages the player actions.
+ * @see PlayerHandler
+ */
 public class PlayerHandlerImpl implements PlayerHandler {
 
     private final Map<PlayerAction, Boolean> keys = new EnumMap<>(PlayerAction.class);

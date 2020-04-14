@@ -5,6 +5,9 @@ import java.util.Collection;
 import model.ship.EnemyShip;
 import model.weapon.Weapon;
 
+/**
+ * Defines all possibile actions and controls all enemies' ia must have.
+ */
 public interface Behaviour {
 
      /**

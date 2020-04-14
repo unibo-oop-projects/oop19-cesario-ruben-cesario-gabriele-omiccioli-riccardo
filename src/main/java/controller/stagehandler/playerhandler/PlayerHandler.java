@@ -4,6 +4,11 @@ import java.util.Collection;
 
 import model.weapon.Weapon;
 
+/**
+ * Defines all possibile actions a player can make. Some 
+ * actions perform after the user press a specific key
+ * of his keyboard. 
+ */
 public interface PlayerHandler {
 
     /**

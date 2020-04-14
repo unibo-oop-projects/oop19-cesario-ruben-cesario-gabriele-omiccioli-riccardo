@@ -12,9 +12,15 @@ import java.util.List;
 
 import model.ship.PlayerShip.PlayerScore;
 
+/**
+ * The controller that manages the save of a score of the player.
+ * @see LeaderboardHandler
+ */
 public final class LeaderboardHandlerImpl implements LeaderboardHandler {
 
+	/** This defines the maximum number of players' score that should be saved in the leaderboard. */
     private static final int SIZE = 10;
+    /** This defines the path where the file contains the leaderboard is create. */
     private static final String FILE_NAME = "src/main/data/leaderboard.ser";
 
     /**

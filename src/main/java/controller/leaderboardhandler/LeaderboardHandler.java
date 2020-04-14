@@ -3,6 +3,9 @@ package controller.leaderboardhandler;
 import java.util.List;
 import model.ship.PlayerShip.PlayerScore;
 
+/**
+ * Handle the saving of the score of the player. 
+ */
 public interface LeaderboardHandler {
 
     /**

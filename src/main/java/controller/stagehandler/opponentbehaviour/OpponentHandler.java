@@ -5,6 +5,10 @@ import java.util.Collection;
 import model.ship.EnemyShip;
 import model.weapon.Weapon;
 
+/**
+ * Handles the creation and update of all enemies'ia
+ * and the projectiles fired by them.
+ */
 public interface OpponentHandler {
 
    /**
