@@ -33,14 +33,16 @@ public class BasicWeaponFactory {
     //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
     private static void initializeData() {
         BASICWEAPON_TABLE.putAll(Map.ofEntries(
-                /*BasicWeapon(StandardProjectileTemplate(speed, radius, damage), rateOfFire)*/
+
                 Map.entry(BasicWeaponVariant.DEFAULT_WEAPON, new BasicWeapon()),
-                Map.entry(BasicWeaponVariant.ENEMY_HEAVY_CANNON, new BasicWeapon(new StandardProjectileTemplate(0.8, 0.4, 100), 105)),
-                Map.entry(BasicWeaponVariant.ENEMY_CANNON, new BasicWeapon(new StandardProjectileTemplate(0.9, 0.4, 60), 80)),
-                Map.entry(BasicWeaponVariant.ENEMY_LIGHT_CANNON, new BasicWeapon(new StandardProjectileTemplate(1, 0.4, 20), 40)),
-                Map.entry(BasicWeaponVariant.PLAYER_HEAVY_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.0, 0.4, 50), 40)),
-                Map.entry(BasicWeaponVariant.PLAYER_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.25, 0.4, 30), 30)),
-                Map.entry(BasicWeaponVariant.PLAYER_LIGHT_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.5, 0.4, 10), 10))
+                /*BasicWeapon(StandardProjectileTemplate(speed, radius, damage), rateOfFire)*/
+                /*-------|Variante                                                                              |Spd. |R.  |Dmg. |RPM */
+                Map.entry(BasicWeaponVariant.ENEMY_HEAVY_CANNON,  new BasicWeapon(new StandardProjectileTemplate(0.8,  0.4, 100), 105)),
+                Map.entry(BasicWeaponVariant.ENEMY_CANNON,        new BasicWeapon(new StandardProjectileTemplate(0.9,  0.4, 60),  80)),
+                Map.entry(BasicWeaponVariant.ENEMY_LIGHT_CANNON,  new BasicWeapon(new StandardProjectileTemplate(1,    0.4, 20),  40)),
+                Map.entry(BasicWeaponVariant.PLAYER_HEAVY_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.0,  0.4, 50),  40)),
+                Map.entry(BasicWeaponVariant.PLAYER_CANNON,       new BasicWeapon(new StandardProjectileTemplate(2.25, 0.4, 30),  30)),
+                Map.entry(BasicWeaponVariant.PLAYER_LIGHT_CANNON, new BasicWeapon(new StandardProjectileTemplate(2.5,  0.4, 10),  10))
         ));
         if (!BASICWEAPON_TABLE.keySet().containsAll(Set.of(BasicWeaponVariant.values()))) {
             throw new IllegalInitializationException("BasicWeaponFactory.initializeData: the basic weapon table doesn't have a key for each possible basic weapon variant.");
