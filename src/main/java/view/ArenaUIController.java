@@ -150,6 +150,7 @@ public final class ArenaUIController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Binder.getController().endGame();
     }
 
     @FXML
