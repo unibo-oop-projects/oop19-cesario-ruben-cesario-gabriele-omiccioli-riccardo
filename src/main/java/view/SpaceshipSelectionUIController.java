@@ -50,7 +50,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
     private static final double NAME_PANEL_X = 50;
     private static final double NAME_PANEL_Y = 35;
     /** This defines the pattern that the name the user digits has to match to be accepted. */
-    private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z]{3,10}");
+    private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z0-9_.-]{3,10}");
     /** This is the error showed to the user if he digits a not valid name and tried to start the game. */
     private static final String ERROR_REGEX = "Please insert a valid name";
     /** This defines the error showed to the user if he hasn't selected a spaceship yet and tried to start the game. */
@@ -131,6 +131,8 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 this.playerNamePanel.setPromptText(ERROR_NOT_SELECTED_SPACESHIP);
             }
         } else {
+        	this.playerNamePanel.clear();
+        	this.panel.requestFocus();
             this.playerNamePanel.setPromptText(ERROR_REGEX);
         }
     }
@@ -141,6 +143,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * @return if the user has typed a valid name
      */
     private boolean checkPlayerName(final String name) {
+    	System.out.println(USERNAME_REGEX.asMatchPredicate().test(name));
         return USERNAME_REGEX.asMatchPredicate().test(name);
 
     }
