@@ -1,16 +1,17 @@
-package utilities.ui;
+package view.image;
 
 import application.Main;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
+import view.display.ScreenUtilities;
 
-public final class UIUtilities {
+public final class ViewComponentUtilities {
 
     private static boolean smoothImages;
 
-    private UIUtilities() {
+    private ViewComponentUtilities() {
     }
 
     public static <E extends Region> void resizeAndReposition(final E node, final double x, final double y) {

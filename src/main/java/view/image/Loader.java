@@ -1,4 +1,4 @@
-package utilities.ui;
+package view.image;
 
 import java.io.IOException;
 import java.util.EnumMap;
@@ -10,6 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import utilities.exception.IllegalInitializationException;
+import view.display.ScreenUtilities;
 
 /**
  * Provides methods for loading or reloading objects.

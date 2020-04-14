@@ -1,4 +1,4 @@
-package view;
+package view.arena;
 
 import java.io.IOException;
 import java.net.URL;
@@ -19,8 +19,10 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
 import model.entity.EntityID;
-import utilities.ui.Loader;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.image.Loader;
+import view.image.ViewComponentUtilities;
+import view.menu.MainMenuUIController;
 
 /**
  * Handles the UI of a menu in which the user can digits his name and
@@ -91,14 +93,14 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * file is loaded to adapt them to the resolution of the game.
      */
     public void draw() {
-        UIUtilities.resizeAndReposition(this.panel, this.background);
-        UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
-        UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
-        UIUtilities.resizeAndReposition(this.firstSelectionItem, SELECTION_ONE_X, SELECTION_ONE_Y);
-        UIUtilities.resizeAndReposition(this.secondSelectionItem, SELECTION_TWO_X, SELECTION_TWO_Y);
-        UIUtilities.resizeAndReposition(this.thirdSelectionItem, SELECTION_THREE_X, SELECTION_THREE_Y);
-        UIUtilities.resizeAndReposition(this.startGame, START_GAME_X, START_GAME_Y);
-        UIUtilities.resizeAndReposition(this.playerNamePanel, NAME_PANEL_X, NAME_PANEL_Y);
+        ViewComponentUtilities.resizeAndReposition(this.panel, this.background);
+        ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
+        ViewComponentUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
+        ViewComponentUtilities.resizeAndReposition(this.firstSelectionItem, SELECTION_ONE_X, SELECTION_ONE_Y);
+        ViewComponentUtilities.resizeAndReposition(this.secondSelectionItem, SELECTION_TWO_X, SELECTION_TWO_Y);
+        ViewComponentUtilities.resizeAndReposition(this.thirdSelectionItem, SELECTION_THREE_X, SELECTION_THREE_Y);
+        ViewComponentUtilities.resizeAndReposition(this.startGame, START_GAME_X, START_GAME_Y);
+        ViewComponentUtilities.resizeAndReposition(this.playerNamePanel, NAME_PANEL_X, NAME_PANEL_Y);
     }
 
     /**

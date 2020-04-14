@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import java.io.IOException;
 import java.net.URL;
@@ -19,9 +19,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
-import utilities.ui.Loader;
-import utilities.ui.ScreenUtilities;
-import utilities.ui.UIUtilities;
+import view.display.ScreenUtilities;
+import view.image.Loader;
+import view.image.ViewComponentUtilities;
 
 /**
  * Handle the UI of a menu that showing the score obtained by
@@ -93,7 +93,7 @@ public class LeaderboardUIController implements Initializable {
      * file is loaded to adapt them to the resolution of the game.
      */
     public final void draw() {
-        UIUtilities.resizeAndReposition(panel, background);
+        ViewComponentUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor()));
         final StringBuilder textSizeProperty = new StringBuilder();
@@ -103,8 +103,8 @@ public class LeaderboardUIController implements Initializable {
             column.setStyle(textSizeProperty.toString());
         });
         this.leaderboard.setPlaceholder(new HBox());
-        UIUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y + (this.leaderboard.getItems().size() / ScreenUtilities.getCurrentScaleFactor()));
-        UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
-        UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
+        ViewComponentUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y + (this.leaderboard.getItems().size() / ScreenUtilities.getCurrentScaleFactor()));
+        ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
+        ViewComponentUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
     }
 }

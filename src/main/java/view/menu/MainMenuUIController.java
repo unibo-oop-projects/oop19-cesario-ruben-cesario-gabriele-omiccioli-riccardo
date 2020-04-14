@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import java.io.IOException;
 import application.Main;
@@ -6,8 +6,10 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.Loader;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.arena.SpaceshipSelectionUIController;
+import view.image.Loader;
+import view.image.ViewComponentUtilities;
 
 /**
  * The Controller related to the mainMenu.fxml GUI.
@@ -88,12 +90,12 @@ public final class MainMenuUIController {
 
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
-        UIUtilities.resizeAndReposition(panel, background);
-        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
-        UIUtilities.resizeAndReposition(startButton, START_BTN_X, START_BTN_Y);
-        UIUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);
-        UIUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
-        UIUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(panel, background);
+        ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        ViewComponentUtilities.resizeAndReposition(startButton, START_BTN_X, START_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(leaderboardButton, LEADERBOARD_BTN_X, LEADERBOARD_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(optionsButton, OPTIONS_BTN_X, OPTIONS_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(quitButton, QUIT_BTN_X, QUIT_BTN_Y);
         Sound.changeMusic("menuMusic");
     }
 

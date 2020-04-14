@@ -8,9 +8,11 @@ import controller.Binder;
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
-import utilities.ui.Loader;
+import view.arena.ArenaUIController;
+import view.image.Loader;
 import view.keyboardhandler.KeyEvent;
 import view.keyboardhandler.KeyEventImpl;
+import view.menu.LeaderboardUIController;
 
 /**
  * @see View 

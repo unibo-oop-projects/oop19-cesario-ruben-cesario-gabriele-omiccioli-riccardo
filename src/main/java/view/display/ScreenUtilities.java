@@ -1,4 +1,4 @@
-package utilities.ui;
+package view.display;
 
 import java.awt.Dimension;
 import java.awt.GraphicsDevice;

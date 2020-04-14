@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import java.io.IOException;
 
@@ -7,8 +7,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.ScreenUtilities;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.display.ScreenUtilities;
+import view.image.ViewComponentUtilities;
 
 /* 
  * The Controller related to the initialMenu.fxml GUI.
@@ -41,7 +42,7 @@ public final class InitialMenuUIController {
 
     @FXML
     public void okButtonClicked() throws IOException {
-        ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+        ((MainMenuUIController) view.image.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
@@ -57,14 +58,14 @@ public final class InitialMenuUIController {
 
     public void draw() {
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
-        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
-        UIUtilities.resizeAndReposition(okButton, OK_BTN_X, OK_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        ViewComponentUtilities.resizeAndReposition(okButton, OK_BTN_X, OK_BTN_Y);
 
         label.setWrapText(true);
         label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
                 + "    Scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight());
-        UIUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
+        ViewComponentUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
     }
 
 }

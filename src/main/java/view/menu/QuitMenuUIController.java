@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import java.io.IOException;
 
@@ -7,7 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.image.ViewComponentUtilities;
 
 /* 
  * The Controller related to the quitMenu.fxml GUI.
@@ -57,12 +58,12 @@ public final class QuitMenuUIController {
 
     @FXML
     private void backButtonClicked() throws IOException {
-            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+            ((MainMenuUIController) view.image.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
     private void noButtonClicked() throws IOException {
-        ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+        ((MainMenuUIController) view.image.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
@@ -83,12 +84,12 @@ public final class QuitMenuUIController {
 
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
-        UIUtilities.resizeAndReposition(panel, background);
-        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
-        UIUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
-        UIUtilities.resizeAndReposition(quitText, TEXT_X, TEXT_Y);
-        UIUtilities.resizeAndReposition(yesButton, YES_BTN_X, YES_BTN_Y);
-        UIUtilities.resizeAndReposition(noButton, NO_BTN_X, NO_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(panel, background);
+        ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        ViewComponentUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(quitText, TEXT_X, TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(yesButton, YES_BTN_X, YES_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(noButton, NO_BTN_X, NO_BTN_Y);
     }
 
 }

@@ -1,4 +1,4 @@
-package view;
+package view.arena;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -25,9 +25,11 @@ import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
-import utilities.ui.Loader.ImageID;
-import utilities.ui.ScreenUtilities;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.display.ScreenUtilities;
+import view.image.ViewComponentUtilities;
+import view.image.Loader.ImageID;
+import view.menu.MainMenuUIController;
 
 /**
  * The Controller related to the arena.fxml GUI.
@@ -143,7 +145,7 @@ public final class ArenaUIController {
     @FXML
     private void mainMenuButtonClicked() {
         try {
-            ((MainMenuUIController) utilities.ui.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+            ((MainMenuUIController) view.image.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -171,18 +173,18 @@ public final class ArenaUIController {
      * This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game.
      */
     public void draw() {
-        UIUtilities.resizeAndReposition(panel, background);
+        ViewComponentUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
         Font.loadFont(ClassLoader.getSystemResource("fonts/roboclonesemistraight.ttf").toString(), 0);
-        UIUtilities.resizeAndReposition(score, SCORE_X, SCORE_Y);
-        UIUtilities.resizeAndReposition(level, LEVEL_X, LEVEL_Y);
-        UIUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
-        UIUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
+        ViewComponentUtilities.resizeAndReposition(score, SCORE_X, SCORE_Y);
+        ViewComponentUtilities.resizeAndReposition(level, LEVEL_X, LEVEL_Y);
+        ViewComponentUtilities.resizeAndReposition(speed, SPEED_X, SPEED_Y);
+        ViewComponentUtilities.resizeAndReposition(health, HEALTH_X, HEALTH_Y);
 
-        UIUtilities.resizeAndReposition(pauseBackground, PAUSE_BKG_X, PAUSE_BKG_Y);
-        UIUtilities.resizeAndReposition(pauseText, PAUSE_TEXT_X, PAUSE_TEXT_Y);
-        UIUtilities.resizeAndReposition(mainMenuButton, MAIN_BTN_X, MAIN_BTN_Y);
-        UIUtilities.resizeAndReposition(resumeButton, RESUME_BTN_X, RESUME_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(pauseBackground, PAUSE_BKG_X, PAUSE_BKG_Y);
+        ViewComponentUtilities.resizeAndReposition(pauseText, PAUSE_TEXT_X, PAUSE_TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(mainMenuButton, MAIN_BTN_X, MAIN_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(resumeButton, RESUME_BTN_X, RESUME_BTN_Y);
         drawPauseMenu(false);
 
         Binder.getView().reset();
@@ -340,7 +342,7 @@ public final class ArenaUIController {
                         ImageID.OBJECT_ENEMY_THRUSTER,
                         ImageID.OBJECT_BONUS,
                         ImageID.OBJECT_CROSSHAIR
-                ).stream().map((imageID) -> Map.entry(imageID, utilities.ui.Loader.loadResizeImageView(imageID)))
+                ).stream().map((imageID) -> Map.entry(imageID, view.image.Loader.loadResizeImageView(imageID)))
                 .collect(Collectors.toMap((entry) -> entry.getKey(), (entry) -> entry.getValue()))
         );
         PLAYER_IMAGES.putAll(Map.ofEntries(

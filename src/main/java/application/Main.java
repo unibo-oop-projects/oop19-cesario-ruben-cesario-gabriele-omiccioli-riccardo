@@ -15,10 +15,10 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilities.ui.ScreenUtilities;
-import view.InitialMenuUIController;
 import view.View;
 import view.ViewImpl;
+import view.display.ScreenUtilities;
+import view.menu.InitialMenuUIController;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -144,11 +144,11 @@ public final class Main extends Application {
     }
 
     public static void setCursorPointer() {
-        scene.setCursor(new ImageCursor(utilities.ui.Loader.loadImage("images/mousePointer.png")));
+        scene.setCursor(new ImageCursor(view.image.Loader.loadImage("images/mousePointer.png")));
     }
 
     public static void setCursorOver() {
-        scene.setCursor(new ImageCursor(utilities.ui.Loader.loadImage("images/mouseOver.png")));
+        scene.setCursor(new ImageCursor(view.image.Loader.loadImage("images/mouseOver.png")));
     }
 
 }

@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import java.io.IOException;
 
@@ -8,10 +8,11 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
-import utilities.ui.Loader;
-import utilities.ui.Loader.ImageID;
-import utilities.ui.ScreenUtilities;
-import utilities.ui.UIUtilities;
+import view.Sound;
+import view.display.ScreenUtilities;
+import view.image.Loader;
+import view.image.ViewComponentUtilities;
+import view.image.Loader.ImageID;
 
 /* 
  * The Controller related to the optionsMenu.fxml GUI.
@@ -195,9 +196,9 @@ public final class OptionsMenuUIController {
 
     // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
     public void draw() {
-        UIUtilities.resizeAndReposition(panel, background);
-        UIUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
-        UIUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(panel, background);
+        ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
+        ViewComponentUtilities.resizeAndReposition(backButton, BACK_BTN_X, BACK_BTN_Y);
 
         Loader.ImageID imageID = ImageID.DEFAULT;
         if (ScreenUtilities.getCurrentHeight() == ScreenUtilities.get4KHeight()) {
@@ -215,9 +216,9 @@ public final class OptionsMenuUIController {
             System.exit(-1);
         }
         Loader.changeImageView(imageID, resText);
-        UIUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
-        UIUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
-        UIUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(resText, RES_TEXT_X, RES_TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(resLButton, RES_L_BTN_X, RES_L_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(resRButton, RES_R_BTN_X, RES_R_BTN_Y);
 
         if (Main.getStage().isFullScreen()) {
             imageID = ImageID.TEXT_FULLSCREEN;
@@ -225,17 +226,17 @@ public final class OptionsMenuUIController {
             imageID = ImageID.TEXT_WINDOWED;
         }
         Loader.changeImageView(imageID, modeText);
-        UIUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
-        UIUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
-        UIUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(modeText, MODE_TEXT_X, MODE_TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(modeLButton, MODE_L_BTN_X, MODE_L_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(modeRButton, MODE_R_BTN_X, MODE_R_BTN_Y);
 
-        UIUtilities.resizeAndReposition(audioVolText, VOL_TEXT_X, VOL_TEXT_Y);
-        UIUtilities.resizeAndReposition(audioVolume, VOL_X, VOL_Y);
+        ViewComponentUtilities.resizeAndReposition(audioVolText, VOL_TEXT_X, VOL_TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(audioVolume, VOL_X, VOL_Y);
         audioVolume.setProgress(Sound.getVolume());
-        UIUtilities.resizeAndReposition(decVolButton, VOL_D_BTN_X, VOL_D_BTN_Y);
-        UIUtilities.resizeAndReposition(incVolButton, VOL_I_BTN_X, VOL_I_BTN_Y);
-        UIUtilities.resizeAndReposition(musicText, MUSIC_TEXT_X, MUSIC_TEXT_Y);
-        UIUtilities.resizeAndReposition(musicButton, MUSIC_BTN_X, MUSIC_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(decVolButton, VOL_D_BTN_X, VOL_D_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(incVolButton, VOL_I_BTN_X, VOL_I_BTN_Y);
+        ViewComponentUtilities.resizeAndReposition(musicText, MUSIC_TEXT_X, MUSIC_TEXT_Y);
+        ViewComponentUtilities.resizeAndReposition(musicButton, MUSIC_BTN_X, MUSIC_BTN_Y);
         if (Sound.isMusicActive()) {
             //musicButton.getStyleClass().add("radio-button-inactive");
             musicButton.setStyle("-fx-effect: innershadow(gaussian, #00FF00, 50, 0, 0, 0);");
