@@ -122,7 +122,6 @@ public final class SpaceshipSelectionUIController implements Initializable {
         if (checkPlayerName(this.playerNamePanel.getText().toString())) {
             final Optional<EntityID> selected = getSelected();
             if (!selected.equals(Optional.empty())) {
-            	System.out.println("PARTITO");
                 ((ArenaUIController) Loader.loadFXML("layouts/arena.fxml").getController()).initialize();
                 Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
