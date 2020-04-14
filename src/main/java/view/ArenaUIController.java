@@ -250,6 +250,11 @@ public final class ArenaUIController {
         list.add(component);
     }
 
+    /**
+     * Converts the entity position from stage reference system to the screen arena.
+     * @param entity
+     * @return the position of the entity on the arena
+     */
     private Point2D getEntityArenaPosition(final MovingEntity entity) {
         final Point2D position = new Point2DImpl();
         position.setX(ScreenUtilities.getCurrentWidth() * entity.getPosition().getX() / StageHandlerImpl.STAGE_WIDTH);
@@ -257,6 +262,14 @@ public final class ArenaUIController {
         return position;
     }
 
+    /**
+     * Adds an ImageView centered to the entity.
+     * @param entity
+     * @param imageID
+     * @param offset distance of the ImageView from the center of the entity
+     * @param angle rotation of the ImageView
+     * @param opacity opacity of the ImageView
+     */
     private void entityCenteredImageView(final MovingEntity entity, final ImageID imageID, final double offset, final double angle, final double opacity) {
         final ImageView component = new ImageView();
         component.setImage(CACHE.get(imageID).getImage());
@@ -269,6 +282,12 @@ public final class ArenaUIController {
         graphics.add(component);
     }
 
+    /**
+     * Adds a progress bar centered to the entity.
+     * @param entity
+     * @param offset distance of the ImageView from the center of the entity
+     * @param value the progress of the bar
+     */
     private void entityCenteredProgressBar(final MovingEntity entity, final double offset, final double value) {
         final ProgressBar component = new ProgressBar();
         component.getStyleClass().add("enemy-progress-bar");
@@ -280,6 +299,10 @@ public final class ArenaUIController {
         nodes.add(component);
     }
 
+    /**
+     * Draws the pause menu if the value is true.
+     * @param value
+     */
     public void drawPauseMenu(final Boolean value) {
         pauseBackground.setVisible(value);
         pauseText.setVisible(value);
@@ -288,6 +311,9 @@ public final class ArenaUIController {
         pauseMenuToFront();
     }
 
+    /**
+     * Move the pause menu to front.
+     */
     private void pauseMenuToFront() {
         pauseBackground.toFront();
         pauseText.toFront();
@@ -295,6 +321,9 @@ public final class ArenaUIController {
         resumeButton.toFront();
     }
 
+    /**
+     * Loads all the images in the respective images caches.
+     */
     private static void initializeData() {
         CACHE.putAll(
                 Set.<ImageID>of(
