@@ -85,6 +85,21 @@ public final class SpaceshipSelectionUIController implements Initializable {
         this.keys.put(new Pair<>(thirdSelectionItem, EntityID.CUTTER), false);
         this.playerNamePanel.setFocusTraversable(false);
     }
+    
+    /**
+     * Resizes and reposition all elements after the related FXML
+     * file is loaded to adapt them to the resolution of the game.
+     */
+    public void draw() {
+        UIUtilities.resizeAndReposition(this.panel, this.background);
+        UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
+        UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
+        UIUtilities.resizeAndReposition(this.firstSelectionItem, SELECTION_ONE_X, SELECTION_ONE_Y);
+        UIUtilities.resizeAndReposition(this.secondSelectionItem, SELECTION_TWO_X, SELECTION_TWO_Y);
+        UIUtilities.resizeAndReposition(this.thirdSelectionItem, SELECTION_THREE_X, SELECTION_THREE_Y);
+        UIUtilities.resizeAndReposition(this.startGame, START_GAME_X, START_GAME_Y);
+        UIUtilities.resizeAndReposition(this.playerNamePanel, NAME_PANEL_X, NAME_PANEL_Y);
+    }
 
     /**
      * Return to the main menu.
@@ -126,19 +141,15 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
             } else {
-                this.playerNamePanel.clear();
-                this.panel.requestFocus();
-                this.playerNamePanel.setPromptText(ERROR_NOT_SELECTED_SPACESHIP);
+            	signalError(ERROR_NOT_SELECTED_SPACESHIP);
             }
         } else {
-        	this.playerNamePanel.clear();
-        	this.panel.requestFocus();
-            this.playerNamePanel.setPromptText(ERROR_REGEX);
+        	signalError(ERROR_REGEX);
         }
     }
 
     /**
-     * Check if the user has typed a valid name based on a regex.
+     * Check if the user has typed a valid name based on a pattern.
      * @param name
      * @return if the user has typed a valid name
      */
@@ -158,18 +169,14 @@ public final class SpaceshipSelectionUIController implements Initializable {
     }
 
     /**
-     * Resizes and reposition all elements after the related FXML
-     * file is loaded to adapt them to the resolution of the game.
+     * Show an error to he user if he types a wrong name or doesn't
+     * selected a spaceship before starting the game.
+     * @param error
      */
-    public void draw() {
-        UIUtilities.resizeAndReposition(this.panel, this.background);
-        UIUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
-        UIUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
-        UIUtilities.resizeAndReposition(this.firstSelectionItem, SELECTION_ONE_X, SELECTION_ONE_Y);
-        UIUtilities.resizeAndReposition(this.secondSelectionItem, SELECTION_TWO_X, SELECTION_TWO_Y);
-        UIUtilities.resizeAndReposition(this.thirdSelectionItem, SELECTION_THREE_X, SELECTION_THREE_Y);
-        UIUtilities.resizeAndReposition(this.startGame, START_GAME_X, START_GAME_Y);
-        UIUtilities.resizeAndReposition(this.playerNamePanel, NAME_PANEL_X, NAME_PANEL_Y);
+    private void signalError(final String error) {
+    	this.playerNamePanel.clear();
+    	this.panel.requestFocus();
+    	this.playerNamePanel.setPromptText(error);
     }
 
 }

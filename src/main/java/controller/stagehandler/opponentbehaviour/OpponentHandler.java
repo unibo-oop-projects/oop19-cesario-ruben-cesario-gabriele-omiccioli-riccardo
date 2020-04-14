@@ -6,23 +6,23 @@ import model.ship.EnemyShip;
 import model.weapon.Weapon;
 
 /**
- * Handles the creation and update of all enemies'ia
+ * Handles the creation and update of all enemies'AI
  * and the projectiles fired by them.
  */
 public interface OpponentHandler {
 
    /**
-    * Demands all alive enemies'ia to manage them.
+    * Demands all alive enemies'AI to manage them.
     */
    void invoke();
 
    /**
-    * Create a new IA for each enemy present in the current stage.
+    * Create a new AI for each enemy present in the current stage.
     */
    void reset();
 
    /**
-    * Remove the IA of dead enemies.
+    * Remove the AI of dead enemies.
     * @param deadEnemies
     */
    void update(Collection<EnemyShip> deadEnemies);

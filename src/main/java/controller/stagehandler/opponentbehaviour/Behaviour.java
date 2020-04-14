@@ -6,7 +6,7 @@ import model.ship.EnemyShip;
 import model.weapon.Weapon;
 
 /**
- * Defines all possibile actions and controls all enemies' ia must have.
+ * Defines all possible actions and controls all enemies' AI must have.
  */
 public interface Behaviour {
 
@@ -32,7 +32,7 @@ public interface Behaviour {
 
      /**
       * Returns the current enemy.
-      * @return the curreny enemy.
+      * @return the current enemy.
       */
      EnemyShip getEnemy();
 
