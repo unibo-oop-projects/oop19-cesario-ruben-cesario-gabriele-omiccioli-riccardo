@@ -7,7 +7,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.InitialMenuUIController">
+<Pane stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.menu.InitialMenuUIController">
    <children>
       <Rectangle fx:id="background" arcHeight="5.0" arcWidth="5.0" height="2160.0" stroke="BLACK" strokeType="INSIDE" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1700.0" fitWidth="2300.0" layoutX="770.0" layoutY="230.0" pickOnBounds="true" preserveRatio="true">

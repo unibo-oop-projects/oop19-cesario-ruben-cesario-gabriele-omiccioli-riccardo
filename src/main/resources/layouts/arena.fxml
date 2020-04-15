@@ -7,7 +7,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane fx:id="panel" stylesheets="@../css/arena.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ArenaUIController">
+<Pane fx:id="panel" stylesheets="@../css/arena.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.arena.ArenaUIController">
    <children>
       <Rectangle fx:id="background" height="2160.0" smooth="false" stroke="LIME" strokeType="INSIDE" strokeWidth="5.0" width="3840.0" />
       <ProgressBar fx:id="health" layoutX="920.0" layoutY="2075.0" prefWidth="2000.0" progress="0.5" />
