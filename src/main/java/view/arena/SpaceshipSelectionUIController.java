@@ -37,20 +37,20 @@ public final class SpaceshipSelectionUIController implements Initializable {
     private static final double BACK_X = 4;
     private static final double BACK_Y = 7;
     // X and Y positions of the first selectable spaceship in percentage relative to the stage.
-    private static final double SELECTION_ONE_X = 35;
-    private static final double SELECTION_ONE_Y = 49;
+    private static final double SELECTION_ONE_X = 34;
+    private static final double SELECTION_ONE_Y = 47;
     // X and Y positions of the second selectable spaceship in percentage relative to the stage.
     private static final double SELECTION_TWO_X = 50;
-    private static final double SELECTION_TWO_Y = 49;
+    private static final double SELECTION_TWO_Y = 47;
     // X and Y positions of the third selectable spaceship in percentage relative to the stage.
-    private static final double SELECTION_THREE_X = 65;
-    private static final double SELECTION_THREE_Y = 49;
+    private static final double SELECTION_THREE_X = 66;
+    private static final double SELECTION_THREE_Y = 47;
     // X and Y positions of the start game item in percentage relative to the stage.
     private static final double START_GAME_X = 50;
-    private static final double START_GAME_Y = 65;
+    private static final double START_GAME_Y = 70;
     // X and Y positions of the player name panel in percentage relative to the stage.
     private static final double NAME_PANEL_X = 50;
-    private static final double NAME_PANEL_Y = 35;
+    private static final double NAME_PANEL_Y = 27;
     /** This defines the pattern that the name the user digits has to match to be accepted. */
     private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z0-9_.-]{3,10}");
     /** This is the error showed to the user if he digits a not valid name and tried to start the game. */

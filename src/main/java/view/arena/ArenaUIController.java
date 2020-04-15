@@ -69,13 +69,13 @@ public final class ArenaUIController {
     private static final double RESUME_BTN_Y = 60;
 
     // Offset of the thrusters relative to the ImageView of the entities.
-    private static final double THRUSTERS_OFFSET = 25;
+    private static final double THRUSTERS_OFFSET = 55 * ScreenUtilities.getCurrentScaleFactor();
 
     // Offset of the crosshair relative to the ImageView of the player.
-    private static final double CROSSHAIR_OFFSET = 100;
+    private static final double CROSSHAIR_OFFSET = 250 * ScreenUtilities.getCurrentScaleFactor();
 
     // Offset of the life bar relative to the ImageView of the enemies.
-    private static final double ENEMY_LIFE_OFFSET = 40;
+    private static final double ENEMY_LIFE_OFFSET = 80 * ScreenUtilities.getCurrentScaleFactor();
 
     @FXML
     private Pane panel;

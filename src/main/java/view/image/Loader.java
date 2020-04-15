@@ -119,7 +119,10 @@ public final class Loader {
                 Map.entry(ImageID.BUTTON_MINUS, Loader.loadImage("images/buttons/minusButton.png")),
                 Map.entry(ImageID.BUTTON_RIGHTARROW, Loader.loadImage("images/buttons/rightArrowButton.png")),
                 Map.entry(ImageID.BUTTON_LEFTARROW, Loader.loadImage("images/buttons/leftArrowButton.png")),
-
+                Map.entry(ImageID.SPACESHIP_1_BUTTON, Loader.loadImage("images/buttons/playerSpaceship1Button.png")),
+                Map.entry(ImageID.SPACESHIP_2_BUTTON, Loader.loadImage("images/buttons/playerSpaceship2Button.png")),
+                Map.entry(ImageID.SPACESHIP_3_BUTTON, Loader.loadImage("images/buttons/playerSpaceship3Button.png")),
+                
                 Map.entry(ImageID.MOUSE_POINTER, Loader.loadImage("images/mousePointer.png")),
                 Map.entry(ImageID.MOUSE_OVER, Loader.loadImage("images/mouseOver.png")),
 
@@ -192,7 +195,13 @@ public final class Loader {
         BUTTON_RIGHTARROW,
         /** ID relative to the image of the left arrow button. */
         BUTTON_LEFTARROW,
-
+        /** ID relative to the image of the spaceship 1 selection button. */
+        SPACESHIP_1_BUTTON,
+        /** ID relative to the image of the spaceship 2 selection button. */
+        SPACESHIP_2_BUTTON,
+        /** ID relative to the image of the spaceship 3 selection button. */
+        SPACESHIP_3_BUTTON,
+        
         /** ID relative to the image of the default mouse pointer. */
         MOUSE_POINTER,
         /** ID relative to the image of the over mouse pointer. */
