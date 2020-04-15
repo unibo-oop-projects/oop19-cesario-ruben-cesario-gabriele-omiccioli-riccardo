@@ -31,10 +31,10 @@ public final class Sound {
     }
 
     private static void initialize() {
-        SOUND_CACHE.put("menuMusic", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/menu_music.mp3").toString())));
-        SOUND_CACHE.put("arenaMusic1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/arena_music_1.mp3").toString())));
-        SOUND_CACHE.put("arenaMusic2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/arena_music_2.mp3").toString())));
-        SOUND_CACHE.put("elevatorMusic", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/elevator_music.mp3").toString())));
+        SOUND_CACHE.put("menuMusic", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/menu_music.wav").toString())));
+        SOUND_CACHE.put("arenaMusic1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/arena_music_1.wav").toString())));
+        SOUND_CACHE.put("arenaMusic2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/arena_music_2.wav").toString())));
+        SOUND_CACHE.put("elevatorMusic", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/elevator_music.wav").toString())));
 
         SOUND_CACHE.put("shoot1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot_1.wav").toString())));
         SOUND_CACHE.put("shoot2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot_2.wav").toString())));

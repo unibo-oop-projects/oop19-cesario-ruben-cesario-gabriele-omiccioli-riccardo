@@ -225,7 +225,7 @@ public final class ArenaUIController {
         list.forEach((component) -> panel.getChildren().add(component));
 
         score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
-        level.setText("LEVEL:  " + (stageRef.player().getPlayerScore().getLevelBeaten() + 1));
+        level.setText("LEVEL  " + (stageRef.player().getPlayerScore().getLevelBeaten() + 1));
 
         speed.setProgress(stageRef.player().getSpeed().module()
                 / (Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed())
