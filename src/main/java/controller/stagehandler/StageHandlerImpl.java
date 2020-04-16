@@ -116,7 +116,7 @@ public class StageHandlerImpl {
      * and their strategies and executing the queued player's actions.
      */
     private void startTurn() {
-        this.opponentHandler.invoke();
+        this.opponentHandler.invoke(this.stage.player());
         this.playerHandler.computeAction();
         this.stage.spawnProjectiles(this.playerHandler.getFiredProjectiles());
         this.stage.spawnProjectiles(this.opponentHandler.getProjectiles());
@@ -187,7 +187,7 @@ public class StageHandlerImpl {
             } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
             this.stage.spawnEnemy(FACTORY.buildEnemyShip(EntityID.FIGHTER, enemyPosition));
         }
-        this.opponentHandler.reset();
+        this.opponentHandler.reset(this.stage.enemies());
         this.currentLevel++;
     }
     /**

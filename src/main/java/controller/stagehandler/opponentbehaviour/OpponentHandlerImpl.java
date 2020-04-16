@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 
 import model.Stage;
+import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.ship.basic.BasicEnemyShip;
@@ -18,37 +19,21 @@ import model.weapon.Weapon.Projectile;
 public class OpponentHandlerImpl implements OpponentHandler {
 
     private final List<Behaviour> aiList;
-    //this is a pointer to the stage
-    private static Stage stage;
 
     public OpponentHandlerImpl(final Stage stage) {
         this.aiList = new ArrayList<>();
-        setStage(stage);
-    }
-
-    /**
-     * Set the stage to the current running stage.
-     * @param currentStage
-     */
-    private static void setStage(final Stage currentStage) {
-       stage = currentStage;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void reset() {
-        for (final EnemyShip enemy : stage.enemies()) {
-            switch (enemy.getID()) {
-            case SPACESHIP_BASIC:
-            case FIGHTER:
-            case JUGGERNAUT:
-            case CUTTER:
+    public void reset(final Collection<EnemyShip> enemies) {
+        for (final EnemyShip enemy : enemies) {
+            if (enemy.getID().belongsTo(EntityIDCategory.SPACESHIPS_BASIC)) {
                 this.aiList.add(new BasicOpponentIAImpl((BasicEnemyShip) enemy));
-                break;
-            default:
-                break;
+            } else {
+                throw new IllegalArgumentException("No IA developed to support these categories");
             }
         }
     }
@@ -57,9 +42,9 @@ public class OpponentHandlerImpl implements OpponentHandler {
      * {@inheritDoc}
      */
     @Override
-    public void invoke() {
+    public void invoke(final PlayerShip player) {
         aiList.forEach(ai -> {
-            ai.evaluateStrategy();
+            ai.evaluateStrategy(player);
         });
     }
 
@@ -81,7 +66,4 @@ public class OpponentHandlerImpl implements OpponentHandler {
         return projectiles;
     }
 
-    protected static PlayerShip getPlayer() {
-        return stage.player();
-    }
 }

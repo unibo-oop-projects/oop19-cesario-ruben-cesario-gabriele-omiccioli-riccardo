@@ -49,6 +49,31 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<PlayerScore> getLeaderboard() {
+        final List<PlayerScore> leaderboard = new ArrayList<>();
+        checkFile();
+        try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE))) {
+            final Integer saved = reader.readInt();
+            for (int i = 0; i < saved; i++) {
+                final PlayerScore score = (PlayerScore) reader.readObject();
+                leaderboard.add(score);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException i) {
+            return new ArrayList<PlayerScore>();
+        } 
+        return leaderboard;
+    }
+
+    /**
+     * Check the folder and the file where the leaderboard scores will
+     * be saved. If they don't exist, they'll be created.
+     */
     private void checkFile() {
         if (!FILE.getParentFile().exists()) {
             FILE.getParentFile().mkdirs();
@@ -88,26 +113,5 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         return leaderboard.stream()
                           .filter(leaderboardScore -> leaderboardScore.getTotalScore() >= score.getTotalScore())
                           .count() < SIZE;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<PlayerScore> getLeaderboard() {
-        final List<PlayerScore> leaderboard = new ArrayList<>();
-        checkFile();
-        try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE))) {
-            final Integer saved = reader.readInt();
-            for (int i = 0; i < saved; i++) {
-                final PlayerScore score = (PlayerScore) reader.readObject();
-                leaderboard.add(score);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException i) {
-            return new ArrayList<PlayerScore>();
-        } 
-        return leaderboard;
     }
 }

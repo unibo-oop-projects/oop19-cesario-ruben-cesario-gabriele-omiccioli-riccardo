@@ -3,6 +3,7 @@ package controller.stagehandler.opponentbehaviour;
 import java.util.Collection;
 
 import model.ship.EnemyShip;
+import model.ship.PlayerShip;
 import model.weapon.Weapon;
 
 /**
@@ -12,8 +13,9 @@ public interface Behaviour {
 
      /**
       * Evaluate all enemy's possible actions.
+      * @param player the player in the stage
       */
-     void evaluateStrategy();
+     void evaluateStrategy(PlayerShip player);
 
      /**
       * Evaluate when the enemy must shoot at the player.
@@ -27,8 +29,9 @@ public interface Behaviour {
 
      /**
       * Evaluate when the enemy must follow the player.
+      * @param player the player in the stage
       */
-     void move();
+     void move(PlayerShip player);
 
      /**
       * Returns the current enemy.

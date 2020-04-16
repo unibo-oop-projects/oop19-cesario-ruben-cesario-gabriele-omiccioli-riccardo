@@ -3,6 +3,7 @@ package controller.stagehandler.opponentbehaviour;
 import java.util.Collection;
 
 import model.ship.EnemyShip;
+import model.ship.PlayerShip;
 import model.weapon.Weapon;
 
 /**
@@ -13,13 +14,15 @@ public interface OpponentHandler {
 
    /**
     * Demands all alive enemies'AI to manage them.
+    * @param player the player in the stage
     */
-   void invoke();
+   void invoke(PlayerShip player);
 
    /**
     * Create a new AI for each enemy present in the current stage.
+    * @param enemies the alive enemies in the stage
     */
-   void reset();
+   void reset(Collection<EnemyShip> enemies);
 
    /**
     * Remove the AI of dead enemies.

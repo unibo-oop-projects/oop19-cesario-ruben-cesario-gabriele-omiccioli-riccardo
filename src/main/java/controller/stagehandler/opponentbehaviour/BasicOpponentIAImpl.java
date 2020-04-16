@@ -29,7 +29,6 @@ public class BasicOpponentIAImpl implements Behaviour {
    private final Map<Weapon, Time> turnToFire = new HashMap<>();
    private final Collection<Weapon.Projectile> fired;
    private Vector2D target;
-   private PlayerShip player;
    /** This defines the distance up to which the enemy will not fire. */
    private static final double TRIGGER_DISTANCE = 40.0D;
    /** This defines a range of distance created to have multiple frame in which a enemy can fire after deceleration,
@@ -50,10 +49,9 @@ public class BasicOpponentIAImpl implements Behaviour {
     * {@inheritDoc}
     */
    @Override
-   public void evaluateStrategy() {
-       this.player = OpponentHandlerImpl.getPlayer();
-       this.target = new Vector2DImpl(this.enemy.getPosition(), this.player.getPosition());
-       if (isNearThePlayer()) {
+   public void evaluateStrategy(final PlayerShip player) {
+       this.target = new Vector2DImpl(this.enemy.getPosition(), player.getPosition());
+       if (isNearThePlayer(player)) {
            if (canSeeThePlayer()) {
                shoot();
            } else {
@@ -64,7 +62,7 @@ public class BasicOpponentIAImpl implements Behaviour {
                turn();
            }
        } 
-       move();
+       move(player);
    }
 
     /**
@@ -82,16 +80,17 @@ public class BasicOpponentIAImpl implements Behaviour {
     /**
      * {@inheritDoc} 
      */
+
     @Override
-    public void move() {
+    public void move(final PlayerShip player) {
         if (enemy.getSpeed().equals(new Vector2DImpl())) {
             this.enemy.accelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
-        } else if (Math.abs(this.enemy.getPosition().distance(this.player.getPosition()) - TRIGGER_DISTANCE) > TRIGGER_DISTANCE_TOLERANCE) {
-            if (!isNearThePlayer() && canSeeThePlayer()) {
+        } else if (Math.abs(this.enemy.getPosition().distance(player.getPosition()) - TRIGGER_DISTANCE) > TRIGGER_DISTANCE_TOLERANCE) {
+            if (!isNearThePlayer(player) && canSeeThePlayer()) {
                 this.enemy.accelerate(this.target.multiplyByScalar(this.enemy.getMaxAcceleration() / this.target.module()));
-            } else if (isNearThePlayer() && canSeeThePlayer()) {
+            } else if (isNearThePlayer(player) && canSeeThePlayer()) {
                 this.enemy.decelerate(this.target.multiplyByScalar(this.enemy.getMaxAcceleration() / this.target.module()));
-            } else if (isNearThePlayer() && !canSeeThePlayer()) {
+            } else if (isNearThePlayer(player) && !canSeeThePlayer()) {
                 this.enemy.decelerate(new Vector2DImpl(this.enemy.getMaxAcceleration(), this.enemy.getRotation()));
             }
         }
@@ -131,12 +130,23 @@ public class BasicOpponentIAImpl implements Behaviour {
         return fired;
     }
 
+    /**
+     * Check if the enemy can see the player, based on a field of view tolerance.
+     * @return true if the angle of the vector between the enemy and the player minus
+     * the angle of the enemy rotation is lesser than the field of view angle.
+     */
     private boolean canSeeThePlayer() {
         return (Math.abs(this.target.angleOfThisVector() - this.enemy.getRotation())) % (Math.PI * 2) <= FIELD_OF_VIEW;
     }
 
-    private boolean isNearThePlayer() {
-        return this.enemy.getPosition().distance(this.player.getPosition()) <= (TRIGGER_DISTANCE + TRIGGER_DISTANCE_TOLERANCE);
+    /**
+     * Check if the enemy is near the player in the stage, based on a trigger distance.
+     * @param player the current player in the stage
+     * @return true if the distance between the enemy and the player position
+     * is lesser than the trigger distance
+     */
+    private boolean isNearThePlayer(final PlayerShip player) {
+        return this.enemy.getPosition().distance(player.getPosition()) <= (TRIGGER_DISTANCE + TRIGGER_DISTANCE_TOLERANCE);
     }
 
 }
