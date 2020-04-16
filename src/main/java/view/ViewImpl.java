@@ -117,10 +117,10 @@ public class ViewImpl implements View {
      */
     public void exitArenaWindow() {
         try {
-			((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+            ((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         Binder.getController().endGame();
     }
 

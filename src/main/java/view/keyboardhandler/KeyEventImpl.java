@@ -57,7 +57,7 @@ public class KeyEventImpl implements KeyEvent {
                 e.printStackTrace();
             }
             if (Binder.getController().isGameRunning()) {
-            	Binder.getController().endGame();
+                Binder.getController().endGame();
             }
             break;
         case END:

@@ -19,7 +19,7 @@ import model.ship.PlayerShip.PlayerScore;
  */
 public final class LeaderboardHandlerImpl implements LeaderboardHandler {
 
-	/** This defines the maximum number of players' score that should be saved in the leaderboard file. */
+    /** This defines the maximum number of players' score that should be saved in the leaderboard file. */
     private static final int SIZE = 10;
     /** This defines the folder in which the file will be created. */
     private static final String FOLDER_LOCATION = System.getProperty("user.home").concat(System.getProperty("file.separator").concat(".overgit"));
@@ -50,19 +50,19 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
     }
 
     private void checkFile() {
-    	if (!FILE.getParentFile().exists()){
-    		FILE.getParentFile().mkdirs();
-    	}
-		if (!FILE.exists()) {
-			try {
-				FILE.createNewFile();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
+        if (!FILE.getParentFile().exists()) {
+            FILE.getParentFile().mkdirs();
+        }
+        if (!FILE.exists()) {
+            try {
+                FILE.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
-	/**
+    /**
      * Sort the elements of the leaderboard by score in descending order, eventually removing excess element.
      * @param leaderboard
      */

@@ -87,7 +87,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
         this.keys.put(new Pair<>(thirdSelectionItem, EntityID.CUTTER), false);
         this.playerNamePanel.setFocusTraversable(false);
     }
-    
+
     /**
      * Resizes and reposition all elements after the related FXML
      * file is loaded to adapt them to the resolution of the game.
@@ -143,10 +143,10 @@ public final class SpaceshipSelectionUIController implements Initializable {
                 Binder.getController().startStageGame(this.playerNamePanel.getText(), selected.get());
                 Sound.changeMusic("arenaMusic1");
             } else {
-            	signalError(ERROR_NOT_SELECTED_SPACESHIP);
+                signalError(ERROR_NOT_SELECTED_SPACESHIP);
             }
         } else {
-        	signalError(ERROR_REGEX);
+            signalError(ERROR_REGEX);
         }
     }
 
@@ -175,9 +175,9 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * @param error
      */
     private void signalError(final String error) {
-    	this.playerNamePanel.clear();
-    	this.panel.requestFocus();
-    	this.playerNamePanel.setPromptText(error);
+        this.playerNamePanel.clear();
+        this.panel.requestFocus();
+        this.playerNamePanel.setPromptText(error);
     }
 
 }

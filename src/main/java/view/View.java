@@ -1,7 +1,5 @@
 package view;
 
-import java.io.IOException;
-
 import controller.ControllerEvent;
 import controller.stagehandler.playerhandler.PlayerHandler;
 import model.Stage;
@@ -13,7 +11,7 @@ import view.keyboardhandler.KeyEvent;
  */
 public interface View {
 
-	/**
+    /**
      * Returns the ArenaUIController.
      * @return controller
      */
