@@ -1,5 +1,6 @@
 package controller.leaderboardhandler;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -18,10 +19,14 @@ import model.ship.PlayerShip.PlayerScore;
  */
 public final class LeaderboardHandlerImpl implements LeaderboardHandler {
 
-	/** This defines the maximum number of players' score that should be saved in the leaderboard. */
+	/** This defines the maximum number of players' score that should be saved in the leaderboard file. */
     private static final int SIZE = 10;
-    /** This defines the path where the file contains the leaderboard is create. */
-    private static final String FILE_NAME = "src/main/data/leaderboard.ser";
+    /** This defines the folder in which the file will be created. */
+    private static final String FOLDER_LOCATION = System.getProperty("user.home").concat(System.getProperty("file.separator").concat(".overgit"));
+    /** This defines the file name. */
+    private static final String FILE_NAME = System.getProperty("file.separator").concat("leaderboard.ser");
+    /** This defines the file created to save the leaderboard scores. */
+    private static final File FILE = new File(FOLDER_LOCATION.concat(FILE_NAME));
 
     /**
      * {@inheritDoc}
@@ -32,7 +37,8 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         if (oneOfBest(leaderboard, score)) {
             leaderboard.add(score);
             sort(leaderboard);
-            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
+            checkFile();
+            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
                 writer.writeInt(leaderboard.size());
                  for (final PlayerScore leaderboardScore : leaderboard) {
                      writer.writeObject(leaderboardScore);
@@ -43,7 +49,20 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         }
     }
 
-    /**
+    private void checkFile() {
+    	if (!FILE.getParentFile().exists()){
+    		FILE.getParentFile().mkdirs();
+    	}
+		if (!FILE.exists()) {
+			try {
+				FILE.createNewFile();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	/**
      * Sort the elements of the leaderboard by score in descending order, eventually removing excess element.
      * @param leaderboard
      */
@@ -77,7 +96,8 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
     @Override
     public List<PlayerScore> getLeaderboard() {
         final List<PlayerScore> leaderboard = new ArrayList<>();
-        try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE_NAME))) {
+        checkFile();
+        try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE))) {
             final Integer saved = reader.readInt();
             for (int i = 0; i < saved; i++) {
                 final PlayerScore score = (PlayerScore) reader.readObject();
