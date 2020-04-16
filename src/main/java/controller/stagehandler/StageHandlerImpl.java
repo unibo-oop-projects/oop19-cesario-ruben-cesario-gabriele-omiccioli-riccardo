@@ -58,7 +58,7 @@ public class StageHandlerImpl {
         this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
         this.opponentHandler = new OpponentHandlerImpl(this.stage);
-        this.collisionHandler = new CollisionHandlerImpl(this.stage);
+        this.collisionHandler = new CollisionHandlerImpl();
         this.currentLevel = 0;
         this.loadNewLevel();
         Binder.getView().setPlayerHandler(this.playerHandler);
@@ -76,7 +76,7 @@ public class StageHandlerImpl {
     public void nextTurn() {
         this.startTurn();
         this.moveEntities();
-        this.collisionHandler.checkCollisions();
+        this.collisionHandler.checkCollisions(this.stage);
         this.analyzeStageChanges();
         this.terminateTurn();
         Time.elapse();

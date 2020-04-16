@@ -1,5 +1,6 @@
 package controller.stagehandler.collisionhandler;
 
+import model.Stage;
 import model.entity.CollidableEntity;
 
 /**
@@ -16,8 +17,9 @@ public interface CollisionHandler {
     boolean areColliding(CollidableEntity e1, CollidableEntity e2);
 
     /**
-     * Check all the collisions that may have occurred within the stage.
+     * Check all the collisions that may have occurred within the specified stage.
+     * @param stage : the specified stage.
      */
-    void checkCollisions();
+    void checkCollisions(Stage stage);
 
 }

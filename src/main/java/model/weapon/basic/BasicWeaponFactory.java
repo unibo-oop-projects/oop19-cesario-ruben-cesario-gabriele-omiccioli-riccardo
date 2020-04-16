@@ -30,13 +30,12 @@ public class BasicWeaponFactory {
     /**
      * Initialises the tables that map each BasicWeaponVariant to their respective BasicWeapon.
      */
-    //TODO: @SuppressWarnings("checkstyle:magicnumber"), maybe modifying .checkstyle
     private static void initializeData() {
         BASICWEAPON_TABLE.putAll(Map.ofEntries(
 
                 Map.entry(BasicWeaponVariant.DEFAULT_WEAPON, new BasicWeapon()),
                 /*BasicWeapon(StandardProjectileTemplate(speed, radius, damage), rateOfFire)*/
-                /*-------|Variante                                                                              |Spd. |R.  |Dmg. |RPM */
+                /*-------|WeaponVariant                                                                         |Spd. |R.  |Dmg. |RPM */
                 Map.entry(BasicWeaponVariant.ENEMY_HEAVY_CANNON,  new BasicWeapon(new StandardProjectileTemplate(0.8,  0.4, 100), 105)),
                 Map.entry(BasicWeaponVariant.ENEMY_CANNON,        new BasicWeapon(new StandardProjectileTemplate(0.9,  0.4, 60),  80)),
                 Map.entry(BasicWeaponVariant.ENEMY_LIGHT_CANNON,  new BasicWeapon(new StandardProjectileTemplate(1,    0.4, 20),  40)),

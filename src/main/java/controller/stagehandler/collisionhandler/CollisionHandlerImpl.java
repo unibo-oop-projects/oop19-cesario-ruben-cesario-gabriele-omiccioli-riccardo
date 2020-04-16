@@ -28,15 +28,13 @@ public class CollisionHandlerImpl implements CollisionHandler {
     private static final Map<EntityID, Collider> COLLIDER_TABLE = new EnumMap<>(EntityID.class);
     private static final double COLLISION_TOLLERANCE = 0.01;
 
-    private final Stage stage;
     private final Set<Collision> detectedCollisions;
 
     static {
         initializeData();
     };
 
-    public CollisionHandlerImpl(final Stage stage) {
-        this.stage = stage;
+    public CollisionHandlerImpl() {
         this.detectedCollisions = new HashSet<>();
     }
 
@@ -52,19 +50,19 @@ public class CollisionHandlerImpl implements CollisionHandler {
      * {@inheritDoc}
      */
     @Override
-    public void checkCollisions() {
-        checkCollision(this.stage.player());
-        for (final EnemyShip enemy : this.stage.enemies()) {
-            checkCollision(enemy);
+    public void checkCollisions(final Stage stage) {
+        checkCollision(stage.player(), stage);
+        for (final EnemyShip enemy : stage.enemies()) {
+            checkCollision(enemy, stage);
         }
-        for (final Projectile projectile : this.stage.projectiles()) {
-            checkCollision(projectile);
+        for (final Projectile projectile : stage.projectiles()) {
+            checkCollision(projectile, stage);
         }
         for (final Collision collision : this.detectedCollisions) {
             final CollidableEntity e1 = collision.collidingEntities.getFirst();
             final CollidableEntity e2 = collision.collidingEntities.getSecond();
-            collide(e1, e2);
-            collide(e2, e1);
+            collide(e1, e2, stage);
+            collide(e2, e1, stage);
             if (e1.getID().belongsTo(EntityIDCategory.SPACESHIPS) && e2.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
                 reposition(e1, e2);
             }
@@ -73,19 +71,20 @@ public class CollisionHandlerImpl implements CollisionHandler {
     }
 
     /**
-     * Check all the collisions that may have occurred within the stage with the specified entity.
+     * Check all the collisions that may have occurred with the specified entity within the specified stage.
      * @param entity : the specified entity.
+     * @param stage : the specified stage.
      */
-    private void checkCollision(final CollidableEntity entity) {
-        if (areColliding(entity, this.stage.player())) {
-            this.detectedCollisions.add(new Collision(entity, this.stage.player()));
+    private void checkCollision(final CollidableEntity entity, final Stage stage) {
+        if (areColliding(entity, stage.player())) {
+            this.detectedCollisions.add(new Collision(entity, stage.player()));
         }
-        for (final EnemyShip enemy : this.stage.enemies()) {
+        for (final EnemyShip enemy : stage.enemies()) {
             if (areColliding(entity, enemy)) {
                 this.detectedCollisions.add(new Collision(entity, enemy));
             }
         }
-        for (final Projectile projectile : this.stage.projectiles()) {
+        for (final Projectile projectile : stage.projectiles()) {
             if (areColliding(entity, projectile)) {
                 this.detectedCollisions.add(new Collision(entity, projectile));
             }
@@ -93,13 +92,15 @@ public class CollisionHandlerImpl implements CollisionHandler {
     }
 
     /**
-     * Makes the first specified entity be affected by the collision with the second specified entity.
+     * Makes the first specified entity be affected by the collision with the second specified entity,
+     * in the specified stage.
      * @param affectedEntity : the first specified entity. This entity will be affected by the collision.
      * @param entity : the second specified entity. This entity won't be affected by the collision.
+     * @param stage : the specified stage.
      */
-    private void collide(final CollidableEntity affectedEntity, final CollidableEntity entity) {
+    private void collide(final CollidableEntity affectedEntity, final CollidableEntity entity, final Stage stage) {
         if (entity.getID().belongsTo(EntityIDCategory.SPACESHIPS)) {
-            if (this.stage.isInPlayerFaction(entity)) {
+            if (stage.isInPlayerFaction(entity)) {
                 COLLIDER_TABLE.get(affectedEntity.getID()).collideWithPlayer(affectedEntity, (PlayerShip) entity);
             } else {
                 COLLIDER_TABLE.get(affectedEntity.getID()).collideWithEnemy(affectedEntity, (EnemyShip) entity);
