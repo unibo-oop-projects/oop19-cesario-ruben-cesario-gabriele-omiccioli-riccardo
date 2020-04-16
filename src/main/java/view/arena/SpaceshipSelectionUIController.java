@@ -156,7 +156,6 @@ public final class SpaceshipSelectionUIController implements Initializable {
      * @return if the user has typed a valid name
      */
     private boolean checkPlayerName(final String name) {
-    	System.out.println(USERNAME_REGEX.asMatchPredicate().test(name));
         return USERNAME_REGEX.asMatchPredicate().test(name);
 
     }

@@ -15,6 +15,7 @@ import controller.stagehandler.playerhandler.PlayerHandlerImpl;
 import javafx.application.Platform;
 import model.Stage;
 import model.StageImpl;
+import model.UnmodifiableStage;
 import model.entity.CollidableEntity;
 import model.entity.EntityID;
 import model.entity.MovingEntity;
@@ -61,7 +62,7 @@ public class StageHandlerImpl {
         this.currentLevel = 0;
         this.loadNewLevel();
         Binder.getView().setPlayerHandler(this.playerHandler);
-        Binder.getView().setStage(this.stage);
+        Binder.getView().setStage(new UnmodifiableStage(this.stage));
         Platform.runLater(() -> Binder.getView().refreshArena());
     }
 
