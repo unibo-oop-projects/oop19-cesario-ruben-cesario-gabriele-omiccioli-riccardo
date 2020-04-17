@@ -40,6 +40,7 @@ public class StageHandlerImpl {
     /** The center of the playable stage within the StageHandler. */
     public static final Point2DImpl STAGE_CENTER = new Point2DImpl(STAGE_WIDTH / 2, STAGE_HEIGHT / 2);
 
+    private static final int COMPLETED_STAGE_SCOREFACTOR = 50;
     private static final int MIN_ENEMYQUANTITY = 1;
     private static final int MAX_ENEMYQUANTITY = MIN_ENEMYQUANTITY + 5;
     private static final double MIN_SPAWNING_DISTANCE = Math.min(STAGE_WIDTH, STAGE_HEIGHT) / 4;
@@ -168,8 +169,9 @@ public class StageHandlerImpl {
         this.despawnedEnemyList.clear();
         this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
-            this.loadNewLevel();
+            this.playerHandler.addScore(this.currentLevel * COMPLETED_STAGE_SCOREFACTOR);
             this.playerHandler.beatLevel();
+            this.loadNewLevel();
             Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.NEXT_LEVEL));
         }
         Platform.runLater(() -> Binder.getView().refreshArena());

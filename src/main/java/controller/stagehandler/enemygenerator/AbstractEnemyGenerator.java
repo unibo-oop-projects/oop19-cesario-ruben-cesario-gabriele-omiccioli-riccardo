@@ -46,7 +46,7 @@ public abstract class AbstractEnemyGenerator implements Iterator<EntityID> {
      */
     private static void initializeData() {
         AbstractEnemyGenerator.SPAWNABLE_ENEMIES.addAll(Set.of(
-            EntityID.FIGHTER, EntityID.JUGGERNAUT
+            EntityID.FIGHTER, EntityID.JUGGERNAUT, EntityID.CUTTER
         ));
     }
 
