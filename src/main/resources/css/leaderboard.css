@@ -1,15 +1,16 @@
-.label {
+.table-view .cell {
 	-fx-font-family:"Arial";
+	-fx-font-weight: bold;
+	-fx-font-size: 40px;
+	-fx-cell-size: 35;
+	-fx-alignment: center;
+	-fx-text-fill: lightgray;
 }
 
-.table-view .cell{
-  -fx-cell-size: 35;
-  -fx-alignment: center;
-  -fx-text-fill: lightgray;
-   
-}
-
-.table-view{
+.table-view {
+	-fx-font-family:"Arial";
+	-fx-font-weight: bold;
+	-fx-font-size: 40px;
 	-fx-base: transparent;
     -fx-background-color: transparent;
 }

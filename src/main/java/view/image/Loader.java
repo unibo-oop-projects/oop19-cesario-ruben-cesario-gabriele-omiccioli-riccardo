@@ -122,7 +122,7 @@ public final class Loader {
                 Map.entry(ImageID.SPACESHIP_1_BUTTON, Loader.loadImage("images/buttons/playerSpaceship1Button.png")),
                 Map.entry(ImageID.SPACESHIP_2_BUTTON, Loader.loadImage("images/buttons/playerSpaceship2Button.png")),
                 Map.entry(ImageID.SPACESHIP_3_BUTTON, Loader.loadImage("images/buttons/playerSpaceship3Button.png")),
-                
+
                 Map.entry(ImageID.MOUSE_POINTER, Loader.loadImage("images/mousePointer.png")),
                 Map.entry(ImageID.MOUSE_OVER, Loader.loadImage("images/mouseOver.png")),
 
@@ -144,6 +144,7 @@ public final class Loader {
 
                 Map.entry(ImageID.SPACESHIP_ENEMY_FIGHTER, Loader.loadImage("images/spaceships/enemy_spaceship_1.png")),
                 Map.entry(ImageID.SPACESHIP_ENEMY_JUGGERNAUT, Loader.loadImage("images/spaceships/enemy_spaceship_2.png")),
+                Map.entry(ImageID.SPACESHIP_ENEMY_CUTTER, Loader.loadImage("images/spaceships/enemy_spaceship_3.png")),
                 Map.entry(ImageID.SPACESHIP_PLAYER_FIGHTER, Loader.loadImage("images/spaceships/player_spaceship_1.png")),
                 Map.entry(ImageID.SPACESHIP_PLAYER_JUGGERNAUT, Loader.loadImage("images/spaceships/player_spaceship_2.png")),
                 Map.entry(ImageID.SPACESHIP_PLAYER_CUTTER, Loader.loadImage("images/spaceships/player_spaceship_3.png")),
@@ -201,7 +202,7 @@ public final class Loader {
         SPACESHIP_2_BUTTON,
         /** ID relative to the image of the spaceship 3 selection button. */
         SPACESHIP_3_BUTTON,
-        
+
         /** ID relative to the image of the default mouse pointer. */
         MOUSE_POINTER,
         /** ID relative to the image of the over mouse pointer. */
@@ -247,7 +248,7 @@ public final class Loader {
         /** ID relative to the image of an enemy juggernaut spaceship. */
         SPACESHIP_ENEMY_JUGGERNAUT,
         /** ID relative to the image of an enemy cutter spaceship. */
-        //TODO: SPACESHIP_ENEMY_CUTTER,
+        SPACESHIP_ENEMY_CUTTER,
         /** ID relative to the image of a player fighter spaceship. */
         SPACESHIP_PLAYER_FIGHTER,
         /** ID relative to the image of player juggernaut spaceship. */

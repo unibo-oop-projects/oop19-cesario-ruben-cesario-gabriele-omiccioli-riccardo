@@ -202,17 +202,17 @@ public final class ArenaUIController {
         graphics.clear();
         nodes.clear();
 
-        stageRef.enemies().forEach((enemy) -> {
+        Set.copyOf(stageRef.enemies()).forEach((enemy) -> {
             if (Binder.getView().isEasterEggs()) {
                 refreshImageView(enemy, ImageID.SPACESHIP_EASTER_EGG);
             } else {
                 refreshImageView(enemy, ENEMY_IMAGES.get(enemy.getID()));
             }
-            entityCenteredImageView(enemy, ImageID.OBJECT_ENEMY_THRUSTER, THRUSTERS_OFFSET, 180, enemy.getSpeed().module());
+            entityCenteredImageView(enemy, ImageID.OBJECT_ENEMY_THRUSTER, THRUSTERS_OFFSET, 180, enemy.getSpeed().module() / ((BasicEnemyShip) enemy).getMaxSpeed());
             entityCenteredProgressBar(enemy, ENEMY_LIFE_OFFSET, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
-        stageRef.projectiles().forEach((projectile) -> {
+        Set.copyOf(stageRef.projectiles()).forEach((projectile) -> {
             refreshImageView(projectile, ImageID.PROJECTILE_ENEMY_1);
         });
 
@@ -228,8 +228,7 @@ public final class ArenaUIController {
         level.setText("LEVEL  " + (stageRef.player().getPlayerScore().getLevelBeaten() + 1));
 
         speed.setProgress(stageRef.player().getSpeed().module()
-                / (Math.min(((BasicPlayerShip) stageRef.player()).getMaxAcceleration() / ((BasicPlayerShip) stageRef.player()).getDrag(), ((BasicPlayerShip) stageRef.player()).getMaxSpeed())
-                        - (((BasicPlayerShip) stageRef.player()).getDrag())));
+                / (((BasicPlayerShip) stageRef.player()).getMaxSpeed() - (((BasicPlayerShip) stageRef.player()).getDrag())));
         health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
 
         pauseMenuToFront();
@@ -335,6 +334,7 @@ public final class ArenaUIController {
                         ImageID.SPACESHIP_PLAYER_CUTTER,
                         ImageID.SPACESHIP_ENEMY_FIGHTER,
                         ImageID.SPACESHIP_ENEMY_JUGGERNAUT,
+                        ImageID.SPACESHIP_ENEMY_CUTTER,
                         ImageID.SPACESHIP_EASTER_EGG,
                         ImageID.PROJECTILE_PLAYER_1,
                         ImageID.PROJECTILE_ENEMY_1,
@@ -354,7 +354,8 @@ public final class ArenaUIController {
         ENEMY_IMAGES.putAll(Map.ofEntries(
                 Map.entry(EntityID.SPACESHIP_BASIC, ImageID.SPACESHIP_ENEMY_FIGHTER),
                 Map.entry(EntityID.FIGHTER, ImageID.SPACESHIP_ENEMY_FIGHTER),
-                Map.entry(EntityID.JUGGERNAUT, ImageID.SPACESHIP_ENEMY_JUGGERNAUT)
+                Map.entry(EntityID.JUGGERNAUT, ImageID.SPACESHIP_ENEMY_JUGGERNAUT),
+                Map.entry(EntityID.CUTTER, ImageID.SPACESHIP_ENEMY_CUTTER)
         ));
     }
 
