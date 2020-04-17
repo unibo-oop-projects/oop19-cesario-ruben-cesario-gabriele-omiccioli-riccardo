@@ -8,6 +8,8 @@ import controller.Binder;
 import controller.ControllerEvent;
 import controller.stagehandler.collisionhandler.CollisionHandler;
 import controller.stagehandler.collisionhandler.CollisionHandlerImpl;
+import controller.stagehandler.enemygenerator.AbstractEnemyGenerator;
+import controller.stagehandler.enemygenerator.RandomEnemyGenerator;
 import controller.stagehandler.opponentbehaviour.OpponentHandler;
 import controller.stagehandler.opponentbehaviour.OpponentHandlerImpl;
 import controller.stagehandler.playerhandler.PlayerHandler;
@@ -49,6 +51,7 @@ public class StageHandlerImpl {
     private final CollisionHandler collisionHandler;
 
     private final Stage stage = new StageImpl();
+    private final AbstractEnemyGenerator enemyGenerator = new RandomEnemyGenerator();
     private final Set<EnemyShip> despawnedEnemyList = new HashSet<>();
     private final Set<Projectile> despawnedProjectileList = new HashSet<>();
 
@@ -57,7 +60,7 @@ public class StageHandlerImpl {
     public StageHandlerImpl(final String playerName, final EntityID modelID) {
         this.stage.spawnPlayer(FACTORY.buildPlayerShip(modelID, STAGE_CENTER, playerName));
         this.playerHandler = new PlayerHandlerImpl(this.stage.player());
-        this.opponentHandler = new OpponentHandlerImpl(this.stage);
+        this.opponentHandler = new OpponentHandlerImpl();
         this.collisionHandler = new CollisionHandlerImpl();
         this.currentLevel = 0;
         this.loadNewLevel();
@@ -180,12 +183,12 @@ public class StageHandlerImpl {
     private void loadNewLevel() {
         final Random randomGenerator = new Random();
         Point2D enemyPosition;
-        for (int i = 0; i < this.evaluateEnemyQuantity(); i++) {
+        for (int i = 0; this.enemyGenerator.hasNext() && i < this.evaluateEnemyQuantity(); i++) {
             do {
                 enemyPosition = new Point2DImpl(randomGenerator.nextDouble() * STAGE_WIDTH,
                                                 randomGenerator.nextDouble() * STAGE_HEIGHT);
             } while (enemyPosition.distance(this.stage.player().getPosition()) < MIN_SPAWNING_DISTANCE);
-            this.stage.spawnEnemy(FACTORY.buildEnemyShip(EntityID.FIGHTER, enemyPosition));
+            this.stage.spawnEnemy(FACTORY.buildEnemyShip(this.enemyGenerator.next(), enemyPosition));
         }
         this.opponentHandler.reset(this.stage.enemies());
         this.currentLevel++;

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import model.Stage;
 import model.entity.EntityID.EntityIDCategory;
 import model.ship.EnemyShip;
 import model.ship.PlayerShip;
@@ -20,7 +19,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
 
     private final List<Behaviour> aiList;
 
-    public OpponentHandlerImpl(final Stage stage) {
+    public OpponentHandlerImpl() {
         this.aiList = new ArrayList<>();
     }
 
