@@ -6,6 +6,9 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 
+/**
+ * Sound class is used to store sounds in cache and to provide methods to play sounds and control the audio volume.
+ */
 public final class Sound {
 
     // Initial volume value of 0.1 = 10% max volume
@@ -55,6 +58,7 @@ public final class Sound {
     }
 
     /**
+     * Plays a sound from the MediaPlayer associated to the key with the current volume and then resets the MediaPlayer to the start position.
      * @param key
      */
     public static void play(final String key) {
@@ -64,11 +68,13 @@ public final class Sound {
     }
 
     /**
+     * Loads the music associated to the key and starts playing it at the current volume or at volume 0 if the music is disabled.
      * @param key
      */
     public static void playMusic(final String key) {
         musicPlayer = SOUND_CACHE.get(key);
         musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        musicPlayer.setOnEndOfMedia(() -> nextMusic());
         if (music) {
             musicPlayer.setVolume(volume);
         } else {
@@ -78,6 +84,7 @@ public final class Sound {
     }
 
     /**
+     * Starts or changes the current music playing with the music associated to the key.
      * @param key
      */
     public static void changeMusic(final String key) {
@@ -93,6 +100,17 @@ public final class Sound {
         }
     }
 
+    /**
+     * Changes the arena music to the next track.
+     */
+    public static void nextMusic() {
+    	if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic1").getMedia()) {
+    		changeMusic("arenaMusic2");
+    	}  else if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic2").getMedia()) {
+    		changeMusic("arenaMusic1");
+    	}
+    }
+    
     /**
      * Sets the volume of the media player (0 min, 1 max).
      * @param value
@@ -133,7 +151,7 @@ public final class Sound {
     }
 
     /**
-     * Refresh the volume of the players.
+     * Refresh the volume of the music player.
      */
     private static void refreshMusicVolume() {
         if (musicPlayer != null && music) {
