@@ -45,19 +45,11 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     @Override
     public void save(final PlayerScore score) {
-        System.out.println("SAVE");
         final List<PlayerScore> leaderboard = getLeaderboard();
         if (oneOfBest(leaderboard, score)) {
             leaderboard.add(score);
             sort(leaderboard);
-            try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
-                writer.writeInt(leaderboard.size());
-                 for (final PlayerScore leaderboardScore : leaderboard) {
-                     writer.writeObject(leaderboardScore);
-                 }
-            } catch (IOException i) {
-                  i.printStackTrace();
-            }
+            writeIntoFile(leaderboard);
         }
     }
 
@@ -66,7 +58,6 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     @Override
     public List<PlayerScore> getLeaderboard() {
-        System.out.println("GET");
         final List<PlayerScore> leaderboard = new ArrayList<>();
         try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE))) {
             final Integer saved = reader.readInt();
@@ -108,6 +99,21 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
     }
 
     /**
+     * Write the score of the leaderboard into the file.
+     * @param leaderboard
+     */
+    private static void writeIntoFile(final List<PlayerScore> leaderboard) {
+        try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
+            writer.writeInt(leaderboard.size());
+             for (final PlayerScore leaderboardScore : leaderboard) {
+                 writer.writeObject(leaderboardScore);
+             }
+        } catch (IOException i) {
+              i.printStackTrace();
+        }
+    }
+
+    /**
      * Sort the elements of the leaderboard by score in descending order, eventually removing excess element.
      * @param leaderboard
      */
@@ -141,23 +147,16 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     private static void createCustomScore() {
         final List<PlayerScore> leaderboard = new ArrayList<>();
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("10"), 7600, 13));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("9"), 6400, 12));
-        leaderboard.add(new PlayerScore("Riccardo", 5300, 11));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("7"), 4300, 10));
-        leaderboard.add(new PlayerScore("Gabriele", 3400, 9));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("5"), 2600, 8));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("4"), 1900, 6));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("3"), 1300, 5));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("2"), 800, 4));
-        leaderboard.add(new PlayerScore("Ruben", 300, 3));
-        try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
-            writer.writeInt(leaderboard.size());
-             for (final PlayerScore leaderboardScore : leaderboard) {
-                 writer.writeObject(leaderboardScore);
-             }
-        } catch (IOException i) {
-              i.printStackTrace();
-        }
+        leaderboard.add(new PlayerScore("TryToBeatMe", 8000, 13));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("9"), 7000, 12));
+        leaderboard.add(new PlayerScore("Riccardo", 5850, 11));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("7"), 4800, 10));
+        leaderboard.add(new PlayerScore("Gabriele", 3850, 9));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("5"), 3000, 8));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("4"), 2200, 6));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("3"), 1550, 5));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("2"), 1000, 4));
+        leaderboard.add(new PlayerScore("Ruben", 450, 3));
+        writeIntoFile(leaderboard);
     }
 }
