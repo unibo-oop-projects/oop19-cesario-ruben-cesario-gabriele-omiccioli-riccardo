@@ -21,9 +21,10 @@ public interface PlayerShip extends SpaceShip {
      */
     class PlayerScore implements Serializable {
 
-        private static final long serialVersionUID = 4160579278796847063L;
+        /** Defines the name of a default score in the leaderboard. */
+        public static final String DEFAULT_NAME = "OverGit_Bot";
 
-        private static final String DEFAULT_NAME = "OverGit_Bot";
+        private static final long serialVersionUID = 4160579278796847063L;
 
         private String playerName;
         private int totalScore;

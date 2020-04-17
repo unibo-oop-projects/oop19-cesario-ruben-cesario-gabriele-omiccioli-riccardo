@@ -3,9 +3,7 @@ package view.menu;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -31,10 +29,10 @@ public class LeaderboardUIController implements Initializable {
 
     // X and Y positions of the tableView in percentage relative to the stage.
     private static final double LEADERBOARD_TABLE_X = 50;
-    private static final double LEADERBOARD_TABLE_Y = 38;
-    private static final double LEADERBOARD_TABLE_TEXT_SIZE = 80;
-    private static final double LEADERBOARD_TABLE_CELL_SIZE = 200;
-    private static final double LEADERBOARD_TABLE_OFFSET = 180;
+    private static final double LEADERBOARD_TABLE_Y = 60;
+    private static final double LEADERBOARD_TABLE_TEXT_SIZE = 40;
+    private static final double LEADERBOARD_TABLE_CELL_SIZE = 100;
+    private static final double LEADERBOARD_TABLE_OFFSET = 100;
     // X and Y positions of the background image in percentage relative to the stage.
     private static final double BACKGROUND_X = 50;
     private static final double BACKGROUND_Y = 50;
@@ -94,16 +92,18 @@ public class LeaderboardUIController implements Initializable {
      */
     public final void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
+        this.leaderboard.setPrefWidth(this.leaderboard.getPrefWidth() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
+        this.leaderboard.setPrefHeight(this.leaderboard.getPrefHeight() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
-        this.leaderboard.prefHeightProperty().bind(Bindings.size(this.leaderboard.getItems()).multiply(this.leaderboard.getFixedCellSize()).add(LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor()));
         final StringBuilder textSizeProperty = new StringBuilder();
         textSizeProperty.append("-fx-font-size: ").append(LEADERBOARD_TABLE_TEXT_SIZE * ScreenUtilities.getCurrentScaleFactor()).append(';');
         this.leaderboard.getColumns().forEach(column -> {
             column.setReorderable(false);
             column.setStyle(textSizeProperty.toString());
+            column.setPrefWidth(column.getPrefWidth() * ScreenUtilities.getCurrentScaleFactor());
         });
         this.leaderboard.setPlaceholder(new HBox());
-        ViewComponentUtilities.resizeAndReposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y + (this.leaderboard.getItems().size() / ScreenUtilities.getCurrentScaleFactor()));
+        ViewComponentUtilities.reposition(this.leaderboard, LEADERBOARD_TABLE_X, LEADERBOARD_TABLE_Y);
         ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
         ViewComponentUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
     }

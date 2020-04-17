@@ -10,7 +10,7 @@
 
 <Pane fx:id="panel" prefHeight="2160.0" prefWidth="3840.0" stylesheets="@../css/menu.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.arena.SpaceshipSelectionUIController">
    <children>
-      <Rectangle id="background" fx:id="background" height="2160.0" pickOnBounds="true" smooth="false" stroke="LIME" strokeType="INSIDE" width="3840.0" />
+      <Rectangle id="background" fx:id="background" height="2160.0" pickOnBounds="true" smooth="false" width="3840.0" />
       <ImageView fx:id="backgroundImage" fitHeight="1300.0" fitWidth="2000.0" layoutX="925.0" layoutY="430.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/selectionBackground.png" />
@@ -36,7 +36,7 @@
             <Image url="@../images/buttons/playerSpaceship3Button.png" />
          </image>
       </ImageView>
-      <TextField fx:id="playerNamePanel" blendMode="LIGHTEN" layoutX="1325.0" layoutY="531.0" opacity="0.89" prefHeight="105.0" prefWidth="1200.0" promptText="Insert your name here" style="-fx-background-color: #000000; -fx-border-radius: 30 30 30 30; -fx-background-radius: 30 30 30 30; -fx-text-fill: white" styleClass="radio-button-active">
+      <TextField fx:id="playerNamePanel" blendMode="LIGHTEN" layoutX="1325.0" layoutY="531.0" opacity="0.89" prefHeight="105.0" prefWidth="1200.0" promptText="Insert your name here" styleClass="text-field-name">
          <font>
             <Font name="System Bold" size="45.0" />
          </font>

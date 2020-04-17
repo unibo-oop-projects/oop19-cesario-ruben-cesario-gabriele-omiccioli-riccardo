@@ -29,23 +29,35 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
     private static final File FILE = new File(FOLDER_LOCATION.concat(FILE_NAME));
 
     /**
+     * Create the directory and the file containing the leaderboard
+     * score if they don't exist. In the file will be written default
+     * score.
+     */
+    static {
+        if (!checkFile()) {
+            createFile();
+            createCustomScore();
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
     public void save(final PlayerScore score) {
+        System.out.println("SAVE");
         final List<PlayerScore> leaderboard = getLeaderboard();
         if (oneOfBest(leaderboard, score)) {
             leaderboard.add(score);
             sort(leaderboard);
-            checkFile();
             try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
                 writer.writeInt(leaderboard.size());
                  for (final PlayerScore leaderboardScore : leaderboard) {
                      writer.writeObject(leaderboardScore);
                  }
-              } catch (IOException i) {
+            } catch (IOException i) {
                   i.printStackTrace();
-              }
+            }
         }
     }
 
@@ -54,8 +66,8 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     @Override
     public List<PlayerScore> getLeaderboard() {
+        System.out.println("GET");
         final List<PlayerScore> leaderboard = new ArrayList<>();
-        checkFile();
         try (ObjectInputStream reader = new ObjectInputStream(new FileInputStream(FILE))) {
             final Integer saved = reader.readInt();
             for (int i = 0; i < saved; i++) {
@@ -72,9 +84,17 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
 
     /**
      * Check the folder and the file where the leaderboard scores will
-     * be saved. If they don't exist, they'll be created.
+     * be saved.
+     * @return true if the file and the directory already exist
      */
-    private void checkFile() {
+    private static boolean checkFile() {
+        return FILE.getParentFile().exists() && FILE.exists();
+    }
+
+    /**
+     * Create the folder or the file id they don't exist.
+     */
+    private static void createFile() {
         if (!FILE.getParentFile().exists()) {
             FILE.getParentFile().mkdirs();
         }
@@ -113,5 +133,31 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
         return leaderboard.stream()
                           .filter(leaderboardScore -> leaderboardScore.getTotalScore() >= score.getTotalScore())
                           .count() < SIZE;
+    }
+
+    /**
+     * Create the default score when the leaderboard file is created.
+     * @param leaderboard
+     */
+    private static void createCustomScore() {
+        final List<PlayerScore> leaderboard = new ArrayList<>();
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("10"), 7600, 13));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("9"), 6400, 12));
+        leaderboard.add(new PlayerScore("Riccardo", 5300, 11));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("7"), 4300, 10));
+        leaderboard.add(new PlayerScore("Gabriele", 3400, 9));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("5"), 2600, 8));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("4"), 1900, 6));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("3"), 1300, 5));
+        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("2"), 800, 4));
+        leaderboard.add(new PlayerScore("Ruben", 300, 3));
+        try (ObjectOutputStream writer = new ObjectOutputStream(new FileOutputStream(FILE))) {
+            writer.writeInt(leaderboard.size());
+             for (final PlayerScore leaderboardScore : leaderboard) {
+                 writer.writeObject(leaderboardScore);
+             }
+        } catch (IOException i) {
+              i.printStackTrace();
+        }
     }
 }
