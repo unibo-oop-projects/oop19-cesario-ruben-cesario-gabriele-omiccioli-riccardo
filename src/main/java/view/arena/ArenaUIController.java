@@ -25,6 +25,7 @@ import model.ship.basic.BasicEnemyShip;
 import model.ship.basic.BasicPlayerShip;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
+import view.AdaptableResolution;
 import view.Sound;
 import view.display.ScreenUtilities;
 import view.image.ViewComponentUtilities;
@@ -34,7 +35,7 @@ import view.menu.MainMenuUIController;
 /**
  * The Controller related to the arena.fxml GUI.
  */
-public final class ArenaUIController {
+public final class ArenaUIController implements AdaptableResolution {
 
     // X and Y positions of the score label in percentage relative to the stage.
     private static final double SCORE_X = 50;
@@ -170,7 +171,7 @@ public final class ArenaUIController {
     }
 
     /**
-     * This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game.
+     * {@inheritDoc}
      */
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);

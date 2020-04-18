@@ -19,6 +19,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
 import model.entity.EntityID;
+import view.AdaptableResolution;
 import view.Sound;
 import view.image.Loader;
 import view.image.ViewComponentUtilities;
@@ -28,7 +29,7 @@ import view.menu.MainMenuUIController;
  * Handles the UI of a menu in which the user can digits his name and
  * selects the spaceship to use in the game.
  */
-public final class SpaceshipSelectionUIController implements Initializable {
+public class SpaceshipSelectionUIController implements Initializable, AdaptableResolution {
 
     // X and Y positions of selection items in percentage relative to the stage.
     private static final double BACKGROUND_X = 50;
@@ -89,8 +90,7 @@ public final class SpaceshipSelectionUIController implements Initializable {
     }
 
     /**
-     * Resizes and reposition all elements after the related FXML
-     * file is loaded to adapt them to the resolution of the game.
+     * {@inheritDoc}
      */
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(this.panel, this.background);

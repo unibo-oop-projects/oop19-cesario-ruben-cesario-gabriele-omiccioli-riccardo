@@ -23,7 +23,7 @@ import utilities.math.Vector2DImpl;
  * and shooting.
  * @see Behaviour
  */
-public class BasicOpponentIAImpl implements Behaviour {
+public class BasicOpponentAIImpl implements Behaviour {
 
    private final BasicEnemyShip enemy;
    private final Map<Weapon, Time> turnToFire = new HashMap<>();
@@ -37,7 +37,7 @@ public class BasicOpponentIAImpl implements Behaviour {
    /** This defines the angle in which the enemies can fire. */
    private static final double FIELD_OF_VIEW = Math.PI / 45;
 
-   public BasicOpponentIAImpl(final BasicEnemyShip enemy) {
+   public BasicOpponentAIImpl(final BasicEnemyShip enemy) {
        this.enemy = enemy;
        this.turnToFire.putAll(this.enemy.getWeapons().stream()
                .map(value -> Map.<Weapon, Time>entry(value, new Time()))

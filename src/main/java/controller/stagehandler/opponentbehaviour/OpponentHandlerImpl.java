@@ -30,7 +30,7 @@ public class OpponentHandlerImpl implements OpponentHandler {
     public void reset(final Collection<EnemyShip> enemies) {
         for (final EnemyShip enemy : enemies) {
             if (enemy.getID().belongsTo(EntityIDCategory.SPACESHIPS_BASIC)) {
-                this.aiList.add(new BasicOpponentIAImpl((BasicEnemyShip) enemy));
+                this.aiList.add(new BasicOpponentAIImpl((BasicEnemyShip) enemy));
             } else {
                 throw new IllegalArgumentException("No IA developed to support these categories");
             }

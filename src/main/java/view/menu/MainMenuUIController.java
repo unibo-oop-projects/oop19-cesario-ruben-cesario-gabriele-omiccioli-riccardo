@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
+import view.AdaptableResolution;
 import view.Sound;
 import view.arena.SpaceshipSelectionUIController;
 import view.image.Loader;
@@ -14,7 +15,7 @@ import view.image.ViewComponentUtilities;
 /**
  * The Controller related to the mainMenu.fxml GUI.
  */
-public final class MainMenuUIController {
+public final class MainMenuUIController implements AdaptableResolution {
 
     // X and Y positions of the backgroundImage in percentage relative to the stage.
     private static final double BACKGROUND_IMG_X = 50;
@@ -88,7 +89,9 @@ public final class MainMenuUIController {
         Main.setCursorPointer();
     }
 
-    // This function resizes and reposition all elements when the related FXML file is loaded to adapt them to the resolution of the game
+    /**
+     * {@inheritDoc}
+     */
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
