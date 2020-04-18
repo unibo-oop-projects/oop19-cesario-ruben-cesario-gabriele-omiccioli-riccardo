@@ -41,18 +41,18 @@ public final class InitialMenuUIController {
     private Label label;
 
     @FXML
-    public void okButtonClicked() throws IOException {
+    private void okButtonClicked() throws IOException {
         ((MainMenuUIController) view.image.Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
     }
 
     @FXML
-    public void buttonMouseEntered() {
+    private void buttonMouseEntered() {
         Sound.play("mouseOver");
         Main.setCursorOver();
     }
 
     @FXML
-    public void buttonMouseExited() {
+    private void buttonMouseExited() {
         Main.setCursorPointer();
     }
 

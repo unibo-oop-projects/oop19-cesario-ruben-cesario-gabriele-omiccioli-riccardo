@@ -133,6 +133,7 @@ public class KeyEventImpl implements KeyEvent {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void setPlayerHandler(final PlayerHandler handler) {
         this.handler = handler;
     }

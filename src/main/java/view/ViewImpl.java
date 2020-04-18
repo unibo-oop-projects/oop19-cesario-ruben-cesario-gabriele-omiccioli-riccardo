@@ -36,6 +36,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public ArenaUIController getController() {
         return arenaController;
     }
@@ -43,6 +44,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public KeyEvent getKeyEvent() {
         return this.keyEvent;
     }
@@ -50,6 +52,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void setArenaController(final ArenaUIController controller) {
         arenaController = controller;
     }
@@ -57,6 +60,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public ArenaUIController getArenaUIController() {
         return arenaController;
     }
@@ -64,6 +68,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void setPlayerHandler(final PlayerHandler playerHandler) {
         keyEvent.setPlayerHandler(playerHandler);
     }
@@ -71,6 +76,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void refreshArena() {
         arenaController.refresh();
     }
@@ -78,6 +84,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void setStage(final Stage stage) {
         arenaController.setStage(stage);
     }
@@ -85,6 +92,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void receiveEvent(final ControllerEvent event) {
         switch (event) {
         case SHOOT:
@@ -115,6 +123,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void exitArenaWindow() {
         try {
             ((LeaderboardUIController) Loader.loadFXML("layouts/leaderboard.fxml").getController()).draw();
@@ -127,6 +136,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void reset() {
         easterEggs = false;
     }
@@ -134,6 +144,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void setEasterEggs(final Boolean value) {
         easterEggs = value;
     }
@@ -141,6 +152,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void toggleEasterEggs() {
         easterEggs = !easterEggs;
         if (easterEggs) {
@@ -154,6 +166,7 @@ public class ViewImpl implements View {
     /**
      * {@inheritDoc}
      */
+    @Override
     public Boolean isEasterEggs() {
         return easterEggs;
     }
