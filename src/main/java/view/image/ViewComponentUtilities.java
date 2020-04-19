@@ -9,7 +9,8 @@ import view.display.ScreenUtilities;
 
 public final class ViewComponentUtilities {
 
-    private static boolean smoothImages;
+    // Variable used to activate or deactivate a better rendering
+    private static boolean smoothImages = false;
 
     private ViewComponentUtilities() {
     }
@@ -70,10 +71,18 @@ public final class ViewComponentUtilities {
         image.setLayoutY(ScreenUtilities.getPercYPos(y, image));
     }
 
+    /**
+     * Sets smooth property for ImageViews providing a better rendering algorithm.
+     * @param value Boolean value to activate or deactivate smooth property
+     */
     public static void setSmooth(final boolean value) {
         smoothImages = value;
     }
 
+    /**
+     * Returns if the smooth property for ImageViews is active or not.
+     * @return Boolean value
+     */
     public static boolean isSmooth() {
         return smoothImages;
     }
