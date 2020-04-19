@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import view.AdaptableResolution;
 import view.Sound;
 import view.display.ScreenUtilities;
 import view.image.ViewComponentUtilities;
@@ -14,7 +15,7 @@ import view.image.ViewComponentUtilities;
 /* 
  * The Controller related to the initialMenu.fxml GUI.
  */
-public final class InitialMenuUIController {
+public final class InitialMenuUIController implements AdaptableResolution {
 
     // X and Y positions of the backgorundImage in percentage relative to the stage.
     private static final double BACKGROUND_IMG_X = 50;
@@ -56,6 +57,9 @@ public final class InitialMenuUIController {
         Main.setCursorPointer();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public void draw() {
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
         ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);

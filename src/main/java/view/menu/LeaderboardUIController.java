@@ -17,6 +17,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
+import view.AdaptableResolution;
 import view.display.ScreenUtilities;
 import view.image.Loader;
 import view.image.ViewComponentUtilities;
@@ -25,7 +26,7 @@ import view.image.ViewComponentUtilities;
  * Handle the UI of a menu that showing the score obtained by
  * the leaderboard file.
  */
-public class LeaderboardUIController implements Initializable {
+public class LeaderboardUIController implements Initializable, AdaptableResolution {
 
     // X and Y positions of the tableView in percentage relative to the stage.
     private static final double LEADERBOARD_TABLE_X = 50;
@@ -87,10 +88,9 @@ public class LeaderboardUIController implements Initializable {
     }
 
     /**
-     * Resizes and reposition all elements after the related FXML
-     * file is loaded to adapt them to the resolution of the game.
+     * {@inheritDoc}
      */
-    public final void draw() {
+    public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setPrefWidth(this.leaderboard.getPrefWidth() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.setPrefHeight(this.leaderboard.getPrefHeight() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
