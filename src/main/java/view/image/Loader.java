@@ -27,9 +27,9 @@ public final class Loader {
 
     /**
      * Loads the FXML file and sets it in the root of the scene.
-     * @param path The path of the FXML file.
-     * @return The fxmlLoader used to load the FXML file.
-     * @throws IOException
+     * @param path The path of the FXML file
+     * @return The fxmlLoader used to load the FXML file
+     * @throws IOException If an error occurs during loading
      */
     public static FXMLLoader loadFXML(final String path) throws IOException {
         final FXMLLoader fxmlLoader = new FXMLLoader(ClassLoader.getSystemResource(path));
@@ -39,8 +39,8 @@ public final class Loader {
 
     /**
      * Loads and returns the Image specified in the path.
-     * @param path
-     * @return the Image specified in the path.
+     * @param path The path of the image
+     * @return the Image specified in the path
      */
     public static Image loadImage(final String path) {
         //return new Image(new File(path).toURI().toString());
@@ -49,8 +49,8 @@ public final class Loader {
 
     /**
      * Returns the Image specified by the specified id.
-     * @param imageID
-     * @return the Image specified in the path.
+     * @param imageID The imageID
+     * @return the Image specified in the path
      */
     public static Image loadImage(final ImageID imageID) {
         //return new Image(new File(path).toURI().toString());
@@ -59,8 +59,8 @@ public final class Loader {
 
     /**
      * Loads and returns the ImageView specified in the path.
-     * @param imageID
-     * @return the ImageView specified in the path.
+     * @param imageID The imageID
+     * @return the ImageView specified in the path
      */
     public static ImageView loadImageView(final ImageID imageID) {
         final Image image = loadImage(imageID);
@@ -73,8 +73,8 @@ public final class Loader {
 
     /**
      * Loads and returns the ImageView specified in the path but already resized to the correct scale.
-     * @param imageID
-     * @return the ImageView specified in the path.
+     * @param imageID The imageID
+     * @return the ImageView specified in the path
      */
     public static ImageView loadResizeImageView(final ImageID imageID) {
         final ImageView imageView = loadImageView(imageID);
@@ -88,8 +88,8 @@ public final class Loader {
     /**
      * Changes the image in the imageView with the image specified in the path and sets 
      * fitWidth and fitHeight respectively with the width and height of the loaded image.
-     * @param imageID
-     * @param imageView
+     * @param imageID The imageID
+     * @param imageView The ImageView in which the image needs to be changed
      */
     public static void changeImageView(final ImageID imageID, final ImageView imageView) {
         final Image image = loadImage(imageID);
@@ -98,6 +98,9 @@ public final class Loader {
         imageView.setFitHeight(image.getHeight());
     }
 
+    /**
+     * Loads all the images.
+     */
     private static void initializeData() {
         IMAGE_TABLE.putAll(Map.ofEntries(
                 Map.entry(ImageID.DEFAULT, Loader.loadImage("images/spaceships/reference.png")),

@@ -303,7 +303,7 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Draws the pause menu if the value is true.
-     * @param value
+     * @param value A boolean representing if the pause menu should be drawn
      */
     public void drawPauseMenu(final Boolean value) {
         pauseBackground.setVisible(value);

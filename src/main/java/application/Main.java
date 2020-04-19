@@ -129,7 +129,7 @@ public final class Main extends Application {
 
     /**
      * Sets the reference to the stage.
-     * @param stage
+     * @param stage The stage to be set
      */
     public static void setStage(final Stage stage) {
         stageRef = stage;
