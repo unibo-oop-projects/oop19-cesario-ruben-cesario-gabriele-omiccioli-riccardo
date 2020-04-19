@@ -31,7 +31,7 @@ import utilities.math.Point2DImpl;
 /**
  * Controls the stage and every stage-related event.
  */
-public class StageHandlerImpl {
+public class StageHandlerImpl implements StageHandler {
 
     /** The width of the playable stage within the StageHandler. */
     public static final double STAGE_WIDTH = 160;
@@ -42,7 +42,7 @@ public class StageHandlerImpl {
 
     private static final int COMPLETED_STAGE_SCOREFACTOR = 50;
     private static final int MIN_ENEMYQUANTITY = 1;
-    private static final int MAX_ENEMYQUANTITY = MIN_ENEMYQUANTITY + 5;
+    private static final int MAX_ENEMYQUANTITY = MIN_ENEMYQUANTITY + 6;
     private static final double MIN_SPAWNING_DISTANCE = Math.min(STAGE_WIDTH, STAGE_HEIGHT) / 4;
 
     private static final BasicSpaceShipFactory FACTORY = new BasicSpaceShipFactory();
@@ -71,12 +71,13 @@ public class StageHandlerImpl {
     }
 
     /**
-     * Starts the game on a stage. The game develops through a sequence
-     * of turns. Each turn let the player, the enemies and the projectiles
-     * move in this order, checking possible collision at the end of every
-     * movement. After a collision, an entity may despawn. When all the
+     * {@inheritDoc}
+     * Each turn let the player, the enemies and the projectiles
+     * move in this order, checking possible collision at the end of all
+     * movements. After a collision, an entity may despawn. When all the
      * enemies in the stage have been despawned, it loads a new level.
      */
+    @Override
     public void nextTurn() {
         this.startTurn();
         this.moveEntities();
@@ -87,25 +88,29 @@ public class StageHandlerImpl {
     }
 
     /**
-     * Returns true if the current level has ended.
-     * @return true if the current level has ended; false otherwise.
+     * {@inheritDoc}
+     * For a StageHandlerImpl, one level is completed when there are 
+     * no more enemies on the stage.
      */
+    @Override
     public boolean isLevelCompleted() {
         return this.stage.enemies().isEmpty();
     }
 
     /**
-     * Returns true if the game has ended.
-     * @return true if the game has ended; false otherwise.
+     * {@inheritDoc}
+     * For a StageHandlerImpl, the game is over when the player is
+     * destroyed.
      */
+    @Override
     public boolean isGameOver() {
         return this.stage.player().isnt();
     }
 
     /**
-     * Returns the final score achieved by the player of this game.
-     * @return the final score achieved by the player of this game.
+     * {@inheritDoc}
      */
+    @Override
     public PlayerScore getFinalScore() {
         if (isGameOver()) {
             return this.stage.player().getPlayerScore();
@@ -165,8 +170,8 @@ public class StageHandlerImpl {
     private void terminateTurn() {
         this.stage.despawnEnemies(this.despawnedEnemyList);
         this.opponentHandler.update(this.despawnedEnemyList);
-        this.stage.despawnProjectiles(this.despawnedProjectileList);
         this.despawnedEnemyList.clear();
+        this.stage.despawnProjectiles(this.despawnedProjectileList);
         this.despawnedProjectileList.clear();
         if (this.isLevelCompleted()) {
             this.playerHandler.addScore(this.currentLevel * COMPLETED_STAGE_SCOREFACTOR);

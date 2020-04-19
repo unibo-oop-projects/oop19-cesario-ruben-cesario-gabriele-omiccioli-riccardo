@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Collection;
+import java.util.Collections;
 
 import model.entity.Entity;
 import model.ship.EnemyShip;
@@ -20,7 +21,7 @@ public class UnmodifiableStage implements Stage {
      */
     @Override
     public Collection<EnemyShip> enemies() {
-        return this.stage.enemies();
+        return Collections.unmodifiableCollection(this.stage.enemies());
     }
 
     /**
@@ -44,7 +45,7 @@ public class UnmodifiableStage implements Stage {
      */
     @Override
     public Collection<Projectile> projectiles() {
-        return this.stage.projectiles();
+        return Collections.unmodifiableCollection(this.stage.projectiles());
     }
 
     /**

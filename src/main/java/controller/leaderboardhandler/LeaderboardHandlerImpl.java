@@ -147,16 +147,16 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     private static void createCustomScore() {
         final List<PlayerScore> leaderboard = new ArrayList<>();
-        leaderboard.add(new PlayerScore("TryToBeatMe", 8000, 13));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("9"), 7000, 12));
-        leaderboard.add(new PlayerScore("Riccardo", 5850, 11));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("7"), 4800, 10));
-        leaderboard.add(new PlayerScore("Gabriele", 3850, 9));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("5"), 3000, 8));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("4"), 2200, 6));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("3"), 1550, 5));
-        leaderboard.add(new PlayerScore(PlayerScore.DEFAULT_NAME.concat("2"), 1000, 4));
-        leaderboard.add(new PlayerScore("Ruben", 450, 3));
+        leaderboard.add(new PlayerScore("OverGit_Bot",  25000, 20));
+        leaderboard.add(new PlayerScore("Riccardo_Dev", 19000, 17));
+        leaderboard.add(new PlayerScore("Gabriele_Dev", 15000, 14));
+        leaderboard.add(new PlayerScore("Ruben_Dev",    11000, 11));
+        leaderboard.add(new PlayerScore("Skilled_Bot",  8000,  9));
+        leaderboard.add(new PlayerScore("Fighter_Bot",  5000,  7));
+        leaderboard.add(new PlayerScore("Simple_Bot",   2500,  5));
+        leaderboard.add(new PlayerScore("Lazy_Bot",     900,   3));
+        leaderboard.add(new PlayerScore("Goofy_Bot",    450,   2));
+        leaderboard.add(new PlayerScore("Dummy_Bot",    130,   1));
         writeIntoFile(leaderboard);
     }
 }

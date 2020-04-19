@@ -3,6 +3,7 @@ package controller;
 import java.util.concurrent.Semaphore;
 
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
+import controller.stagehandler.StageHandler;
 import controller.stagehandler.StageHandlerImpl;
 import controller.stagehandler.Time;
 import javafx.application.Platform;
@@ -69,7 +70,7 @@ public class MainController implements Controller {
      */
     private class StageAgent extends Thread {
 
-        private final StageHandlerImpl stageHandler;
+        private final StageHandler stageHandler;
         private final Semaphore resumeSignal;
         private volatile boolean isPaused;
         private volatile boolean isInterrupted;
