@@ -17,7 +17,7 @@ public interface Stage {
 
     /**
      * Returns the enemies contained by this stage.
-     * @return the enemies contained by this stage.
+     * @return the enemies contained by this stage
      */
     Collection<EnemyShip> enemies();
 
@@ -55,7 +55,7 @@ public interface Stage {
 
     /**
      * Returns the projectiles contained by this stage.
-     * @return the projectiles contained by this stage.
+     * @return the projectiles contained by this stage
      */
     Collection<Projectile> projectiles();
 
@@ -99,20 +99,20 @@ public interface Stage {
 
     /**
      * Sets the current player of this stage to a new player.
-     * @param player : player who will take control of the player ship.
+     * @param player : player who will take control of the player ship
      */
     void spawnPlayer(PlayerShip player);
 
     /**
      * Checks if the entity belongs to the player faction.
-     * @param entity
+     * @param entity Entity to be checked
      * @return True if the entity belongs to the player's faction, false otherwise
      */
     boolean isInPlayerFaction(Entity entity);
 
     /**
      * Checks if the entity belongs to the enemies faction.
-     * @param entity
+     * @param entity Entity to be checked
      * @return True if the entity belongs to the enemies faction, false otherwise
      */
     boolean isInEnemyFaction(Entity entity);

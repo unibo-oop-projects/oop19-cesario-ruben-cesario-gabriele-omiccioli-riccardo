@@ -59,7 +59,7 @@ public final class Sound {
 
     /**
      * Plays a sound from the MediaPlayer associated to the key with the current volume and then resets the MediaPlayer to the start position.
-     * @param key
+     * @param key MediaPlayer key
      */
     public static void play(final String key) {
         SOUND_CACHE.get(key).setVolume(volume);
@@ -69,7 +69,7 @@ public final class Sound {
 
     /**
      * Loads the music associated to the key and starts playing it at the current volume or at volume 0 if the music is disabled.
-     * @param key
+     * @param key Music key
      */
     public static void playMusic(final String key) {
         musicPlayer = SOUND_CACHE.get(key);
@@ -85,7 +85,7 @@ public final class Sound {
 
     /**
      * Starts or changes the current music playing with the music associated to the key.
-     * @param key
+     * @param key Music key
      */
     public static void changeMusic(final String key) {
         // If the musicPlayer exists
@@ -113,7 +113,7 @@ public final class Sound {
 
     /**
      * Sets the volume of the media player (0 min, 1 max).
-     * @param value
+     * @param value Audio volume value
      */
     public static void setVolume(final double value) {
         if (value >= 0 && value <= 1) {
@@ -124,7 +124,7 @@ public final class Sound {
 
     /**
      * Returns the volume of the media player (0 min, 1 max).
-     * @return volume
+     * @return volume The audio volume
      */
     public static double getVolume() {
         return volume;
@@ -161,7 +161,7 @@ public final class Sound {
 
     /**
      * Returns the value of the music variable, used to decide if music should be playing.
-     * @return music
+     * @return music Boolean value indicating if the music is active
      */
     public static Boolean isMusicActive() {
         return music;
@@ -169,7 +169,7 @@ public final class Sound {
 
     /**
      * Sets the value of music variable, used to decide if music should be playing.
-     * @param value
+     * @param value Boolean value to activate or deactivate music
      */
     public static void setMusicActive(final Boolean value) {
         music = value;

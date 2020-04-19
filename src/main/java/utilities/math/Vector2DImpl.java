@@ -79,15 +79,15 @@ public class Vector2DImpl implements Vector2D {
 
     /**
      * Sets the X component.
-     * @param x
+     * @param x X component
      */
     public void seXComponent(final double x) {
         this.xComponent = x;
     } 
 
     /** 
-     * Set the Y component.
-     * @param y
+     * Sets the Y component.
+     * @param y Y component
      */
     public void seYComponent(final double y) {
         this.yComponent = y;

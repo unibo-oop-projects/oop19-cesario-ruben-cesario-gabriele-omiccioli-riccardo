@@ -13,25 +13,25 @@ public interface View {
 
     /**
      * Returns KeyEvent.
-     * @return keyEvent
+     * @return keyEvent KeyEvent
      */
     KeyEvent getKeyEvent();
 
     /**
      * Sets ArenaUIController.
-     * @param controller
+     * @param controller ArenaUIController
      */
     void setArenaUIController(ArenaUIController controller);
 
     /**
      * Returns the ArenaUIController.
-     * @return arenaController
+     * @return arenaController ArenaUIController
      */
     ArenaUIController getArenaUIController();
 
     /**
      * Sets the PlayerHandler.
-     * @param playerHandler
+     * @param playerHandler PlayerHandler
      */
     void setPlayerHandler(PlayerHandler playerHandler);
 
@@ -42,19 +42,18 @@ public interface View {
 
     /**
      * Sets the Stage.
-     * @param stage
+     * @param stage Stage
      */
     void setStage(Stage stage);
 
     /**
      * Receive an Event.
-     * @param event
+     * @param event ControllerEvent
      */
     void receiveEvent(ControllerEvent event);
 
     /**
      * Exits the arena.
-     * @throws IOException
      */
     void exitArenaWindow();
 
@@ -65,7 +64,7 @@ public interface View {
 
     /**
      * Activate or deactivate easter eggs.
-     * @param value
+     * @param value Boolean used to activate or deactivate easter eggs
      */
     void setEasterEggs(Boolean value);
 
@@ -76,7 +75,7 @@ public interface View {
 
     /**
      * Returns if the easter eggs are active.
-     * @return easterEggs
+     * @return easterEggs Boolean value indicating if the easter eggs are active or not
      */
     Boolean isEasterEggs();
 

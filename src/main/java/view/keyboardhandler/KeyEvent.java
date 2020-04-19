@@ -10,20 +10,20 @@ public interface KeyEvent {
 
     /**
      * Sets the state of a key to pressed.
-     * @param key
+     * @param key KeyCode of the key pressed
      */
     void keyPressed(KeyCode key);
 
     /**
      * Sets the state of a key to not pressed.
-     * @param key
+     * @param key KeyCode of the key released
      */
     void keyReleased(KeyCode key);
 
 
     /**
-     * Sets the playerhandler for player-related key events.
-     * @param handler
+     * Sets the PlayerHandler for player-related key events.
+     * @param handler The PlayerHandler to be set
      */
     void setPlayerHandler(PlayerHandler handler);
 }
