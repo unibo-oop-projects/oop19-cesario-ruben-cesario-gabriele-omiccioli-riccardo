@@ -20,6 +20,9 @@ import model.weapon.Weapon.Projectile;
 import model.weapon.basic.BasicWeapon;
 import utilities.math.Point2DImpl;
 
+/**
+ * This set of tests checks the correct implementation of the CollisionHandler.
+ */
 public class TestCollisionHandlerImpl {
 
     private final CollisionHandler collisionHandler = new CollisionHandlerImpl();
@@ -62,7 +65,6 @@ public class TestCollisionHandlerImpl {
      */
     @Test
     public void testSpaceshipReposition() {
-
         //TEST INITIALIZATION
         Stage stage = new StageImpl();
         Point2DImpl origin = new Point2DImpl(-10, 0);
