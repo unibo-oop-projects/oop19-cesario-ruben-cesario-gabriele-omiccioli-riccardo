@@ -13,15 +13,15 @@ public interface PlayerHandler {
 
     /**
      * Finds, if presents, the mapped key and set its value to true.
-     * @param key
+     * @param action the action performed by the user
      */
-    void activate(PlayerAction key);
+    void activate(PlayerAction action);
 
     /**
      * Finds, if presents, the mapped Key and set its value to false.
-     * @param key
+     * @param action the action the user doesn't perform anymore
      */
-    void deactivate(PlayerAction key);
+    void deactivate(PlayerAction action);
 
     /**
      * Tells the player how to act according to the keys
@@ -31,7 +31,7 @@ public interface PlayerHandler {
 
     /**
      * Add the score passed to the actual player score.
-     * @param scorePoint
+     * @param scorePoint the score obtained by the player
      */
     void addScore(int scorePoint);
 

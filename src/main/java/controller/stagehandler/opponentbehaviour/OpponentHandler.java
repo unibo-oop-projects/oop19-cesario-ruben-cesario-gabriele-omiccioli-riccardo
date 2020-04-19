@@ -26,7 +26,7 @@ public interface OpponentHandler {
 
    /**
     * Remove the AI of dead enemies.
-    * @param deadEnemies
+    * @param deadEnemies the enemies killed by the player
     */
    void update(Collection<EnemyShip> deadEnemies);
 
