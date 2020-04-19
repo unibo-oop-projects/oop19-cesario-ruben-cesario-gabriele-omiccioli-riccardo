@@ -12,12 +12,6 @@ import view.keyboardhandler.KeyEvent;
 public interface View {
 
     /**
-     * Returns the ArenaUIController.
-     * @return controller
-     */
-    ArenaUIController getController();
-
-    /**
      * Returns KeyEvent.
      * @return keyEvent
      */
@@ -27,7 +21,7 @@ public interface View {
      * Sets ArenaUIController.
      * @param controller
      */
-    void setArenaController(ArenaUIController controller);
+    void setArenaUIController(ArenaUIController controller);
 
     /**
      * Returns the ArenaUIController.
