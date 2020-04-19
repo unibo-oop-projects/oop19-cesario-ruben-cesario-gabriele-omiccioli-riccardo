@@ -104,13 +104,13 @@ public final class Sound {
      * Changes the arena music to the next track.
      */
     public static void nextMusic() {
-    	if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic1").getMedia()) {
-    		changeMusic("arenaMusic2");
-    	}  else if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic2").getMedia()) {
-    		changeMusic("arenaMusic1");
-    	}
+        if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic1").getMedia()) {
+            changeMusic("arenaMusic2");
+        }  else if (musicPlayer.getMedia() == SOUND_CACHE.get("arenaMusic2").getMedia()) {
+            changeMusic("arenaMusic1");
+        }
     }
-    
+
     /**
      * Sets the volume of the media player (0 min, 1 max).
      * @param value

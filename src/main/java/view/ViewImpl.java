@@ -37,14 +37,6 @@ public class ViewImpl implements View {
      * {@inheritDoc}
      */
     @Override
-    public ArenaUIController getController() {
-        return arenaController;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public KeyEvent getKeyEvent() {
         return this.keyEvent;
     }
@@ -53,7 +45,7 @@ public class ViewImpl implements View {
      * {@inheritDoc}
      */
     @Override
-    public void setArenaController(final ArenaUIController controller) {
+    public void setArenaUIController(final ArenaUIController controller) {
         arenaController = controller;
     }
 

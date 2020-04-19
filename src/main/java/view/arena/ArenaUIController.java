@@ -139,7 +139,7 @@ public final class ArenaUIController implements AdaptableResolution {
     }
 
     public void initialize() {
-        Binder.getView().setArenaController(this);
+        Binder.getView().setArenaUIController(this);
         draw();
     }
 
@@ -324,7 +324,7 @@ public final class ArenaUIController implements AdaptableResolution {
     }
 
     /**
-     * Loads all the images in the respective images caches.
+     * Loads all the images in the image cache and initialize player and enemy maps.
      */
     private static void initializeData() {
         CACHE.putAll(
