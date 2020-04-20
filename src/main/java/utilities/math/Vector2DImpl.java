@@ -81,7 +81,7 @@ public class Vector2DImpl implements Vector2D {
      * Sets the X component.
      * @param x X component
      */
-    public void seXComponent(final double x) {
+    public void setXComponent(final double x) {
         this.xComponent = x;
     } 
 
@@ -89,7 +89,7 @@ public class Vector2DImpl implements Vector2D {
      * Sets the Y component.
      * @param y Y component
      */
-    public void seYComponent(final double y) {
+    public void setYComponent(final double y) {
         this.yComponent = y;
     }
 
@@ -155,7 +155,7 @@ public class Vector2DImpl implements Vector2D {
      */
     @Override
     public double angle(final Vector2D vector) {
-        return multiply(vector) / (this.module() * vector.module());
+        return Math.acos(multiply(vector) / (this.module() * vector.module()));
     }
 
     /**
