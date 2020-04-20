@@ -27,12 +27,12 @@ public class TestEntityHierarchy {
     @Test
     public void testEntityImpl() {
         //TEST INITIALIZATION
-        Point2D origin1 = new Point2DImpl(0,0);
-        Point2D origin2 = new Point2DImpl(0,3);
+        final Point2D origin1 = new Point2DImpl(0, 0);
+        final Point2D origin2 = new Point2DImpl(0, 3);
         //------------------------|position
-        Entity e1 = new EntityImpl(origin1);
-        Entity e2 = new EntityImpl(origin2);
-        Entity e3 = new EntityImpl(origin1);
+        final Entity e1 = new EntityImpl(origin1);
+        final Entity e2 = new EntityImpl(origin2);
+        final Entity e3 = new EntityImpl(origin1);
 
         //TEST IMPLEMENTATION
         //test equals()
@@ -44,7 +44,7 @@ public class TestEntityHierarchy {
         assert origin2.equals(e2.getPosition());
 
         //test resetPosition()
-        Point2D newPosition = new Point2DImpl(3,3);
+        final Point2D newPosition = new Point2DImpl(3, 3);
         e1.resetPosition(newPosition);
         assert newPosition.equals(e1.getPosition());
     }
@@ -55,13 +55,13 @@ public class TestEntityHierarchy {
     @Test
     public void testCollidableEntityImpl() {
         //TEST INITIALIZATION
-        Point2D origin1 = new Point2DImpl(0,0);
-        Point2D origin2 = new Point2DImpl(0,3);
+        final Point2D origin1 = new Point2DImpl(0, 0);
+        final Point2D origin2 = new Point2DImpl(0, 3);
         //--------------------------------------------|position|radius
-        CollidableEntity e1 = new CollidableEntityImpl(origin1, 3);
-        CollidableEntity e2 = new CollidableEntityImpl(origin2, 2);
-        CollidableEntity e3 = new CollidableEntityImpl(origin1, 3);
-        CollidableEntity e4 = new CollidableEntityImpl(origin1, 4);
+        final CollidableEntity e1 = new CollidableEntityImpl(origin1, 3);
+        final CollidableEntity e2 = new CollidableEntityImpl(origin2, 2);
+        final CollidableEntity e3 = new CollidableEntityImpl(origin1, 3);
+        final CollidableEntity e4 = new CollidableEntityImpl(origin1, 4);
 
         //TEST IMPLEMENTATION
         //test equals()
@@ -82,12 +82,12 @@ public class TestEntityHierarchy {
     @Test
     public void testRotatingEntityImpl() {
         //TEST INITIALIZATION
-        Point2D origin1 = new Point2DImpl(0,0);
-        Point2D origin2 = new Point2DImpl(0,3);
+        final Point2D origin1 = new Point2DImpl(0, 0);
+        final Point2D origin2 = new Point2DImpl(0, 3);
         //----------------------------------------|position|radius|rotation
-        RotatingEntity e1 = new RotatingEntityImpl(origin1, 3,     0);
-        RotatingEntity e2 = new RotatingEntityImpl(origin2, 2,     Math.PI / 2);
-        RotatingEntity e3 = new RotatingEntityImpl(origin1, 3,     0);
+        final RotatingEntity e1 = new RotatingEntityImpl(origin1, 3,     0);
+        final RotatingEntity e2 = new RotatingEntityImpl(origin2, 2,     Math.PI / 2);
+        final RotatingEntity e3 = new RotatingEntityImpl(origin1, 3,     0);
 
         //TEST IMPLEMENTATION
         //test equals()
@@ -105,15 +105,18 @@ public class TestEntityHierarchy {
         //test rotateAnticlockwise() & rotateClockwise()
         e1.rotateAnticlockwise(Math.PI / 2);
         assert e1.getRotation() == Math.PI / 2;
+
         e1.resetRotation(0);
-        e1.rotateAnticlockwise(5 * Math.PI);
+        final double repetitiveRotation1 = 5 * Math.PI;
+        e1.rotateAnticlockwise(repetitiveRotation1);
         assert e1.getRotation() == Math.PI;
 
         e1.resetRotation(0);
         e1.rotateClockwise(Math.PI);
         assert e1.getRotation() == -Math.PI;
         e1.resetRotation(0);
-        e1.rotateClockwise(5 * Math.PI);
+        final double repetitiveRotation2 = 5 * Math.PI;
+        e1.rotateClockwise(repetitiveRotation2);
         assert e1.getRotation() == -Math.PI;
     }
 
@@ -123,14 +126,14 @@ public class TestEntityHierarchy {
     @Test
     public void testMovingEntityImpl() {
         //TEST INITIALIZATION
-        Point2D origin1 = new Point2DImpl(0,0);
-        Point2D origin2 = new Point2DImpl(0,3);
-        Vector2D speed1 = new Vector2DImpl(new Point2DImpl(0, 2));
-        Vector2D speed2 = new Vector2DImpl(new Point2DImpl(2, 0));
+        final Point2D origin1 = new Point2DImpl(0, 0);
+        final Point2D origin2 = new Point2DImpl(0, 3);
+        final Vector2D speed1 = new Vector2DImpl(new Point2DImpl(0, 2));
+        final Vector2D speed2 = new Vector2DImpl(new Point2DImpl(2, 0));
         //------------------------------------|position|radius|rotation     |speed
-        MovingEntity e1 = new MovingEntityImpl(origin1, 3,     0,            speed1);
-        MovingEntity e2 = new MovingEntityImpl(origin2, 2,     Math.PI / 2,  speed2);
-        MovingEntity e3 = new MovingEntityImpl(origin1, 3,     0,            speed1);
+        final MovingEntity e1 = new MovingEntityImpl(origin1, 3,     0,            speed1);
+        final MovingEntity e2 = new MovingEntityImpl(origin2, 2,     Math.PI / 2,  speed2);
+        final MovingEntity e3 = new MovingEntityImpl(origin1, 3,     0,            speed1);
 
         //TEST IMPLEMENTATION
         //test equals()
@@ -153,11 +156,15 @@ public class TestEntityHierarchy {
         assert speed2.equals(e3.getSpeed());
 
         //test accelerate() & decelerate()
-        Vector2D acceleration = new Vector2DImpl(new Point2DImpl(10, 10));
+        final Vector2D acceleration = new Vector2DImpl(new Point2DImpl(10, 10));
+
         e1.accelerate(acceleration);
-        assert e1.getSpeed().equals(new Vector2DImpl(new Point2DImpl(10, 12)));
+        final Vector2D expectedVelocity1 = new Vector2DImpl(new Point2DImpl(10, 12));
+        assert e1.getSpeed().equals(expectedVelocity1);
+
         e2.decelerate(acceleration);
-        assert e2.getSpeed().equals(new Vector2DImpl(new Point2DImpl(-8, -10)));
+        final Vector2D expectedVelocity2 = new Vector2DImpl(new Point2DImpl(-8, -10));
+        assert e2.getSpeed().equals(expectedVelocity2);
     }
 
     /**
@@ -166,8 +173,8 @@ public class TestEntityHierarchy {
     @Test
     public void testConditionalEntity() {
         //TEST INITIALIZATION
-        ConditionalEntity e1 = () -> true;
-        ConditionalEntity e2 = () -> 3 < 2;
+        final ConditionalEntity e1 = () -> true;
+        final ConditionalEntity e2 = () -> 3 < 2;
 
         //TEST IMPLEMENTATION
         assert e1.is();

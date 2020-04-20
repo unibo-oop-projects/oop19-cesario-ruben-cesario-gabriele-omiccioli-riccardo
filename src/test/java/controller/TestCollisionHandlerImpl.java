@@ -35,11 +35,11 @@ public class TestCollisionHandlerImpl {
     @Test
     public void testCollisionDetection() {
         //TEST INITIALIZATION
-        //--------------------------------------------|position              |radius
-        CollidableEntity e1 = new CollidableEntityImpl(new Point2DImpl(0, 0), 3);
-        CollidableEntity e2 = new CollidableEntityImpl(new Point2DImpl(3, 0), 3);
-        CollidableEntity e3 = new CollidableEntityImpl(new Point2DImpl(6, 0), 3);
-        CollidableEntity e4 = new CollidableEntityImpl(new Point2DImpl(12,0), 1);
+        //--------------------------------------------------|position               |radius
+        final CollidableEntity e1 = new CollidableEntityImpl(new Point2DImpl(0,  0), 3);
+        final CollidableEntity e2 = new CollidableEntityImpl(new Point2DImpl(3,  0), 3);
+        final CollidableEntity e3 = new CollidableEntityImpl(new Point2DImpl(6,  0), 3);
+        final CollidableEntity e4 = new CollidableEntityImpl(new Point2DImpl(12, 0), 1);
         //[---e1(3){---]e2(3)[---}e3(3)---]--[-e4(1)-]  (different brackets highlight different hit-boxes)
 
         //TEST IMPLEMENTATION
@@ -66,19 +66,19 @@ public class TestCollisionHandlerImpl {
     @Test
     public void testSpaceshipReposition() {
         //TEST INITIALIZATION
-        Stage stage = new StageImpl();
-        Point2DImpl origin = new Point2DImpl(-10, 0);
-        Point2DImpl origin1 = new Point2DImpl(0, 0);
-        Point2DImpl origin2 = new Point2DImpl(3, 0);
-        Point2DImpl origin3 = new Point2DImpl(12, 0);
-        Point2DImpl origin4 = new Point2DImpl(20, 0);
+        final Stage stage = new StageImpl();
+        final Point2DImpl origin = new Point2DImpl(-10, 0);
+        final Point2DImpl origin1 = new Point2DImpl(0, 0);
+        final Point2DImpl origin2 = new Point2DImpl(3, 0);
+        final Point2DImpl origin3 = new Point2DImpl(12, 0);
+        final Point2DImpl origin4 = new Point2DImpl(20, 0);
         //The collision handler will only work with a proper stage (a stage with a player). 
         //This player won't be used for anything else in this test.
-        PlayerShip player = factory.buildPlayerShip(EntityID.SPACESHIP_BASIC, origin, PlayerScore.DEFAULT_NAME);
-        EnemyShip enemy1 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin1);
-        EnemyShip enemy2 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin2);
-        EnemyShip enemy3 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin3);
-        EnemyShip enemy4 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin4);
+        final PlayerShip player = factory.buildPlayerShip(EntityID.SPACESHIP_BASIC, origin, PlayerScore.DEFAULT_NAME);
+        final EnemyShip enemy1 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin1);
+        final EnemyShip enemy2 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin2);
+        final EnemyShip enemy3 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin3);
+        final EnemyShip enemy4 = factory.buildEnemyShip(EntityID.SPACESHIP_BASIC, origin4);
         //N.B.: an EntityID.SPACESHIP_BASIC has a radius of 2
         //[--en1-{-]-en2--}-----[--en3--]----[--en4--]
 
@@ -108,10 +108,10 @@ public class TestCollisionHandlerImpl {
     @Test
     public void testProjectileReposition() {
         //TEST INITIALIZATION
-        Stage stage = new StageImpl();
-        Point2DImpl origin = new Point2DImpl(0, 0);
-        PlayerShip player = factory.buildPlayerShip(EntityID.SPACESHIP_BASIC, origin, PlayerScore.DEFAULT_NAME);
-        Projectile projectile = weapon.shoot(origin, 0).iterator().next();
+        final Stage stage = new StageImpl();
+        final Point2DImpl origin = new Point2DImpl(0, 0);
+        final PlayerShip player = factory.buildPlayerShip(EntityID.SPACESHIP_BASIC, origin, PlayerScore.DEFAULT_NAME);
+        final Projectile projectile = weapon.shoot(origin, 0).iterator().next();
         //[--{pl==pr}--]   (the projectile is spawned on top of the player and has a smaller hitbox)
 
         //TEST IMPLEMENTATION
