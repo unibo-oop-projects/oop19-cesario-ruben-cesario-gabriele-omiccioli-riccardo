@@ -90,6 +90,7 @@ public class LeaderboardUIController implements Initializable, AdaptableResoluti
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         this.leaderboard.setPrefWidth(this.leaderboard.getPrefWidth() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());

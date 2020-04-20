@@ -29,8 +29,8 @@ public class TestPlayerHandler {
         /* Test the score updating of the player. */
         playerHandler.addScore(500);
         assert player.getPlayerScore().getTotalScore() == 500;
-        playerHandler.addScore(2000);
-        assert player.getPlayerScore().getTotalScore() == 2500;
+        playerHandler.addScore(2_000);
+        assert player.getPlayerScore().getTotalScore() == 2_500;
         /* Test the increment of the level beat by the player. */
         playerHandler.beatLevel();
         playerHandler.beatLevel();

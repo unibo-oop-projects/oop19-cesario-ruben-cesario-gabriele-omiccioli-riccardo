@@ -55,10 +55,10 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
     /** This defines the pattern that the name the user digits has to match to be accepted. */
     private static final Pattern USERNAME_REGEX = Pattern.compile("[a-zA-Z0-9_.-]{3,10}");
     /** This is the error showed to the user if he digits a not valid name and tried to start the game. */
-    private static final String ERROR_REGEX = "Please insert a valid name";
+    private static final String ERROR_USERNAME_NOT_VALID = "Please insert a valid name";
     /** This defines the error showed to the user if he hasn't selected a spaceship yet and tried to start the game. */
     private static final String ERROR_NOT_SELECTED_SPACESHIP = "You must select your spaceship first";
-    private final Map<Pair<ImageView, EntityID>, Boolean> keys = new HashMap<>();
+    private final Map<Pair<ImageView, EntityID>, Boolean> ships = new HashMap<>();
     @FXML 
     private Pane panel;
     @FXML 
@@ -83,15 +83,16 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        this.keys.put(new Pair<>(firstSelectionItem, EntityID.FIGHTER), false);
-        this.keys.put(new Pair<>(secondSelectionItem, EntityID.JUGGERNAUT), false);
-        this.keys.put(new Pair<>(thirdSelectionItem, EntityID.CUTTER), false);
+        this.ships.put(new Pair<>(firstSelectionItem, EntityID.FIGHTER), false);
+        this.ships.put(new Pair<>(secondSelectionItem, EntityID.JUGGERNAUT), false);
+        this.ships.put(new Pair<>(thirdSelectionItem, EntityID.CUTTER), false);
         this.playerNamePanel.setFocusTraversable(false);
     }
 
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(this.panel, this.background);
         ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
@@ -117,7 +118,7 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
      */
     @FXML
     private void selectShip(final MouseEvent event) {
-        for (final Entry<Pair<ImageView, EntityID>, Boolean> ship : this.keys.entrySet()) {
+        for (final Entry<Pair<ImageView, EntityID>, Boolean> ship : this.ships.entrySet()) {
             if (ship.getKey().getKey().equals((ImageView) event.getTarget())) {
                 ship.getKey().getKey().styleProperty().setValue("-fx-effect: innershadow(gaussian, #00FF00, 100, 0, 0, 0);");
                 ship.setValue(true);
@@ -146,7 +147,7 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
                 signalError(ERROR_NOT_SELECTED_SPACESHIP);
             }
         } else {
-            signalError(ERROR_REGEX);
+            signalError(ERROR_USERNAME_NOT_VALID);
         }
     }
 
@@ -166,7 +167,10 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
      * hasn't select any spaceship, Optional.empty() is returned.
      */
     private Optional<EntityID> getSelected() {
-        return this.keys.entrySet().stream().filter(ship -> ship.getValue()).map(ship -> ship.getKey().getValue()).findFirst();
+        return this.ships.entrySet().stream()
+                                    .filter(ship -> ship.getValue())
+                                    .map(ship -> ship.getKey().getValue())
+                                    .findFirst();
     }
 
     /**
