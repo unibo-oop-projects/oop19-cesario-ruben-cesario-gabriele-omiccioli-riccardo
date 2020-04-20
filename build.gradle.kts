@@ -39,6 +39,9 @@ dependencies {
         }
     }
     // JUnit API and testing engine
+    testCompile("org.testfx:testfx-core:4.0.16-alpha")
+    testCompile("org.testfx:testfx-junit5:4.0.16-alpha")
+    testCompile("org.assertj:assertj-core:3.13.2")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.5.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.5.2")
 }

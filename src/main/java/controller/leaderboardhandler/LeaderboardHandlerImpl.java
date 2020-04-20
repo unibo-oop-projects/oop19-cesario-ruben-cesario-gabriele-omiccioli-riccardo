@@ -147,16 +147,16 @@ public final class LeaderboardHandlerImpl implements LeaderboardHandler {
      */
     private static void createCustomScore() {
         final List<PlayerScore> leaderboard = new ArrayList<>();
-        leaderboard.add(new PlayerScore("OverGit_Bot",  25000, 20));
-        leaderboard.add(new PlayerScore("Riccardo_Dev", 19000, 17));
-        leaderboard.add(new PlayerScore("Gabriele_Dev", 15000, 14));
-        leaderboard.add(new PlayerScore("Ruben_Dev",    11000, 11));
-        leaderboard.add(new PlayerScore("Skilled_Bot",  8000,  9));
-        leaderboard.add(new PlayerScore("Fighter_Bot",  5000,  7));
-        leaderboard.add(new PlayerScore("Simple_Bot",   2500,  5));
-        leaderboard.add(new PlayerScore("Lazy_Bot",     900,   3));
-        leaderboard.add(new PlayerScore("Goofy_Bot",    450,   2));
-        leaderboard.add(new PlayerScore("Dummy_Bot",    130,   1));
+        leaderboard.add(new PlayerScore("OverGit_Bot",  25_000, 20));
+        leaderboard.add(new PlayerScore("Riccardo_Dev", 19_000, 17));
+        leaderboard.add(new PlayerScore("Gabriele_Dev", 15_000, 14));
+        leaderboard.add(new PlayerScore("Ruben_Dev",    11_000, 11));
+        leaderboard.add(new PlayerScore("Skilled_Bot",  8_000,  9));
+        leaderboard.add(new PlayerScore("Fighter_Bot",  5_000,  7));
+        leaderboard.add(new PlayerScore("Simple_Bot",   2_500,  5));
+        leaderboard.add(new PlayerScore("Lazy_Bot",     900,    3));
+        leaderboard.add(new PlayerScore("Goofy_Bot",    450,    2));
+        leaderboard.add(new PlayerScore("Dummy_Bot",    130,    1));
         writeIntoFile(leaderboard);
     }
 }
