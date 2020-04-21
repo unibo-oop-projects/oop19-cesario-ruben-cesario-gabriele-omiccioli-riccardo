@@ -1,21 +1,23 @@
 package model.ship;
 
+import java.util.List;
+
 import model.entity.ConditionalEntity;
 import model.entity.MovingEntity;
+import model.weapon.Weapon;
 
 /**
  *  Models a ship most generic. It's a MovingEntity capable of shooting
  *  (therefore dealing damage), receiving damage, restoring itself and be
- *  destroyed. Also, its movement is affected by its shape, referred as
- *  drag, which will reduce the speed of this ship over time.
+ *  destroyed.
  */
 public interface SpaceShip extends MovingEntity, ConditionalEntity {
 
     /**
-     * Slows down this ship according to its drag and possibly other ship
-     * properties.
+     * Returns the weapons available to this ship.
+     * @return the weapons available to this ship.
      */
-    void decelerateByDrag();
+    List<Weapon> getWeapons();
 
     /**
      * Reduces the health of this ship according to the damage taken and

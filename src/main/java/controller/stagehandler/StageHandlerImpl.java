@@ -135,10 +135,8 @@ public class StageHandlerImpl implements StageHandler {
      */
     private void moveEntities() {
         moveWithinStage(this.stage.player());
-        this.stage.player().decelerateByDrag();
         for (final EnemyShip enemy : this.stage.enemies()) {
             moveWithinStage(enemy);
-            enemy.decelerateByDrag();
         }
         for (final Projectile projectile : this.stage.projectiles()) {
             projectile.move();

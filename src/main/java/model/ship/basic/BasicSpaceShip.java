@@ -1,20 +1,11 @@
 package model.ship.basic;
 
-import java.util.List;
-
 import model.ship.SpaceShip;
-import model.weapon.Weapon;
 
 /**
  * Models a basic SpaceShip with a simple behavior depending on basic functions.
  */
 public interface BasicSpaceShip extends SpaceShip {
-
-    /**
-     * Returns the weapons available to this ship.
-     * @return the weapons available to this ship.
-     */
-    List<Weapon> getWeapons();
 
     /**
      * Returns the maximum amount of health obtainable by this ship.

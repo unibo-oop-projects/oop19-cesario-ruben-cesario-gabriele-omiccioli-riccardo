@@ -56,6 +56,16 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
 
     /**
      * {@inheritDoc}
+     * A BasicSpaceShip will decelerate due to its drag while moving.
+     */
+    @Override
+    public void move() {
+        super.move();
+        this.decelerateByDrag();
+    }
+
+    /**
+     * {@inheritDoc}
      * A BasicSpaceShip cannot accelerate faster than its maximum acceleration.
      */
     @Override
@@ -74,17 +84,6 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
     @Override
     public boolean is() {
         return this.health > 0;
-    }
-
-    /**
-     * {@inheritDoc}
-     * For a BasicSpaceShip, reduces its speed to a certain percentage of itself
-     * depending on its drag. The higher the drag, the lower the percentage.
-     */
-    @Override
-    public void decelerateByDrag() {
-        this.resetSpeed(this.getSpeed().multiplyByScalar(1 - this.getDrag()));
-        this.capSpeed();
     }
 
     /**
@@ -161,6 +160,15 @@ class BasicSpaceShipImpl extends MovingEntityImpl implements BasicSpaceShip {
         return shipModel;
     }
     /*-----------------------------------------------------------------*/
+
+    /**
+     * Reduces the speed of this ship to a certain percentage depending
+     * on its drag. The higher the drag, the lower the percentage.
+     */
+    protected void decelerateByDrag() {
+        this.resetSpeed(this.getSpeed().multiplyByScalar(1 - this.getDrag()));
+        this.capSpeed();
+    }
 
     /**
      * Caps the speed of this ship to its maximum speed or zero, assuming
