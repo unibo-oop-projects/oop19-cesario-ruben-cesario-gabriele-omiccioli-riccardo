@@ -120,8 +120,8 @@ public class StageHandlerImpl implements StageHandler {
 
     /*TURN EXECUTION UTILITIES--------------------------------------------------------------*/
     /**
-     * Starts this turn, updating the images on screen, the remaining opponents
-     * and their strategies and executing the queued player's actions.
+     * Starts this turn, the remaining opponents and their strategies 
+     * and executing the queued player's actions.
      */
     private void startTurn() {
         this.opponentHandler.invoke(this.stage.player());
@@ -182,6 +182,7 @@ public class StageHandlerImpl implements StageHandler {
     /*STAGE LOADING UTILITIES---------------------------------------------------------------*/
     /**
      * Loads a new level, incrementing the level counter.
+     * Randomly generates enemies given by the EnemyGenerator around the player.
      */
     private void loadNewLevel() {
         final Random randomGenerator = new Random();
