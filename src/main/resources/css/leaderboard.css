@@ -1,8 +1,13 @@
+.button {
+}
+
+.button:hover {
+    -fx-effect: innershadow(gaussian, #00FF00, 50, 0, 0, 0);
+}
+
 .table-view .cell {
 	-fx-font-family:"Arial";
 	-fx-font-weight: bold;
-	-fx-font-size: 40px;
-	-fx-cell-size: 35;
 	-fx-alignment: center;
 	-fx-text-fill: lightgray;
 }
@@ -10,7 +15,6 @@
 .table-view {
 	-fx-font-family:"Arial";
 	-fx-font-weight: bold;
-	-fx-font-size: 40px;
 	-fx-base: transparent;
     -fx-background-color: transparent;
 }

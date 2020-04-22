@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.regex.Pattern;
 
+import application.Main;
 import controller.Binder;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -149,6 +150,23 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
         } else {
             signalError(ERROR_USERNAME_NOT_VALID);
         }
+    }
+
+    /**
+     * Applies an effect when the cursor is on the back item.
+     */
+    @FXML
+    private void onBackMouseEntered() {
+        Sound.play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    /**
+     * Applies an effect when the cursor exit the back item.
+     */
+    @FXML
+    private void onBackMouseExited() {
+        Main.setCursorPointer();
     }
 
     /**

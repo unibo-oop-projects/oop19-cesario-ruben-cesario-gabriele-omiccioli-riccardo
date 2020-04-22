@@ -3,6 +3,8 @@ package view.menu;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import application.Main;
 import controller.leaderboardhandler.LeaderboardHandlerImpl;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -18,6 +20,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
 import view.AdaptableResolution;
+import view.Sound;
 import view.display.ScreenUtilities;
 import view.image.Loader;
 import view.image.ViewComponentUtilities;
@@ -69,25 +72,6 @@ public class LeaderboardUIController implements Initializable, AdaptableResoluti
     }
 
     /**
-     * Return to the main menu.
-     * @throws IOException - if an error occurs during loading
-     */
-    @FXML
-    private void backtoMainMenu() throws IOException {
-        ((MainMenuUIController) Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
-    }
-
-    /**
-     * Retrieve saved scores. 
-     * @return an observable list containing all saved scores
-     */
-    private ObservableList<PlayerScore> getItems() {
-        final ObservableList<PlayerScore> items = FXCollections.observableArrayList();
-        new LeaderboardHandlerImpl().getLeaderboard().forEach(e -> items.add(e));
-        return items;
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
@@ -108,4 +92,41 @@ public class LeaderboardUIController implements Initializable, AdaptableResoluti
         ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
         ViewComponentUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
     }
+
+    /**
+     * Return to the main menu.
+     * @throws IOException - if an error occurs during loading
+     */
+    @FXML
+    private void backtoMainMenu() throws IOException {
+        ((MainMenuUIController) Loader.loadFXML("layouts/mainMenu.fxml").getController()).draw();
+    }
+
+    /**
+     * Applies an effect when the cursor is on the back item.
+     */
+    @FXML
+    private void onBackMouseEntered() {
+        Sound.play("mouseOver");
+        Main.setCursorOver();
+    }
+
+    /**
+     * Applies an effect when the cursor exit the back item.
+     */
+    @FXML
+    private void onBackMouseExited() {
+        Main.setCursorPointer();
+    }
+
+    /**
+     * Retrieve saved scores. 
+     * @return an observable list containing all saved scores
+     */
+    private ObservableList<PlayerScore> getItems() {
+        final ObservableList<PlayerScore> items = FXCollections.observableArrayList();
+        new LeaderboardHandlerImpl().getLeaderboard().forEach(e -> items.add(e));
+        return items;
+    }
+
 }
