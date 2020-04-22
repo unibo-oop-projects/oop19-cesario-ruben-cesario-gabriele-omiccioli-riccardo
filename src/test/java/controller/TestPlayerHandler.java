@@ -11,6 +11,10 @@ import model.ship.basic.BasicSpaceShipFactory;
 import utilities.math.Point2DImpl;
 import utilities.math.Vector2DImpl;
 
+/**
+ * Tests the correct management of the PlayerHandler of all actions operable
+ * by a player spaceship.
+ */
 public class TestPlayerHandler {
 
     /**

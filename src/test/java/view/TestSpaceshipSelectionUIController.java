@@ -15,7 +15,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-
+/**
+ * Tests SpaceshipSelectionUIController checking the correct response
+ * of the graphic components to the inputs and checking if the constraints
+ * placed to start a game are correctly passed or not.
+ */
 @ExtendWith(ApplicationExtension.class)
 public class TestSpaceshipSelectionUIController {
 
