@@ -67,7 +67,6 @@ public class StageHandlerImpl implements StageHandler {
         this.loadNewLevel();
         Binder.getView().setPlayerHandler(this.playerHandler);
         Binder.getView().setStage(new UnmodifiableStage(this.stage));
-        Platform.runLater(() -> Binder.getView().refreshArena());
     }
 
     /**
@@ -177,7 +176,6 @@ public class StageHandlerImpl implements StageHandler {
             this.loadNewLevel();
             Platform.runLater(() -> Binder.getView().receiveEvent(ControllerEvent.NEXT_LEVEL));
         }
-        Platform.runLater(() -> Binder.getView().refreshArena());
     }
     /*--------------------------------------------------------------------------------------*/
 
