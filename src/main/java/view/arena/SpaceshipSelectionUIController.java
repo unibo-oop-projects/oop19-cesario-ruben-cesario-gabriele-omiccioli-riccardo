@@ -17,7 +17,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
 import model.entity.EntityID;
 import view.AdaptableResolution;
@@ -62,8 +61,6 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
     private final Map<Pair<ImageView, EntityID>, Boolean> ships = new HashMap<>();
     @FXML 
     private Pane panel;
-    @FXML 
-    private Rectangle background;
     @FXML
     private ImageView back;
     @FXML
@@ -95,7 +92,6 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
      */
     @Override
     public void draw() {
-        ViewComponentUtilities.resizeAndReposition(this.panel, this.background);
         ViewComponentUtilities.resizeAndReposition(this.backgroundImage, BACKGROUND_X, BACKGROUND_Y);
         ViewComponentUtilities.resizeAndReposition(this.back, BACK_X, BACK_Y);
         ViewComponentUtilities.resizeAndReposition(this.firstSelectionItem, SELECTION_ONE_X, SELECTION_ONE_Y);
