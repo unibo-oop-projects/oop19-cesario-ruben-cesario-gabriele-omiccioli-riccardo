@@ -58,6 +58,9 @@ public final class ScreenUtilities {
     // Variable used to store the scale factor of the current game resolution.
     private static double currentScaleFactor;
 
+    // Variable used to check if the game is in fullscreen mode.
+    private static Boolean fullscreen = false;
+
     private ScreenUtilities() {
     }
 
@@ -143,134 +146,149 @@ public final class ScreenUtilities {
     }
 
     /**
-     * @return Return the current resolution width in pixels. 
+     * @return Return if the game is in fullscreen
+     */
+    public static Boolean isFullscreen() {
+        return fullscreen;
+    }
+
+    /**
+     * Sets the value of the variable fullscreen.
+     * @param value The value to be set
+     */
+    public static void setFullscreen(final Boolean value) {
+        fullscreen = value;
+    }
+
+    /**
+     * @return Return the current resolution width in pixels
      */
     public static double getCurrentWidth() {
         return currentWidth;
     }
 
     /**
-     * @return Return the current resolution height in pixels. 
+     * @return Return the current resolution height in pixels
      */
     public static double getCurrentHeight() {
         return currentHeight;
     }
 
     /**
-     * @return Return the monitor width in pixels. 
+     * @return Return the monitor width in pixels
      */
     public static double getScreenWidth() {
         return SCREEN_WIDTH;
     }
 
     /**
-     * @return Return the monitor height in pixels. 
+     * @return Return the monitor height in pixels
      */
     public static double getScreenHeight() {
         return SCREEN_HEIGHT;
     }
 
     /**
-     * @return Return the monitor width in pixels. 
+     * @return Return the monitor width in pixels
      */
     public static double getMonitorWidth() {
         return MONITOR_WIDTH;
     }
 
     /**
-     * @return Return the monitor height in pixels. 
+     * @return Return the monitor height in pixels
      */
     public static double getMonitorHeight() {
         return MONITOR_HEIGHT;
     }
 
     /**
-     * @return Return the Windows scaling factor (in percentage). 
+     * @return Return the Windows scaling factor (in percentage)
      */
     public static int getWindowsScaling() {
         return WINDOWS_SCALING;
     }
 
     /**
-     * @return Return the aspect ratio. 
+     * @return Return the aspect ratio
      */
     public static double getAspectRatio() {
         return ASPECT_RATIO;
     }
 
     /**
-     * @return Return the current resolution scale factor relative to 4K resolution. 
+     * @return Return the current resolution scale factor relative to 4K resolution
      */
     public static double getCurrentScaleFactor() {
         return currentScaleFactor;
     }
 
     /**
-     * @param position the X position in percentage on the stage.
-     * @param image the image whose position needs to be calculated.
-     * @return The X position in pixels of the percentage position on the stage considering the offset given by the width of the image.
+     * @param position the X position in percentage on the stage
+     * @param image the image whose position needs to be calculated
+     * @return The X position in pixels of the percentage position on the stage considering the offset given by the width of the image
      */
     public static double getPercXPos(final double position, final ImageView image) {
         return position * currentWidth / 100 - image.getFitWidth() / 2;
     }
 
     /**
-     * @param position the X position in percentage on the stage.
-     * @param offset the width in pixels of the object.
-     * @return The X position in pixels of the percentage position on the stage considering the offset given by the width of the object.
+     * @param position the X position in percentage on the stage
+     * @param offset the width in pixels of the object
+     * @return The X position in pixels of the percentage position on the stage considering the offset given by the width of the object
      */
     public static double getPercXPos(final double position, final double offset) {
         return position * currentWidth / 100 - offset / 2;
     }
 
     /**
-     * @param position the Y position in percentage on the stage.
-     * @param image the image whose position needs to be calculated.
-     * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the image.
+     * @param position the Y position in percentage on the stage
+     * @param image the image whose position needs to be calculated
+     * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the image
      */
     public static double getPercYPos(final double position, final ImageView image) {
         return position * currentHeight / 100 - image.getFitHeight() / 2;
     }
 
     /**
-     * @param position the Y position in percentage on the stage.
-     * @param offset the height in pixels of the object.
-     * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the object.
+     * @param position the Y position in percentage on the stage
+     * @param offset the height in pixels of the object
+     * @return The Y position in pixels of the percentage position on the stage considering the offset given by the height of the object
      */
     public static double getPercYPos(final double position, final double offset) {
         return position * currentHeight / 100 - offset / 2;
     }
 
     /**
-     * @return Return 4K height pixels. 
+     * @return Return 4K height pixels
      */
     public static double get4KHeight() {
         return HEIGHT_4K;
     }
 
     /**
-     * @return Return QHD height pixels. 
+     * @return Return QHD height pixels
      */
     public static double getQHDHeight() {
         return HEIGHT_QHD;
     }
 
     /**
-     * @return Return FHD height pixels. 
+     * @return Return FHD height pixels
      */
     public static double getFHDHeight() {
         return HEIGHT_FHD;
     }
 
     /**
-     * @return Return HDP height pixels. 
+     * @return Return HDP height pixels
      */
     public static double getHDPHeight() {
         return HEIGHT_HDP;
     }
 
     /**
-     * @return Return HD height pixels. 
+     * @return Return HD height pixels
      */
     public static double getHDHeight() {
         return HEIGHT_HD;
@@ -286,8 +304,8 @@ public final class ScreenUtilities {
 
     /**
      * Set the game current resolution and calculate scale factor.
-     * @param width the width to be set in pixels.
-     * @param height the height to be set in pixels.
+     * @param width the width to be set in pixels
+     * @param height the height to be set in pixels
      */
     public static void setResolution(final double width, final double height) {
         currentWidth = width;
@@ -297,9 +315,9 @@ public final class ScreenUtilities {
 
     /**
      * Set the game resolution and scale factor.
-     * @param width the width to be set in pixels.
-     * @param height the height to be set in pixels.
-     * @param scaleFactor the scale factor to be set.
+     * @param width the width to be set in pixels
+     * @param height the height to be set in pixels
+     * @param scaleFactor the scale factor to be set
      */
     public static void setResolution(final double width, final double height, final double scaleFactor) {
         currentWidth = width;

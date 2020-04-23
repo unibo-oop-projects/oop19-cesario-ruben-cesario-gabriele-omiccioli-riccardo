@@ -132,6 +132,7 @@ public final class OptionsMenuUIController implements AdaptableResolution {
     @FXML
     private void resLButtonClicked() {
         Main.getStage().setFullScreen(false);
+        ScreenUtilities.setFullscreen(false);
         ScreenUtilities.setPreviousResolution();
         this.draw();
     }
@@ -139,6 +140,7 @@ public final class OptionsMenuUIController implements AdaptableResolution {
     @FXML
     private void resRButtonClicked() {
         Main.getStage().setFullScreen(false);
+        ScreenUtilities.setFullscreen(false);
         ScreenUtilities.setNextResolution();
         this.draw();
     }
@@ -147,14 +149,17 @@ public final class OptionsMenuUIController implements AdaptableResolution {
     private void modeButtonClicked() {
         if (Main.getStage().isFullScreen()) { 
             Main.getStage().setFullScreen(false);
+            ScreenUtilities.setFullscreen(false);
             this.draw();
         } else if (ScreenUtilities.screenResolutionIsAllowed()) {
             ScreenUtilities.setMaxResolution();
             Main.getStage().setFullScreen(true);
+            ScreenUtilities.setFullscreen(true);
             this.draw();
         } else {
             ScreenUtilities.setMaxResolution();
             Main.getStage().setFullScreen(true);
+            ScreenUtilities.setFullscreen(true);
             this.draw();
         }
     }

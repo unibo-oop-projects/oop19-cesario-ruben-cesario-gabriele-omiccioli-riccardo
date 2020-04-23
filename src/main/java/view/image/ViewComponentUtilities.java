@@ -1,10 +1,13 @@
 package view.image;
 
 import application.Main;
+import controller.Binder;
+import javafx.application.Platform;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
+import model.UnmodifiableStage;
 import view.display.ScreenUtilities;
 
 public final class ViewComponentUtilities {
@@ -31,7 +34,7 @@ public final class ViewComponentUtilities {
     }
 
     public static void resizeAndReposition(final Pane panel, final Rectangle background) {
-        if (Main.getStage().isFullScreen()) {
+        if (ScreenUtilities.isFullscreen()) {
             panel.setStyle("-fx-background-color: #000000");
             panel.setLayoutX((ScreenUtilities.getScreenWidth() - ScreenUtilities.getCurrentWidth()) / 2);
             panel.setLayoutY((ScreenUtilities.getScreenHeight() - ScreenUtilities.getCurrentHeight()) / 2);
