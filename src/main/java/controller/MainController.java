@@ -87,14 +87,12 @@ public class MainController implements Controller {
          */
         @Override
         public void run() {
-            Platform.runLater(() -> Binder.getView().refreshArena());
             while (!stageHandler.isGameOver()) {
                 if (this.isInterrupted) {
                     this.interrupt();
                     return;
                 }
                 stageHandler.nextTurn();
-                Platform.runLater(() -> Binder.getView().refreshArena());
                 try {
                     Thread.sleep(Time.MS_TIME_FRAME);
                 } catch (InterruptedException e) {

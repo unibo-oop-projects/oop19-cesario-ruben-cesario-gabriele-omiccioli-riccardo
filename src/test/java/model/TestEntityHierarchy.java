@@ -146,7 +146,6 @@ public class TestEntityHierarchy {
 
         //test move()
         e1.move();
-        System.out.println(e1.getPosition());
         assert e1.getPosition().equals(new Point2DImpl(0, 2));
         e2.move();
         assert e2.getPosition().equals(new Point2DImpl(2, 3));

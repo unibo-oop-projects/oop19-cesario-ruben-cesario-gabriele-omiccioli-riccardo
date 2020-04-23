@@ -67,18 +67,11 @@ public class ViewImpl implements View {
 
     /**
      * {@inheritDoc}
+     * @param stage The game stage
      */
     @Override
-    public void refreshArena() {
-        arenaController.refresh();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void setStage(final Stage stage) {
-        arenaController.setStage(stage);
+    public void refreshArena(final Stage stage) {
+        arenaController.refresh(stage);
     }
 
     /**

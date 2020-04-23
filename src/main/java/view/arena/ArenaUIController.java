@@ -123,19 +123,8 @@ public final class ArenaUIController implements AdaptableResolution {
 
     private final List<Node> nodes = new ArrayList<>();
 
-    // Reference to model.Stage
-    private Stage stageRef;
-
     static {
         initializeData();
-    }
-
-    public void setStage(final Stage stage) {
-        this.stageRef = stage;
-    }
-
-    public Stage getStage() {
-        return this.stageRef;
     }
 
     public void initialize() {
@@ -193,8 +182,9 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Updates each game element in the panel with the correct position and angle according to the entities in the stage.
+     * @param stage The game stage
      */
-    public void refresh() {
+    public void refresh(final Stage stage) {
         list.forEach((component) -> panel.getChildren().remove(component));
         graphics.forEach((component) -> panel.getChildren().remove(component));
         nodes.forEach((component) -> panel.getChildren().remove(component));
@@ -203,7 +193,7 @@ public final class ArenaUIController implements AdaptableResolution {
         graphics.clear();
         nodes.clear();
 
-        Set.copyOf(stageRef.enemies()).forEach((enemy) -> {
+        Set.copyOf(stage.enemies()).forEach((enemy) -> {
             if (Binder.getView().isEasterEggs()) {
                 refreshImageView(enemy, ImageID.SPACESHIP_EASTER_EGG);
             } else {
@@ -213,24 +203,24 @@ public final class ArenaUIController implements AdaptableResolution {
             entityCenteredProgressBar(enemy, ENEMY_LIFE_OFFSET, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
-        Set.copyOf(stageRef.projectiles()).forEach((projectile) -> {
+        Set.copyOf(stage.projectiles()).forEach((projectile) -> {
             refreshImageView(projectile, ImageID.PROJECTILE_ENEMY_1);
         });
 
-        refreshImageView(stageRef.player(), PLAYER_IMAGES.get(stageRef.player().getID()));
-        entityCenteredImageView(stageRef.player(), ImageID.OBJECT_PLAYER_THRUSTER, THRUSTERS_OFFSET, 180, stageRef.player().getSpeed().module());
-        entityCenteredImageView(stageRef.player(), ImageID.OBJECT_CROSSHAIR, CROSSHAIR_OFFSET, 0, 1);
+        refreshImageView(stage.player(), PLAYER_IMAGES.get(stage.player().getID()));
+        entityCenteredImageView(stage.player(), ImageID.OBJECT_PLAYER_THRUSTER, THRUSTERS_OFFSET, 180, stage.player().getSpeed().module());
+        entityCenteredImageView(stage.player(), ImageID.OBJECT_CROSSHAIR, CROSSHAIR_OFFSET, 0, 1);
 
         nodes.forEach((component) -> panel.getChildren().add(component));
         graphics.forEach((component) -> panel.getChildren().add(component));
         list.forEach((component) -> panel.getChildren().add(component));
 
-        score.setText(String.valueOf(stageRef.player().getPlayerScore().getTotalScore()));
-        level.setText("LEVEL  " + (stageRef.player().getPlayerScore().getLevelBeaten() + 1));
+        score.setText(String.valueOf(stage.player().getPlayerScore().getTotalScore()));
+        level.setText("LEVEL  " + (stage.player().getPlayerScore().getLevelBeaten() + 1));
 
-        speed.setProgress(stageRef.player().getSpeed().module()
-                / (((BasicPlayerShip) stageRef.player()).getMaxSpeed() - (((BasicPlayerShip) stageRef.player()).getDrag())));
-        health.setProgress(((BasicPlayerShip) stageRef.player()).getHealth() / ((BasicPlayerShip) stageRef.player()).getMaxHealth());
+        speed.setProgress(stage.player().getSpeed().module()
+                / (((BasicPlayerShip) stage.player()).getMaxSpeed() - (((BasicPlayerShip) stage.player()).getDrag())));
+        health.setProgress(((BasicPlayerShip) stage.player()).getHealth() / ((BasicPlayerShip) stage.player()).getMaxHealth());
 
         pauseMenuToFront();
     }

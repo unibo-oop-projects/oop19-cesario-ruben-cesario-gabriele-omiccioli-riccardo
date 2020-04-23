@@ -37,14 +37,9 @@ public interface View {
 
     /**
      * Refresh elements in arena.
+     * @param stage The game stage
      */
-    void refreshArena();
-
-    /**
-     * Sets the Stage.
-     * @param stage Stage
-     */
-    void setStage(Stage stage);
+    void refreshArena(Stage stage);
 
     /**
      * Receive an Event.
