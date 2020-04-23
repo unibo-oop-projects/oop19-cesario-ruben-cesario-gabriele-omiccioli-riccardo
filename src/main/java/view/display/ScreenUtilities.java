@@ -277,6 +277,25 @@ public final class ScreenUtilities {
     }
 
     /**
+     * Sets the scale factor.
+     * @param value The value to be set
+     */
+    public static void setScaleFactor(final double value) {
+        currentScaleFactor = value;
+    }
+
+    /**
+     * Set the game current resolution and calculate scale factor.
+     * @param width the width to be set in pixels.
+     * @param height the height to be set in pixels.
+     */
+    public static void setResolution(final double width, final double height) {
+        currentWidth = width;
+        currentHeight = height;
+        currentScaleFactor = height / HEIGHT_4K;
+    }
+
+    /**
      * Set the game resolution and scale factor.
      * @param width the width to be set in pixels.
      * @param height the height to be set in pixels.

@@ -1,5 +1,6 @@
-import org.junit.jupiter.api.Test;
+package utilities;
 
+import org.junit.jupiter.api.Test;
 import utilities.math.Point2DImpl;
 import utilities.math.Vector2DImpl;
 
