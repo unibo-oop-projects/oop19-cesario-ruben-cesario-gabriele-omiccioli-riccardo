@@ -16,6 +16,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
 import model.ship.PlayerShip.PlayerScore;
 import view.AdaptableResolution;
 import view.Sound;
@@ -41,6 +43,10 @@ public class LeaderboardUIController implements Initializable, AdaptableResoluti
     // X and Y positions of the backButton image in percentage relative to the stage.
     private static final double BACK_X = 4;
     private static final double BACK_Y = 7;
+    @FXML 
+    private Pane panel;
+    @FXML
+    private Rectangle background;
     @FXML
     private ImageView back;
     @FXML
@@ -70,6 +76,7 @@ public class LeaderboardUIController implements Initializable, AdaptableResoluti
      */
     @Override
     public void draw() {
+        ViewComponentUtilities.resizeAndReposition(this.panel, this.background);
         this.leaderboard.setPrefWidth(this.leaderboard.getPrefWidth() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.setPrefHeight(this.leaderboard.getPrefHeight() * ScreenUtilities.getCurrentScaleFactor() + LEADERBOARD_TABLE_OFFSET * ScreenUtilities.getCurrentScaleFactor());
         this.leaderboard.setFixedCellSize(LEADERBOARD_TABLE_CELL_SIZE * ScreenUtilities.getCurrentScaleFactor());
