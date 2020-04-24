@@ -28,7 +28,7 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * hashCode method override.
      */
     @Override
     public int hashCode() {
@@ -43,7 +43,7 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * 
+     * equals method override.
      */
     @Override
     public boolean equals(final Object obj) {

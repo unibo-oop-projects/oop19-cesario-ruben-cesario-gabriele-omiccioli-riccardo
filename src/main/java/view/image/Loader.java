@@ -23,7 +23,8 @@ public final class Loader {
         initializeData();
     }
 
-    private Loader() { }
+    private Loader() {
+    }
 
     /**
      * Loads the FXML file and sets it in the root of the scene.
@@ -43,14 +44,13 @@ public final class Loader {
      * @return the Image specified in the path
      */
     public static Image loadImage(final String path) {
-        //return new Image(new File(path).toURI().toString());
         return new Image(ClassLoader.getSystemResource(path).toString());
     }
 
     /**
-     * Returns the Image specified by the specified id.
+     * Returns the Image specified by the image ID.
      * @param imageID The imageID
-     * @return the Image specified in the path
+     * @return The Image specified in the path
      */
     public static Image loadImage(final ImageID imageID) {
         //return new Image(new File(path).toURI().toString());

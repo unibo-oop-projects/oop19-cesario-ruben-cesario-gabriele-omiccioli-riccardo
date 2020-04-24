@@ -9,9 +9,8 @@ import model.weapon.Weapon.Projectile;
 
 /**
  *  Models the environment where the game will be resolving.
- *  This environment is defined by its dimensions, some enemies,
- *  the player and all shot projectiles. Also, the harshness of
- *  the environment increases as the player progresses in the game.
+ *  This environment is defined by its dimensions, some enemies, the player and all shot projectiles. 
+ *  Also, the harshness of the environment increases as the player progresses in the game.
  */
 public interface Stage {
 
@@ -23,13 +22,13 @@ public interface Stage {
 
     /**
      * Adds an enemy to the enemies contained by this stage.
-     * @param enemy : enemy to be added
+     * @param enemy Enemy to be added
      */
     void spawnEnemy(EnemyShip enemy);
 
     /**
      * Adds some enemies to the enemies contained by this stage.
-     * @param enemies : enemies to be added
+     * @param enemies Enemies to be added
      */
     default void spawnEnemies(Collection<EnemyShip> enemies) {
         for (EnemyShip enemy : enemies) {
@@ -39,13 +38,13 @@ public interface Stage {
 
     /**
      * Remove an enemy from the enemies contained by this stage.
-     * @param enemy : enemy to be added
+     * @param enemy Enemy to be added
      */
     void despawnEnemy(EnemyShip enemy);
 
     /**
      * Remove some enemies from the enemies contained by this stage.
-     * @param enemies : enemies to be added
+     * @param enemies Enemies to be added
      */
     default void despawnEnemies(Collection<EnemyShip> enemies) {
         for (EnemyShip enemy : enemies) {
@@ -55,19 +54,19 @@ public interface Stage {
 
     /**
      * Returns the projectiles contained by this stage.
-     * @return the projectiles contained by this stage
+     * @return The projectiles contained by this stage
      */
     Collection<Projectile> projectiles();
 
     /**
      * Adds a projectile to the projectiles contained by this stage.
-     * @param projectile : projectile to be added
+     * @param projectile Projectile to be added
      */
     void spawnProjectile(Projectile projectile);
 
     /**
      * Adds some projectiles to the projectiles contained by this stage.
-     * @param projectiles : projectiles to be added
+     * @param projectiles Projectiles to be added
      */
     default void spawnProjectiles(Collection<Projectile> projectiles) {
         for (Projectile projectile : projectiles) {
@@ -77,13 +76,13 @@ public interface Stage {
 
     /**
      * Remove a projectile from the projectiles contained by this stage.
-     * @param projectile : projectile to be added
+     * @param projectile Projectile to be added
      */
     void despawnProjectile(Projectile projectile);
 
     /**
      * Remove some projectiles from the projectiles contained by this stage.
-     * @param projectiles : projectiles to be added
+     * @param projectiles Projectiles to be added
      */
     default void despawnProjectiles(Collection<Projectile> projectiles) {
         for (Projectile projectile : projectiles) {
@@ -99,7 +98,7 @@ public interface Stage {
 
     /**
      * Sets the current player of this stage to a new player.
-     * @param player : player who will take control of the player ship
+     * @param player Player who will take control of the player ship
      */
     void spawnPlayer(PlayerShip player);
 

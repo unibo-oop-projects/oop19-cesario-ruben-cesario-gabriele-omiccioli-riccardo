@@ -60,6 +60,7 @@ public final class InitialMenuUIController implements AdaptableResolution {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         background.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
         ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
@@ -67,7 +68,7 @@ public final class InitialMenuUIController implements AdaptableResolution {
 
         label.setWrapText(true);
         label.setText("Resolution detected: " + (int) ScreenUtilities.getScreenWidth() + "x" + (int) ScreenUtilities.getScreenHeight() 
-                + "    Scaling detected: " + ScreenUtilities.getWindowsScaling() + "%"
+                + "    Scaling detected: " + ScreenUtilities.getScaling() + "%"
                 + "    The game will start in: " + (int) ScreenUtilities.getCurrentWidth() + "x" + (int) ScreenUtilities.getCurrentHeight());
         ViewComponentUtilities.resizeAndReposition(label, LABEL_X, LABEL_Y);
     }

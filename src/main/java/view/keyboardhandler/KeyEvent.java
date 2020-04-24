@@ -4,26 +4,26 @@ import controller.stagehandler.playerhandler.PlayerHandler;
 import javafx.scene.input.KeyCode;
 
 /**
- * Necessary to memorize and set the state of the pressed keys in order to make possible a "virtual" n-key rollover.
+ * Responsible for activating the functions corresponding to the input received.
  */
 public interface KeyEvent {
 
     /**
-     * Sets the state of a key to pressed.
+     * Activate a function when a key is pressed.
      * @param key KeyCode of the key pressed
      */
     void keyPressed(KeyCode key);
 
     /**
-     * Sets the state of a key to not pressed.
+     * Deactivate a function when a key is released.
      * @param key KeyCode of the key released
      */
     void keyReleased(KeyCode key);
-
 
     /**
      * Sets the PlayerHandler for player-related key events.
      * @param handler The PlayerHandler to be set
      */
     void setPlayerHandler(PlayerHandler handler);
+
 }

@@ -67,7 +67,6 @@ public class ViewImpl implements View {
 
     /**
      * {@inheritDoc}
-     * @param stage The game stage
      */
     @Override
     public void refreshArena(final Stage stage) {
@@ -155,4 +154,5 @@ public class ViewImpl implements View {
     public Boolean isEasterEggs() {
         return easterEggs;
     }
+
 }

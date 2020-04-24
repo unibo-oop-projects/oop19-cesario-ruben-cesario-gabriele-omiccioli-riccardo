@@ -92,6 +92,7 @@ public final class MainMenuUIController implements AdaptableResolution {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);

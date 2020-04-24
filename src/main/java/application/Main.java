@@ -35,8 +35,6 @@ public final class Main extends Application {
     // Used to store mouse position when a mouse button is pressed
     private double mouseX, mouseY;
 
-    //private static KeyEventImpl keyEvent;
-
     /**
      * Override of the start method in Application class.
      */
@@ -96,16 +94,13 @@ public final class Main extends Application {
         final View view = new ViewImpl();
         Binder.bind(view, controller);
 
-        //keyEvent = new KeyEventImpl();
         // Keyboard keyPressed event handler
         final EventHandler<KeyEvent> keyPressedHandler = event -> {
-            //keyEvent.keyPressed(event.getCode());
             view.getKeyEvent().keyPressed(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedHandler);
         // Keyboard keyReleased event handler
         final EventHandler<KeyEvent> keyReleasedHandler = event -> {
-            //keyEvent.keyReleased(event.getCode());
             view.getKeyEvent().keyReleased(event.getCode());
         };
         stage.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedHandler);
@@ -143,10 +138,16 @@ public final class Main extends Application {
         return stageRef;
     }
 
+    /**
+     * Sets the cursor with the mousePointer.png image.
+     */
     public static void setCursorPointer() {
         scene.setCursor(new ImageCursor(view.image.Loader.loadImage("images/mousePointer.png")));
     }
 
+    /**
+     * Sets the cursor with the mouseOver.png image.
+     */
     public static void setCursorOver() {
         scene.setCursor(new ImageCursor(view.image.Loader.loadImage("images/mouseOver.png")));
     }

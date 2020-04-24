@@ -108,10 +108,9 @@ public final class ArenaUIController implements AdaptableResolution {
     @FXML
     private ImageView resumeButton;
 
-    /*
-     * When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
-     */
+    // When it is necessary to load an ImageView it can be taken from this map which acts as a cache, thus improving performance
     private static final Map<ImageID, ImageView> CACHE = new EnumMap<>(ImageID.class);
+
     private static final Map<EntityID, ImageID> PLAYER_IMAGES = new EnumMap<>(EntityID.class);
     private static final Map<EntityID, ImageID> ENEMY_IMAGES = new EnumMap<>(EntityID.class);
 
@@ -121,6 +120,7 @@ public final class ArenaUIController implements AdaptableResolution {
     // ImageViews list of graphics to be displayed
     private final List<ImageView> graphics = new ArrayList<>();
 
+    // Nodes list of graphics to be displayed
     private final List<Node> nodes = new ArrayList<>();
 
     static {
@@ -162,6 +162,7 @@ public final class ArenaUIController implements AdaptableResolution {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         background.setStrokeWidth(background.getStrokeWidth() * ScreenUtilities.getCurrentScaleFactor());
@@ -185,39 +186,51 @@ public final class ArenaUIController implements AdaptableResolution {
      * @param stage The game stage
      */
     public void refresh(final Stage stage) {
+        // Removing elements from the panel
         list.forEach((component) -> panel.getChildren().remove(component));
         graphics.forEach((component) -> panel.getChildren().remove(component));
         nodes.forEach((component) -> panel.getChildren().remove(component));
 
+        // Clearing all the lists
         list.clear();
         graphics.clear();
         nodes.clear();
 
         Set.copyOf(stage.enemies()).forEach((enemy) -> {
+            // Refreshing enemy
             if (Binder.getView().isEasterEggs()) {
                 refreshImageView(enemy, ImageID.SPACESHIP_EASTER_EGG);
             } else {
                 refreshImageView(enemy, ENEMY_IMAGES.get(enemy.getID()));
             }
+            // Refreshing enemy thruster
             entityCenteredImageView(enemy, ImageID.OBJECT_ENEMY_THRUSTER, THRUSTERS_OFFSET, 180, enemy.getSpeed().module() / ((BasicEnemyShip) enemy).getMaxSpeed());
+            // Refreshing enemy life progress bar
             entityCenteredProgressBar(enemy, ENEMY_LIFE_OFFSET, ((BasicEnemyShip) enemy).getHealth() / ((BasicEnemyShip) enemy).getMaxHealth());
         });
 
         Set.copyOf(stage.projectiles()).forEach((projectile) -> {
+            // Refreshing projectile
             refreshImageView(projectile, ImageID.PROJECTILE_ENEMY_1);
         });
 
+        // Refreshing player
         refreshImageView(stage.player(), PLAYER_IMAGES.get(stage.player().getID()));
+        // Refreshing player thruster
         entityCenteredImageView(stage.player(), ImageID.OBJECT_PLAYER_THRUSTER, THRUSTERS_OFFSET, 180, stage.player().getSpeed().module());
+        // Refreshing player crosshair
         entityCenteredImageView(stage.player(), ImageID.OBJECT_CROSSHAIR, CROSSHAIR_OFFSET, 0, 1);
 
+        // Adding elements to the panel
         nodes.forEach((component) -> panel.getChildren().add(component));
         graphics.forEach((component) -> panel.getChildren().add(component));
         list.forEach((component) -> panel.getChildren().add(component));
 
+        // Refreshing score and level labels
         score.setText(String.valueOf(stage.player().getPlayerScore().getTotalScore()));
         level.setText("LEVEL  " + (stage.player().getPlayerScore().getLevelBeaten() + 1));
 
+        // Refreshing player speed and health progress bars
         speed.setProgress(stage.player().getSpeed().module()
                 / (((BasicPlayerShip) stage.player()).getMaxSpeed() - (((BasicPlayerShip) stage.player()).getDrag())));
         health.setProgress(((BasicPlayerShip) stage.player()).getHealth() / ((BasicPlayerShip) stage.player()).getMaxHealth());
@@ -258,9 +271,9 @@ public final class ArenaUIController implements AdaptableResolution {
      * Adds an ImageView centered to the entity.
      * @param entity
      * @param imageID
-     * @param offset distance of the ImageView from the center of the entity
-     * @param angle rotation of the ImageView
-     * @param opacity opacity of the ImageView
+     * @param offset Distance of the ImageView from the center of the entity
+     * @param angle Rotation of the ImageView
+     * @param opacity Opacity of the ImageView
      */
     private void entityCenteredImageView(final MovingEntity entity, final ImageID imageID, final double offset, final double angle, final double opacity) {
         final ImageView component = new ImageView();
@@ -277,8 +290,8 @@ public final class ArenaUIController implements AdaptableResolution {
     /**
      * Adds a progress bar centered to the entity.
      * @param entity
-     * @param offset distance of the ImageView from the center of the entity
-     * @param value the progress of the bar
+     * @param offset Distance of the ImageView from the center of the entity
+     * @param value The progress of the bar
      */
     private void entityCenteredProgressBar(final MovingEntity entity, final double offset, final double value) {
         final ProgressBar component = new ProgressBar();

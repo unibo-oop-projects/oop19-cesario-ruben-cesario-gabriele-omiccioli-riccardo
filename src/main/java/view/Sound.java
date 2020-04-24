@@ -11,7 +11,7 @@ import javafx.util.Duration;
  */
 public final class Sound {
 
-    // Initial volume value of 0.1 = 10% max volume
+    // Initial volume value of 0.5 = 50% max volume
     private static final double INITIAL_VOLUME = 0.5;
 
     // Step of the volume to be increased or decreased

@@ -87,7 +87,7 @@ public class StageImpl implements Stage {
     @Override
     public boolean isInPlayerFaction(final Entity entity) {
         return this.playerShip.equals(entity);
-    };
+    }
 
     /**
      * {@inheritDoc}
@@ -95,6 +95,6 @@ public class StageImpl implements Stage {
     @Override
     public boolean isInEnemyFaction(final Entity entity)  {
         return this.enemyShips.contains(entity);
-    };
+    }
 
 }

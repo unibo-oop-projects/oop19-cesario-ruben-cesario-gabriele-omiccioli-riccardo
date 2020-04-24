@@ -24,7 +24,7 @@ public class Point2DImpl implements Point2D {
     }
 
     /**
-     * 
+     * hashCode method override.
      */
     @Override
     public int hashCode() {
@@ -39,7 +39,7 @@ public class Point2DImpl implements Point2D {
     }
 
     /**
-     * 
+     * equals method override.
      */
     @Override
     public boolean equals(final Object obj) {

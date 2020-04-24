@@ -203,6 +203,7 @@ public final class OptionsMenuUIController implements AdaptableResolution {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void draw() {
         ViewComponentUtilities.resizeAndReposition(panel, background);
         ViewComponentUtilities.resizeAndReposition(backgroundImage, BACKGROUND_IMG_X, BACKGROUND_IMG_Y);
@@ -252,7 +253,6 @@ public final class OptionsMenuUIController implements AdaptableResolution {
             //musicButton.getStyleClass().add("radio-button-active");
             musicButton.setStyle("-fx-effect: innershadow(gaussian, #000000, 0, 0, 0, 0);");
         }
-
     }
 
 }
