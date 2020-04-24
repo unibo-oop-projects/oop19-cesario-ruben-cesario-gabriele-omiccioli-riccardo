@@ -29,7 +29,7 @@ import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
 
 /**
- * Controls the stage and every stage-related event.
+ * A StageHandler implementation.
  */
 public class StageHandlerImpl implements StageHandler {
 

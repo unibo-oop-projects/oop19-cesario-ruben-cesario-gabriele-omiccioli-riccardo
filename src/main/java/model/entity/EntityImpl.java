@@ -3,6 +3,9 @@ package model.entity;
 import utilities.math.Point2D;
 import utilities.math.Point2DImpl;
 
+/**
+ * An Entity implementation.
+ */
 public class EntityImpl implements Entity {
 
     private static final Point2D DEFAULT_POSITION = new Point2DImpl(0, 0);

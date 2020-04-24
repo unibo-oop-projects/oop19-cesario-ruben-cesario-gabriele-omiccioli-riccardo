@@ -4,6 +4,9 @@ import utilities.math.Point2D;
 import utilities.math.Vector2D;
 import utilities.math.Vector2DImpl;
 
+/**
+ * A MovingEntity implementation.
+ */
 public class MovingEntityImpl extends RotatingEntityImpl implements MovingEntity {
 
     private static final Vector2D DEFAULT_SPEED = new Vector2DImpl(0, 0);

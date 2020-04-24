@@ -8,6 +8,9 @@ import model.ship.EnemyShip;
 import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
 
+/**
+ * A Stage implementation of an unmodifiable stage.
+ */
 public class UnmodifiableStage implements Stage {
 
     private final Stage stage;

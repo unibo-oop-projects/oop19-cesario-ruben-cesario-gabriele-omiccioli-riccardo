@@ -1,6 +1,7 @@
 package utilities.math;
 
 /**
+ * A Vector2D implementation.
  * @see Vector2D
  */
 public class Vector2DImpl implements Vector2D {

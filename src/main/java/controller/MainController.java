@@ -9,6 +9,9 @@ import controller.stagehandler.Time;
 import javafx.application.Platform;
 import model.entity.EntityID;
 
+/**
+ * A Controller implementation.
+ */
 public class MainController implements Controller {
 
     private StageAgent stageAgent;

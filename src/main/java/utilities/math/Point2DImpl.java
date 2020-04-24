@@ -1,6 +1,7 @@
 package utilities.math;
 
 /**
+ * A Point2D implementation.
  * @see Point2D
  */
 public class Point2DImpl implements Point2D {

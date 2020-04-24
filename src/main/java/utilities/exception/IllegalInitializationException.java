@@ -1,5 +1,9 @@
 package utilities.exception;
 
+/**
+ * An exception thrown when some fields of a class aren't properly
+ * initialized for it to be working correctly.
+ */
 public class IllegalInitializationException extends RuntimeException {
 
     private static final long serialVersionUID = -4439581259417957060L;

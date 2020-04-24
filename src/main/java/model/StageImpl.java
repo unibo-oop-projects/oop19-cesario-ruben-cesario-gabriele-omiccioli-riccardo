@@ -9,6 +9,7 @@ import model.ship.PlayerShip;
 import model.weapon.Weapon.Projectile;
 
 /**
+ * A Stage implementation.
  * @see Stage
  */
 public class StageImpl implements Stage {

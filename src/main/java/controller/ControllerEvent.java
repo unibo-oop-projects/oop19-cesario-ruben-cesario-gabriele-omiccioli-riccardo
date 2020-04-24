@@ -1,5 +1,8 @@
 package controller;
 
+/**
+ * Models an event happened in the controller.
+ */
 public enum ControllerEvent {
 
         /**

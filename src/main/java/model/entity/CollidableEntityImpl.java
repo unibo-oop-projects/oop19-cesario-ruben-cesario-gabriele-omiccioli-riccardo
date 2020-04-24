@@ -2,6 +2,9 @@ package model.entity;
 
 import utilities.math.Point2D;
 
+/**
+ * A CollidableEntity implementation.
+ */
 public class CollidableEntityImpl extends EntityImpl implements CollidableEntity {
 
     private static final double DEFAULT_RADIUS = 0;

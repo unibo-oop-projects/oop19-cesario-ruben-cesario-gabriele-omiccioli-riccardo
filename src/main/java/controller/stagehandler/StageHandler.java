@@ -2,6 +2,9 @@ package controller.stagehandler;
 
 import model.ship.PlayerShip.PlayerScore;
 
+/**
+ * Controls the stage and every stage-related event.
+ */
 public interface StageHandler {
 
     /**

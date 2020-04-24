@@ -1,5 +1,9 @@
 package utilities.exception;
 
+/**
+ * An exception usually used to signal an oversight in the project
+ * implementation.
+ */
 public class NotImplementedException extends RuntimeException {
 
     private static final long serialVersionUID = -1507653630213007530L;

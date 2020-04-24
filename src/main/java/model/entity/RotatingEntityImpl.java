@@ -2,6 +2,9 @@ package model.entity;
 
 import utilities.math.Point2D;
 
+/**
+ * A RotatingEntity implementation.
+ */
 public class RotatingEntityImpl extends CollidableEntityImpl implements RotatingEntity {
 
     private static final double DEFAULT_ANGLE = 0;

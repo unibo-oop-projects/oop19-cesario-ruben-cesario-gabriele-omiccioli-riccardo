@@ -48,6 +48,9 @@ public class BasicWeaponFactory {
         }
     }
 
+    /**
+     * Models a variant of a BasicWeapon.
+     */
     public enum BasicWeaponVariant {
         /**Refers to a BasicWeapon with default properties.*/
         DEFAULT_WEAPON,

@@ -62,6 +62,9 @@ public enum EntityID {
         }
     }
 
+    /**
+     * Models a category of EntityIDs.
+     */
     public enum EntityIDCategory {
 
         /** Identifies the category of all spaceships IDs. */
