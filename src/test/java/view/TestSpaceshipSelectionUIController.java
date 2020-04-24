@@ -44,7 +44,6 @@ public class TestSpaceshipSelectionUIController {
         ScreenUtilities.setResolution(1_600, 900);
         stage.setWidth(ScreenUtilities.getCurrentWidth());
         stage.setHeight(ScreenUtilities.getCurrentHeight());
-        stage.centerOnScreen();
         stage.show();
         stage.toFront();
         ((SpaceshipSelectionUIController) fxmlLoader.getController()).draw();

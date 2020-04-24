@@ -158,15 +158,6 @@ public class SpaceshipSelectionUIController implements Initializable, AdaptableR
     @FXML
     private void onBackMouseEntered() {
         Sound.play("mouseOver");
-        Main.setCursorOver();
-    }
-
-    /**
-     * Applies an effect when the cursor exit the back item.
-     */
-    @FXML
-    private void onBackMouseExited() {
-        Main.setCursorPointer();
     }
 
     /**
