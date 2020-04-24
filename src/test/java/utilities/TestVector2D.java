@@ -10,7 +10,7 @@ public class TestVector2D {
      * Testing X and Y components.
      */
     @Test
-    void testComponents() {
+    public void testComponents() {
         final Vector2DImpl vector = new Vector2DImpl(new Point2DImpl(1, 2));
         assert vector.components().getX() == 1 && vector.components().getY() == 2;
     }
@@ -19,7 +19,7 @@ public class TestVector2D {
      * Testing module.
      */
     @Test
-    void testModule() {
+    public void testModule() {
         final Vector2DImpl vector = new Vector2DImpl(new Point2DImpl(1, 1));
         assert vector.module() == Math.sqrt(2);
     }
@@ -28,7 +28,7 @@ public class TestVector2D {
      * Testing opposite.
      */
     @Test
-    void testOpposite() {
+    public void testOpposite() {
         final Vector2DImpl vector = new Vector2DImpl(new Point2DImpl(1, 2));
         assert vector.opposite().components().getX() == -1 && vector.opposite().components().getY() == -2;
     }
@@ -37,7 +37,7 @@ public class TestVector2D {
      * Testing add.
      */
     @Test
-    void testAdd() {
+    public void testAdd() {
         final Vector2DImpl vectorA = new Vector2DImpl(new Point2DImpl(1, 2));
         final Vector2DImpl vectorB = new Vector2DImpl(new Point2DImpl(3, 4));
         assert vectorA.add(vectorB).components().getX() == 4 && vectorA.add(vectorB).components().getY() == 6;
@@ -47,7 +47,7 @@ public class TestVector2D {
      * Testing sub.
      */
     @Test
-    void testSub() {
+    public void testSub() {
         final Vector2DImpl vectorA = new Vector2DImpl(new Point2DImpl(1, 2));
         final Vector2DImpl vectorB = new Vector2DImpl(new Point2DImpl(3, 4));
         assert vectorA.sub(vectorB).components().getX() == -2 && vectorA.sub(vectorB).components().getY() == -2;
@@ -57,7 +57,7 @@ public class TestVector2D {
      * Testing multiplyByScalar.
      */
     @Test
-    void testMultiplyByScalar() {
+    public void testMultiplyByScalar() {
         final Vector2DImpl vector = new Vector2DImpl(new Point2DImpl(1, 2));
         final Double scalar = (double) 2;
         assert vector.multiplyByScalar(scalar).components().getX() == 2 && vector.multiplyByScalar(scalar).components().getY() == 4;
@@ -67,7 +67,7 @@ public class TestVector2D {
      * Testing multiply.
      */
     @Test
-    void testMultiply() {
+    public void testMultiply() {
         final Vector2DImpl vectorA = new Vector2DImpl(new Point2DImpl(1, 2));
         final Vector2DImpl vectorB = new Vector2DImpl(new Point2DImpl(3, 4));
         assert vectorA.multiply(vectorB) == 11;
@@ -77,7 +77,7 @@ public class TestVector2D {
      * Testing distance.
      */
     @Test
-    void testDistance() {
+    public void testDistance() {
         final Vector2DImpl vector = new Vector2DImpl();
         final Point2DImpl pointA = new Point2DImpl(1, 1);
         final Point2DImpl pointB = new Point2DImpl(2, 3);
@@ -89,7 +89,7 @@ public class TestVector2D {
      * Testing angle.
      */
     @Test
-    void testAngle() {
+    public void testAngle() {
         final Vector2DImpl vectorA = new Vector2DImpl(new Point2DImpl(1, 1));
         final Vector2DImpl vectorB = new Vector2DImpl(new Point2DImpl(-1, 1));
         assert vectorA.angle(vectorB) == Math.PI / 2;
@@ -99,7 +99,7 @@ public class TestVector2D {
      * Testing angleOfThisVector.
      */
     @Test
-    void testAngleOfThisVector() {
+    public void testAngleOfThisVector() {
         final Vector2DImpl vector = new Vector2DImpl(new Point2DImpl(1, 1));
         assert vector.angleOfThisVector() == Math.PI / 4;
     }

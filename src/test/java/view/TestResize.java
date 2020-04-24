@@ -41,11 +41,11 @@ public class TestResize {
     private static final double POSITION_Y = 50;
 
     private Stage stageRef;
-    private Pane panel = new Pane();
+    private final Pane panel = new Pane();
     private ImageView image = new ImageView();
 
     @Start
-    private void start(final Stage stage) {
+    public final void start(final Stage stage) {
         stageRef = stage;
         panel.setStyle("-fx-background-color: #000000");
         stage.setScene(new Scene(panel, ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight()));
@@ -55,7 +55,7 @@ public class TestResize {
     }
 
     @Test
-    void testResize() {
+    public void testResize() {
         ScreenUtilities.setResolution(WIDTH_4K, HEIGHT_4K);
         resizeScreen();
         ViewComponentUtilities.resizeAndReposition(image, POSITION_X, POSITION_Y);
