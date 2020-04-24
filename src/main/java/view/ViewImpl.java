@@ -83,20 +83,20 @@ public class ViewImpl implements View {
             if (easterEggs) {
                 soundManager.execute(() -> Sound.play("pew"));
             } else {
-                soundManager.execute(() -> Sound.play("shoot1"));
+                soundManager.execute(() -> Sound.play("shoot"));
             }
             break;
         case PROJECTILE_EXPLOSION:
-            soundManager.execute(() -> Sound.play("collision1"));
+            soundManager.execute(() -> Sound.play("collision"));
             break;
         case EXPLOSION:
-            soundManager.execute(() -> Sound.play("explosion3"));
+            soundManager.execute(() -> Sound.play("explosion"));
             break;
         case NEXT_LEVEL:
             if (easterEggs) {
                 soundManager.execute(() -> Sound.play("yay"));
             } else {
-                soundManager.execute(() -> Sound.play("alarmSingle1"));
+                soundManager.execute(() -> Sound.play("alarm"));
             }
             break;
         default:

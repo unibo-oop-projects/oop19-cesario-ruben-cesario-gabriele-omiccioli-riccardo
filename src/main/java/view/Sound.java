@@ -39,22 +39,18 @@ public final class Sound {
         SOUND_CACHE.put("arenaMusic2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/arena_music_2.wav").toString())));
         SOUND_CACHE.put("elevatorMusic", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/elevator_music.wav").toString())));
 
-        SOUND_CACHE.put("shoot1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot_1.wav").toString())));
-        SOUND_CACHE.put("shoot2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot_2.wav").toString())));
+        SOUND_CACHE.put("shoot", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/shoot.wav").toString())));
         SOUND_CACHE.put("pew", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/pew.wav").toString())));
 
-        SOUND_CACHE.put("collision1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/collision_1.wav").toString())));
+        SOUND_CACHE.put("collision", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/collision.wav").toString())));
 
-        SOUND_CACHE.put("explosion1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/explosion_1.wav").toString())));
-        SOUND_CACHE.put("explosion3", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/explosion_3.wav").toString())));
+        SOUND_CACHE.put("explosion", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/explosion.wav").toString())));
 
-        SOUND_CACHE.put("alarmDouble2", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/alarm_double_2.wav").toString())));
-        SOUND_CACHE.put("alarmSingle1", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/alarm_single_1.wav").toString())));
+        SOUND_CACHE.put("alarm", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/alarm.wav").toString())));
 
         SOUND_CACHE.put("yay", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/yay.wav").toString())));
 
         SOUND_CACHE.put("mouseOver", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/mouse_over.wav").toString())));
-        SOUND_CACHE.put("mouseClick", new MediaPlayer(new Media(ClassLoader.getSystemResource("sounds/mouse_click.wav").toString())));
     }
 
     /**
