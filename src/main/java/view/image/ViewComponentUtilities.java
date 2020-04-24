@@ -6,6 +6,9 @@ import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
 import view.display.ScreenUtilities;
 
+/**
+ * Provides methods for resizing and repositioning graphics.
+ */
 public final class ViewComponentUtilities {
 
     private ViewComponentUtilities() {

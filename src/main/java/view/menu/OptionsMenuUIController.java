@@ -1,7 +1,6 @@
 package view.menu;
 
 import java.io.IOException;
-
 import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.control.ProgressBar;
@@ -15,7 +14,7 @@ import view.image.Loader;
 import view.image.ViewComponentUtilities;
 import view.image.Loader.ImageID;
 
-/* 
+/**
  * The Controller related to the optionsMenu.fxml GUI.
  */
 public final class OptionsMenuUIController implements AdaptableResolution {

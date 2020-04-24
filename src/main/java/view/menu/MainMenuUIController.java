@@ -1,7 +1,6 @@
 package view.menu;
 
 import java.io.IOException;
-import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;

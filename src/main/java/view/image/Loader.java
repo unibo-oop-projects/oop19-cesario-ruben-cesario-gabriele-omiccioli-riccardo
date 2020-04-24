@@ -161,6 +161,9 @@ public final class Loader {
         }
     }
 
+    /**
+     * Enum of all the images IDs.
+     */
     public enum ImageID {
 
         /** ID relative to the default image of a spaceship. */

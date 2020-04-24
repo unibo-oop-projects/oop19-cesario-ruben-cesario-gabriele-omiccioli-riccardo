@@ -9,7 +9,7 @@ import controller.Binder;
 import controller.stagehandler.playerhandler.PlayerHandler;
 
 /**
- * @see KeyEvent
+ * Implements KeyEvent.
  */
 public class KeyEventImpl implements KeyEvent {
 

@@ -8,6 +8,9 @@ import java.awt.Toolkit;
 import application.Main;
 import javafx.scene.image.ImageView;
 
+/**
+ * Manages the screen resolution and provides methods for calculating relative positions.
+ */
 public final class ScreenUtilities {
 
     // 4K resolution width and height in pixels
