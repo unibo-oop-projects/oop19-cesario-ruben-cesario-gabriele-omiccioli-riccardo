@@ -1,8 +1,6 @@
 package view.menu;
 
 import java.io.IOException;
-
-import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -12,7 +10,7 @@ import view.Sound;
 import view.display.ScreenUtilities;
 import view.image.ViewComponentUtilities;
 
-/* 
+/** 
  * The Controller related to the initialMenu.fxml GUI.
  */
 public final class InitialMenuUIController implements AdaptableResolution {

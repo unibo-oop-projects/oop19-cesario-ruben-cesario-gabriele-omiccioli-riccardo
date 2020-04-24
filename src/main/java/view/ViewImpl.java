@@ -15,7 +15,7 @@ import view.keyboardhandler.KeyEventImpl;
 import view.menu.LeaderboardUIController;
 
 /**
- * @see View 
+ * Implements View.
  */
 public class ViewImpl implements View {
 

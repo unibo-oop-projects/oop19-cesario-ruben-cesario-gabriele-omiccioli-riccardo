@@ -6,7 +6,6 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import application.Main;
 import controller.Binder;
 import controller.stagehandler.StageHandlerImpl;
 import java.util.List;
@@ -234,7 +233,7 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Create a new ImageView with position and angle read by the entity passed at the method and adds the ImageView to the ImageView list.
-     * @param entity
+     * @param entity The entity
      * @param type The key corresponding to the image in the cache
      */
     private void refreshImageView(final MovingEntity entity, final ImageID imageID) {
@@ -251,7 +250,7 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Converts the entity position from stage reference system to the screen arena.
-     * @param entity
+     * @param entity The entity
      * @return the position of the entity on the arena
      */
     private Point2D getEntityArenaPosition(final MovingEntity entity) {
@@ -263,8 +262,8 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Adds an ImageView centered to the entity.
-     * @param entity
-     * @param imageID
+     * @param entity The entity
+     * @param imageID The image ID
      * @param offset Distance of the ImageView from the center of the entity
      * @param angle Rotation of the ImageView
      * @param opacity Opacity of the ImageView
@@ -283,7 +282,7 @@ public final class ArenaUIController implements AdaptableResolution {
 
     /**
      * Adds a progress bar centered to the entity.
-     * @param entity
+     * @param entity The entity
      * @param offset Distance of the ImageView from the center of the entity
      * @param value The progress of the bar
      */

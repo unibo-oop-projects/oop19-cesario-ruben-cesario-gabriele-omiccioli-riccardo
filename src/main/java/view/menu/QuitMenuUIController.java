@@ -1,8 +1,6 @@
 package view.menu;
 
 import java.io.IOException;
-
-import application.Main;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -11,7 +9,7 @@ import view.AdaptableResolution;
 import view.Sound;
 import view.image.ViewComponentUtilities;
 
-/* 
+/** 
  * The Controller related to the quitMenu.fxml GUI.
  */
 public final class QuitMenuUIController implements AdaptableResolution {
