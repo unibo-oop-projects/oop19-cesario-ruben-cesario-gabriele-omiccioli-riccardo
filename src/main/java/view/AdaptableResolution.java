@@ -1,5 +1,9 @@
 package view;
 
+/**
+ * Adapts all view components to make this application
+ * available to multiple resolution.
+ */
 public interface AdaptableResolution {
 
     /**

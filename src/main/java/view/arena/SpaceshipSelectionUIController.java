@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.regex.Pattern;
 
-import application.Main;
 import controller.Binder;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
