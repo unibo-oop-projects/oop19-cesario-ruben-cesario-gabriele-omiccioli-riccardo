@@ -83,15 +83,6 @@ public final class ScreenUtilities {
         }
     }
 
-    // Return true if the screen resolution is any of the following: 4K, QHD, FHD, HDP, HD. Returns false otherwise.
-    public static boolean screenResolutionIsAllowed() {
-        return     SCREEN_WIDTH == WIDTH_4K  && SCREEN_HEIGHT == HEIGHT_4K
-                || SCREEN_WIDTH == WIDTH_QHD && SCREEN_HEIGHT == HEIGHT_QHD
-                || SCREEN_WIDTH == WIDTH_FHD && SCREEN_HEIGHT == HEIGHT_FHD
-                || SCREEN_WIDTH == WIDTH_HDP && SCREEN_HEIGHT == HEIGHT_HDP
-                || SCREEN_WIDTH == WIDTH_HD  && SCREEN_HEIGHT == HEIGHT_HD;
-    }
-
     /**
      * Set the current game resolution to the maximum resolution allowed.
      */

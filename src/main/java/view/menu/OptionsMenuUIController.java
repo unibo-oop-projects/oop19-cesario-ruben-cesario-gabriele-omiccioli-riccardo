@@ -151,11 +151,6 @@ public final class OptionsMenuUIController implements AdaptableResolution {
             Main.getStage().setFullScreen(false);
             ScreenUtilities.setFullscreen(false);
             this.draw();
-        } else if (ScreenUtilities.screenResolutionIsAllowed()) {
-            ScreenUtilities.setMaxResolution();
-            Main.getStage().setFullScreen(true);
-            ScreenUtilities.setFullscreen(true);
-            this.draw();
         } else {
             ScreenUtilities.setMaxResolution();
             Main.getStage().setFullScreen(true);
