@@ -96,8 +96,6 @@ public class TestResize {
         assert image.getLayoutY() == correctY();
         sleep();
 
-        ScreenUtilities.setResolution(WIDTH_4K, HEIGHT_4K);
-        resizeScreen();
     }
 
     public final void sleep() {
