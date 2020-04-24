@@ -13,7 +13,7 @@ public final class ViewComponentUtilities {
 
     /**
      * Resize and reposition a node.
-     * @param <E>
+     * @param <E> Node type
      * @param node The node to be resized and repositioned
      * @param x The relative X position (as a percentage)
      * @param y The relative Y position (as a percentage)
@@ -36,8 +36,8 @@ public final class ViewComponentUtilities {
 
     /**
      * Resize and reposition the panel and background in case the full screen mode has been set and the current resolution is not supported.
-     * @param panel
-     * @param background
+     * @param panel Panel
+     * @param background Background
      */
     public static void resizeAndReposition(final Pane panel, final Rectangle background) {
         if (ScreenUtilities.isFullscreen()) {
@@ -54,7 +54,7 @@ public final class ViewComponentUtilities {
 
     /**
      * Resize a node.
-     * @param <E>
+     * @param <E> Node type
      * @param node The node to be resized
      */
     public static <E extends Region> void resize(final E node) {
@@ -73,7 +73,7 @@ public final class ViewComponentUtilities {
 
     /**
      * Reposition a node.
-     * @param <E>
+     * @param <E> Node type
      * @param node The node to be repositioned
      * @param x The relative X position (as a percentage)
      * @param y The relative Y position (as a percentage)
