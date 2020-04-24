@@ -25,7 +25,7 @@ import view.image.Loader;
 import view.image.ViewComponentUtilities;
 
 /**
- * Handle the UI of a menu that showing the score obtained by
+ * Handle the UI of a menu that shows the score obtained by
  * the leaderboard file.
  */
 public class LeaderboardUIController implements Initializable, AdaptableResolution {
