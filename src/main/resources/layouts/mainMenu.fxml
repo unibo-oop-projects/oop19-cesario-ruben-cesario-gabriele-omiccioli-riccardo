@@ -17,22 +17,22 @@
             <Image url="@../images/mainMenuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="startButton" fitHeight="200.0" fitWidth="1000.0" layoutX="1420.0" layoutY="764.0" onMouseClicked="#startButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="startButton" fitHeight="200.0" fitWidth="1000.0" layoutX="1420.0" layoutY="764.0" onMouseClicked="#startButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/startButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="leaderboardButton" fitHeight="200.0" fitWidth="850.0" layoutX="1495.0" layoutY="1088.0" onMouseClicked="#leaderboardButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="leaderboardButton" fitHeight="200.0" fitWidth="850.0" layoutX="1495.0" layoutY="1088.0" onMouseClicked="#leaderboardButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/leaderboardButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="optionsButton" fitHeight="200.0" fitWidth="550.0" layoutX="1645.0" layoutY="1412.0" onMouseClicked="#optionsButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="optionsButton" fitHeight="200.0" fitWidth="550.0" layoutX="1645.0" layoutY="1412.0" onMouseClicked="#optionsButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/optionsButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="quitButton" fitHeight="200.0" fitWidth="350.0" layoutX="1745.0" layoutY="1736.0" onMouseClicked="#quitButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="quitButton" fitHeight="200.0" fitWidth="350.0" layoutX="1745.0" layoutY="1736.0" onMouseClicked="#quitButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/quitButton.png" />
          </image>

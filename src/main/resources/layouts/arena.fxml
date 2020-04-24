@@ -32,12 +32,12 @@
             <Image url="@../images/texts/pauseText.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="mainMenuButton" fitHeight="200.0" fitWidth="700.0" layoutX="1186.0" layoutY="1196.0" onMouseClicked="#mainMenuButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="mainMenuButton" fitHeight="200.0" fitWidth="700.0" layoutX="1186.0" layoutY="1196.0" onMouseClicked="#mainMenuButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/mainMenuButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="resumeButton" fitHeight="200.0" fitWidth="525.0" layoutX="2118.0" layoutY="1196.0" onMouseClicked="#resumeButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="resumeButton" fitHeight="200.0" fitWidth="525.0" layoutX="2118.0" layoutY="1196.0" onMouseClicked="#resumeButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/resumeButton.png" />
          </image>

@@ -109,7 +109,6 @@ public class TestResize {
     public final void resizeScreen() {
         stageRef.setWidth(ScreenUtilities.getCurrentWidth());
         stageRef.setHeight(ScreenUtilities.getCurrentHeight());
-        stageRef.centerOnScreen();
         panel.resize(ScreenUtilities.getCurrentWidth(), ScreenUtilities.getCurrentHeight());
     }
 

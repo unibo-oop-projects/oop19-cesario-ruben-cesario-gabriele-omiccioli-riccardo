@@ -81,12 +81,6 @@ public final class MainMenuUIController implements AdaptableResolution {
     @FXML
     private void buttonMouseEntered() {
         Sound.play("mouseOver");
-        Main.setCursorOver();
-    }
-
-    @FXML
-    private void buttonMouseExited() {
-        Main.setCursorPointer();
     }
 
     /**

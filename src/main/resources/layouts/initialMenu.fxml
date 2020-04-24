@@ -15,7 +15,7 @@
             <Image url="@../images/initialMenuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="okButton" fitHeight="200.0" fitWidth="300.0" layoutX="1770.0" layoutY="1628.0" onMouseClicked="#okButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="okButton" fitHeight="200.0" fitWidth="300.0" layoutX="1770.0" layoutY="1628.0" onMouseClicked="#okButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/okButton.png" />
          </image>

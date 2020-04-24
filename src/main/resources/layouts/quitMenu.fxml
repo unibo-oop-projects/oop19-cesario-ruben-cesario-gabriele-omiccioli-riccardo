@@ -14,7 +14,7 @@
             <Image url="@../images/menuBackground.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="backButton" fitHeight="150.0" fitWidth="150.0" layoutX="79.0" layoutY="76.0" onMouseClicked="#backButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="backButton" fitHeight="150.0" fitWidth="150.0" layoutX="79.0" layoutY="76.0" onMouseClicked="#backButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/backButton.png" />
          </image>
@@ -24,12 +24,12 @@
             <Image url="@../images/texts/quitText.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="yesButton" fitHeight="200.0" fitWidth="300.0" layoutX="1386.0" layoutY="1031.0" onMouseClicked="#yesButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="yesButton" fitHeight="200.0" fitWidth="300.0" layoutX="1386.0" layoutY="1031.0" onMouseClicked="#yesButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/yesButton.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="noButton" fitHeight="200.0" fitWidth="300.0" layoutX="2154.0" layoutY="1031.0" onMouseClicked="#noButtonClicked" onMouseEntered="#buttonMouseEntered" onMouseExited="#buttonMouseExited" pickOnBounds="true" preserveRatio="true" styleClass="button">
+      <ImageView fx:id="noButton" fitHeight="200.0" fitWidth="300.0" layoutX="2154.0" layoutY="1031.0" onMouseClicked="#noButtonClicked" onMouseEntered="#buttonMouseEntered" pickOnBounds="true" preserveRatio="true" styleClass="button">
          <image>
             <Image url="@../images/buttons/noButton.png" />
          </image>
